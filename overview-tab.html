@@ -43,7 +43,13 @@ h3{font-size:18px;margin:0 0 4px}
 select{width:100%;font:16px Archivo,sans-serif;padding:10px;min-height:44px;border:1px solid var(--ink);background:var(--bg);color:var(--ink)}
 select:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .tog{display:flex;gap:8px;align-items:center;margin-top:14px;font-size:14px;font-weight:600}
-.tog input{width:22px;height:22px;accent-color:var(--red)}
+.ready{border:1px solid var(--ink);padding:10px 12px 12px;margin:16px 0 0}
+.ready legend{font-weight:700;font-size:14px;padding:0 4px}
+.ready .tog{align-items:flex-start;font-weight:500}
+.ready .ev{margin-left:4px}
+.active{font-size:14px;margin:8px 0 0;color:var(--grey)}
+.active b{color:var(--ink)}
+.tog input{flex:none;width:22px;height:22px;accent-color:var(--red)}
 button{font:600 15px Archivo,sans-serif;min-height:44px;padding:8px 14px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;margin-top:14px}
 button:hover{background:var(--ink);color:var(--bg)}
 .board-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--rule);padding-bottom:6px}
@@ -78,6 +84,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tl{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr);border-top:1px solid var(--hair)}
 .tl>div{padding:10px 0;border-bottom:1px solid var(--hair)}
 .tl .d{font-stretch:112%;font-weight:800;font-size:18px;white-space:nowrap;padding-right:12px}
+#bg .d{white-space:normal}
 .tl .d.f{color:var(--grey)}
 .tl .today{border-bottom:3px solid var(--red)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:0 32px}
@@ -91,21 +98,79 @@ dl.gl{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:0}
 dl.gl dt,dl.gl dd{margin:0;padding:8px 0;border-bottom:1px solid var(--hair)}
 dl.gl dt{font-weight:700;padding-right:12px}
 .src li{margin:4px 0;overflow-wrap:anywhere}
+.im{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;white-space:nowrap}
+.im.H{background:var(--red);color:#fff}.im.M{background:var(--ink);color:var(--bg)}.im.L{border:1px solid var(--grey);color:var(--grey)}
+.im-why{display:block;font-size:13px;color:var(--grey);margin-top:4px}
+.case{border-top:3px solid var(--rule);padding:14px 0 8px}
+.case .kind{font-size:13px;color:var(--grey);font-weight:600}
+.case h3{font-stretch:112%;font-size:24px;line-height:1.1;margin:4px 0 8px}
+.case ul{margin:6px 0 10px;padding-left:18px}.case li{margin:3px 0}
+.case .tag{font-size:12px;color:var(--grey)}
+.case table{font-size:14px;margin:6px 0 10px}
+.case .call{border-left:5px solid var(--red);padding:6px 12px;background:var(--panel);margin:10px 0}
+.nrbar{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:16px;margin-bottom:8px}
+.nrbar b{font-stretch:112%;font-size:28px}
+.nrbar button{margin:0}
+.nrt td.mk{text-align:center;font-size:18px;white-space:nowrap}
+.nrt th{text-align:center}.nrt th:first-child,.nrt th:nth-child(2),.nrt th:nth-child(3){text-align:left}
+.nrt .mv{display:flex;gap:10px;align-items:flex-start}
+.nrt .mv input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--red)}
+.nrt .mv small{display:block;color:var(--grey);font-size:13px;margin-top:3px}
+.nrt tr.done .mv b{text-decoration:line-through;color:var(--grey)}
+.rd{display:inline-block;font-size:12px;font-weight:700;padding:2px 7px;white-space:nowrap}
+.rd.r{background:var(--ink);color:var(--bg)}.rd.w{border:2px dotted var(--ink)}
 .formula{font-stretch:112%;font-weight:700;font-size:clamp(17px,2vw,21px);border-left:5px solid var(--red);padding:8px 14px;background:var(--panel);margin:12px 0}
 @media(max-width:600px){table{font-size:13px}th,td{padding:6px 6px 6px 0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--hair)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 0;text-align:right}.stack td::before{content:attr(data-l);font-weight:600;color:var(--grey);text-align:left;flex:none;max-width:40%}.tl{grid-template-columns:minmax(0,1fr)}.tl .d{border-bottom:0;padding-bottom:0}dl.gl{grid-template-columns:minmax(0,1fr)}dl.gl dt{border:0;padding-bottom:0}}
-@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+/* Explainers, case toggle, exposure, inline sources */
+.xg{gap:0 32px}.xb h3{font-size:18px;margin:0 0 6px}.xb ul{padding-left:18px;margin:6px 0}.xb li{margin:3px 0}
+.srcl{margin:6px 0 0}.srcl a{display:inline-block;font-size:12px;font-weight:600;text-decoration:none;border:1px solid var(--hair);padding:2px 8px;margin:4px 6px 0 0}
+.srcl a:hover,.srcl a:focus-visible{border-color:var(--ink)}
+td .srcl a{font-size:11px;padding:1px 6px}
+.cstog{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:0 0 14px}.cstog .ll{font-size:13px;font-weight:700;color:var(--grey);margin-right:10px}
+.cstog button{margin:0;min-height:44px;padding:8px 18px;font-size:16px}.cstog button+button{border-left:0}.cstog button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.expo{border:3px solid var(--rule);padding:12px 14px;margin:12px 0}.expo h4{margin:0 0 6px;font-size:16px}.expo ul{margin:4px 0 0;padding-left:18px}.expo li{margin:4px 0;font-size:14px}
+.mswhy{border-left:5px solid var(--ink);background:var(--panel);padding:8px 12px;margin:10px 0}
+/* Case-study lens */
+.lens{display:flex;flex-wrap:wrap;align-items:center;gap:0;margin:12px 0 0}
+.lens .ll{font-size:13px;font-weight:700;color:var(--grey);margin-right:10px}
+.lens button{margin:0;min-height:40px;padding:6px 14px}
+.lens button+button{border-left:0}
+.lens button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.lensbox{border-left:5px solid var(--red);background:var(--panel);padding:12px 14px;margin:10px 0 2px;font-size:15px}
+.lensbox[hidden]{display:none}
+.lensbox .lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:10px 24px;margin-top:6px}
+.lensbox dt{font-size:13px;color:var(--grey);font-weight:600}
+.lensbox dd{margin:0}
+.lensbox .big{font-stretch:112%;font-weight:800;font-size:18px;line-height:1.2}
+.lensbox .lk{font-size:14px;margin-top:4px}
+.lensbox .lk a{margin-right:12px}
+.lt{display:inline-block;font-size:12px;font-weight:700;background:var(--red);color:#fff;padding:1px 6px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.row.dim{opacity:.42}
+.row.first{box-shadow:inset 5px 0 0 var(--red);padding-left:10px}
+.row.sel .nm{text-decoration:underline}
+table.lens-f td.cf,table.lens-m td.cm{background:var(--panel)}
+table.lens-f th.cf,table.lens-m th.cm{color:var(--red)}
+table.lens-f .cm,table.lens-m .cf{opacity:.45}
+tr.dim>td{opacity:.45}
+tr.lead>td:first-child{box-shadow:inset 5px 0 0 var(--red);padding-left:12px}
+tr.flash>td{animation:flash 1.6s ease}
+@keyframes flash{0%,40%{background:color-mix(in srgb,var(--red) 18%,transparent)}}
+.case.on{border-top-color:var(--red)}
+.case.off{opacity:.5}
+.case .lensbtn{margin:4px 0 8px}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}tr.flash>td{animation:none}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <nav class="tabs" aria-label="Simulation tabs">
-    <span class="on">Overview</span><span>Simulation</span><span>Inject library</span><span>BOM import</span><span>Decision memo</span>
+    <span class="on">Overview</span><span>Simulation</span><span>Inject library</span><span>Bill of materials (BOM) import</span><span>Decision memo</span>
   </nav>
 
-  <p class="disc">Educational simulation for compliance, legal and design teams. Not legal advice. Status as of November 23, 2026. Before relying on any item, check it against the live FCC Covered List and the official texts.</p>
+  <p class="disc"><b>A simulation of the United States (US) laws and proposed rules that artificial intelligence (AI) datacenter builders need to watch:</b> Federal Communications Commission (FCC) equipment rules, defense purchasing bans and export controls. Not legal advice. Status as of November 29, 2026. Before relying on any item, check it against the live FCC Covered List and the official texts.</p>
 
   <h1>Proposed Regulation Simulation: what is law, what is signaled, and which decisions carry the most weight</h1>
-  <p class="lede">The component rule and the category bans for routers and inverters are already law. The Chinese optical transceiver curb exists only as press and analyst reporting. The decisions that matter most now are the ones that are hard to reverse: how to zone federal tenants, when to adopt the next optics generation, and how to source power equipment. Use the controls to see how the ranking moves as the evidence changes.</p>
+  <p class="lede">The component rule, the router and inverter category bans, the test-lab rule and the Bureau of Industry and Security (BIS) Data Center Rule are already law. The Chinese optical transceiver curb exists only as press and analyst reporting. The decisions that matter most now are the ones that are hard to reverse or already required: how to zone federal tenants, when to adopt the next optics generation, the transceiver supplier mix, and who may rent the capacity. Use the controls to switch injects on and off and to change the evidence, and watch the ranking move.</p>
 
   <section class="first" id="weights" aria-label="Decision weights">
     <div class="ctrl">
@@ -115,51 +180,131 @@ dl.gl dt{font-weight:700;padding-right:12px}
       <select id="s-curb">
         <option value="0.2">Analyst chatter only</option>
         <option value="0.4" selected>Reported by Reuters (today)</option>
-        <option value="0.7">Draft text or NSD published</option>
+        <option value="0.7">Draft text or national security determination (NSD) published</option>
         <option value="1">Adopted / Covered List entry</option>
         <option value="0">Shelved</option>
       </select>
-      <label for="s-type">How a curb would be written</label>
-      <select id="s-type">
-        <option value="loc" selected>By production location (category)</option>
-        <option value="prod">By named producer (entity listing)</option>
-      </select>
-      <label for="s-bill">S.5548 (federal NSS procurement)</label>
+      <label for="s-bill">S.5548, a Senate bill on buying for national security systems (NSS)</label>
       <select id="s-bill">
         <option value="0.35" selected>Introduced (today)</option>
         <option value="0.5">Reported by committee</option>
-        <option value="0.8">Folded into an NDAA</option>
+        <option value="0.8">Folded into a National Defense Authorization Act (NDAA)</option>
         <option value="1">Enacted</option>
       </select>
-      <label for="s-fn">FCC 26-50 FNPRM (firmware, HBOM/SBOM)</label>
+      <label for="s-fn">FCC 26-50 Further Notice of Proposed Rulemaking (FNPRM): firmware and hardware and software bills of materials (HBOM/SBOM)</label>
       <select id="s-fn">
         <option value="0.6" selected>Proposed (today)</option>
         <option value="1">Adopted</option>
         <option value="0">Withdrawn</option>
       </select>
-      <div class="tog"><input type="checkbox" id="s-fed" checked><label for="s-fed" style="margin:0">Site serves federal / DoD / NSS tenants</label></div>
+      <fieldset class="ready"><legend>Ready injects</legend>
+        <p class="note" style="margin:0 0 4px">Switch an inject on to add its drivers to the board. The first two are law today; the third is a scenario.</p>
+        <div class="tog"><input type="checkbox" id="s-labs" checked><label for="s-labs" style="margin:0">FCC test-lab rule: US or reciprocal labs only from Dec 1, 2028 <span class="ev A">Adopted</span></label></div>
+        <div class="tog"><input type="checkbox" id="s-dcr" checked><label for="s-dcr" style="margin:0">BIS Data Center Rule: remote access by companies from Country Group D:5 (countries under a US arms embargo, including China) <span class="ev E">Enacted</span></label></div>
+        <div class="tog"><input type="checkbox" id="s-prod"><label for="s-prod" style="margin:0">InnoLight / Eoptolink named on the Covered List (curb written as a producer listing) <span class="ev N">Analyst</span></label></div>
+      </fieldset>
+      <div class="tog"><input type="checkbox" id="s-fed" checked><label for="s-fed" style="margin:0">Site serves federal / Department of Defense (DoD) / NSS tenants</label></div>
       <button type="button" id="reset">Reset to today</button>
     </div>
     <div>
       <div class="board-h"><b>Decision weight, 0 to 100</b>
         <div class="legend"><span><i class="t-now"></i>Decide now (60+)</span><span><i class="t-plan"></i>Plan this quarter (40–59)</span><span><i class="t-watch"></i>Monitor (&lt;40)</span></div>
       </div>
+      <div class="lens" role="group" aria-label="Case-study lens"><span class="ll">Case-study lens</span><button type="button" data-lens="" aria-pressed="true">All decisions</button><button type="button" data-lens="fw" aria-pressed="false">Fairwater</button><button type="button" data-lens="mx" aria-pressed="false">Maia 200</button></div>
+      <div class="lensbox" id="lensbox" aria-live="polite" hidden></div>
+      <p class="active" id="active"></p>
       <div id="board" role="list"></div>
       <div class="detail" id="detail" aria-live="polite"></div>
-      <p class="note">Weight = probability that the drivers bind × stakes (impact and lock-in). "No-regret" marks a step worth taking whatever the weight. Select a row to see its drivers and the moves that reduce it. Method: <a href="#method">How the weights work</a>.</p>
+      <p class="note">Weight = probability that the drivers bind × stakes (impact and lock-in). "No-regret" marks a step worth taking whatever the weight. Select a row to see its drivers and the moves that reduce it. Pick a case-study lens to see which decision comes first for that build and which inject hits it hardest. Method: <a href="#method">How the weights work</a>.</p>
     </div>
   </section>
 </div>
 
 <div class="tocwrap"><div class="wrap"><nav class="toc" aria-label="Sections">
-  <a href="#instruments">Instruments</a><a href="#timeline">Timeline</a><a href="#elements">Critical elements</a><a href="#decisions">Decision register</a><a href="#method">Weighting method</a><a href="#counsel">Questions for counsel</a><a href="#glossary">Glossary</a><a href="#sources">Sources</a>
+  <a href="#explain">Key questions</a><a href="#background">Background</a><a href="#instruments">Instruments</a><a href="#injects">Injects and impact</a><a href="#candidates">Candidate injects</a><a href="#cases">Microsoft case studies</a><a href="#noregret">No-regret moves</a><a href="#timeline">Timeline</a><a href="#elements">Critical elements</a><a href="#decisions">Decision register</a><a href="#method">Weighting method</a><a href="#counsel">Questions for counsel</a><a href="#glossary">Glossary</a><a href="#sources">Sources</a>
 </nav></div></div>
 
 <div class="wrap">
+
+<section class="band" id="explain">
+  <h2>Key questions answered: why Microsoft, what 3.2T means, the 1260H list and Section 5949, and LPO versus CPO</h2>
+  <p class="sub">Four short explainers for readers new to the topic. Each links to its sources.</p>
+  <div class="cols xg">
+    <article class="el xb" id="x-ms"><h3>Why Microsoft is the test case</h3>
+      <ul>
+        <li><b>It is fighting the curb.</b> Reuters reported on Nov 10, 2026 that Microsoft is lobbying the administration to drop the transceiver curb. Microsoft declined to comment.</li>
+        <li><b>It builds at the largest scale.</b> 35 US datacenters under construction and 134 planned (Cleanview data cited by Reuters). Fairwater alone links hundreds of thousands of graphics processing units (GPUs), each link needing optics.</li>
+        <li><b>It designs its own hardware.</b> For its own chips and racks, such as Maia 200, Microsoft or its contract manufacturer is the FCC applicant, so the component rule is its own compliance problem, not a supplier's.</li>
+        <li><b>It sells to the government.</b> Azure Government runs Secret and Top Secret clouds, where the defense purchasing bans below apply.</li>
+        <li><b>It has not disclosed its suppliers</b>, so the parts lists here are illustrative.</li>
+      </ul>
+      <div class="srcl"><a href="https://finance.yahoo.com/technology/articles/microsoft-pushes-trump-halt-ban-182245631.html" target="_blank" rel="noopener">Reuters via Yahoo Finance: Microsoft lobbying (Nov 10, 2026)</a><a href="https://azure.microsoft.com/en-us/solutions/government" target="_blank" rel="noopener">Azure for US Government</a></div>
+    </article>
+    <article class="el xb" id="x-32t"><h3>What is 3.2T? Is the curb about the whole US market?</h3>
+      <p><b>3.2T is a speed class, not a market.</b> It means one optical transceiver module carries 3.2 terabits of data per second. Today's artificial intelligence (AI) fabrics run on 800 gigabit (800G) and 1.6T modules; 3.2T is the next generation, expected to ramp around 2028 to 2029.</p>
+      <p><b>No, the reported curb would not cover the whole US market.</b> As reported, it would refuse FCC authorization only to <i>new</i> models, made by Chinese companies, at 3.2T and faster. It would leave alone:</p>
+      <ul><li>models already authorized, which can keep being sold;</li><li>1.6T, 800G and slower modules;</li><li>non-Chinese makers;</li><li>possibly, Chinese models with 65% or more US-sourced parts value (reported, not confirmed).</li></ul>
+      <p>Its reach grows over time, because every new AI fabric moves up to the next speed. Chinese makers supply about two-thirds of transceivers worldwide, so the 3.2T generation is where supply gets tight.</p>
+      <div class="srcl"><a href="https://jpozo.substack.com/p/pozos-photonics-intelligence-briefing-047" target="_blank" rel="noopener">Reuters Nov 17 summary</a><a href="https://roctelecom.com/insights/fcc-optical-module-rules-update/" target="_blank" rel="noopener">3.2T phase-in and 65% readout</a><a href="https://www.govinfosecurity.com/us-fcc-weighs-chinese-transceiver-supply-chain-crackdown-a-32584" target="_blank" rel="noopener">GovInfoSecurity: no FCC text yet</a></div>
+    </article>
+    <article class="el xb" id="x-1260h"><h3>What are the 1260H list and Section 5949?</h3>
+      <p><b>Section 1260H list.</b> Section 1260H of the fiscal 2021 NDAA requires the DoD to publish a yearly list of "Chinese military companies" working in the US. Zhongji InnoLight, one of the largest transceiver makers, was added on June 8, 2026. Being listed does not ban anything by itself.</p>
+      <p><b>Section 805</b> of the fiscal 2024 NDAA turns the list into buying bans. The DoD may not contract directly with a listed company from Jun 30, 2026, and may not buy goods that company produced through other suppliers from Jun 30, 2027.</p>
+      <p><b>Section 5949</b> of the fiscal 2023 NDAA bars federal agencies, from Dec 23, 2027, from buying electronic products that contain chips from covered Chinese makers (SMIC, YMTC, CXMT and others). A proposed Federal Acquisition Regulation (FAR) rule sets out how contractors certify.</p>
+      <p><b>What it means for Microsoft:</b> these laws bind federal buying, not commercial datacenters. They matter only for capacity sold to the DoD or other agencies, such as Azure Government regions. That is what the "Serve federal national-security tenants" switch turns on.</p>
+      <div class="srcl"><a href="https://public-inspection.federalregister.gov/2026-11571.pdf" target="_blank" rel="noopener">1260H list notice (Jun 10, 2026)</a><a href="https://www.businessdefense.gov/805-waiver-request.html" target="_blank" rel="noopener">Section 805 guidance</a><a href="https://federalnewsnetwork.com/defense-main/2026/07/dod-issues-guidance-as-ban-on-chinese-companies-takes-effect/" target="_blank" rel="noopener">Section 805 phases</a><a href="https://www.federalregister.gov/documents/2026/02/17/2026-03065/federal-acquisition-regulation-prohibition-on-certain-semiconductor-products-and-services" target="_blank" rel="noopener">FAR proposed rule, Section 5949</a></div>
+    </article>
+    <article class="el xb" id="x-lpo"><h3>What are linear-drive pluggable optics (LPO) and co-packaged optics (CPO)?</h3>
+      <p>Every link in an AI fabric needs an optical engine to turn electrical signals into light. There are four ways to build that link:</p>
+      <ul>
+        <li><b>Pluggable transceiver (today's norm):</b> a module that plugs into the front of a switch, with lasers and a digital signal processor (DSP) inside. Easy to buy from several vendors and swap.</li>
+        <li><b>LPO:</b> still a pluggable module, but with no DSP inside; the switch chip drives the signal directly. Less power and cost, fewer chips in the module, but shorter reach and tighter matching to the switch.</li>
+        <li><b>CPO:</b> the optical engines sit in the same package as the switch chip, so there are no front-panel modules. Large power savings, but the optics come with the switch: you cannot change optics supplier, and if the optical-engine maker were put on the Covered List, the whole switch would need a new authorization.</li>
+        <li><b>Copper or active electrical cables (AEC):</b> electrical cables for very short links inside a rack. No optics at all.</li>
+      </ul>
+      <p><b>Why it matters:</b> choosing LPO, CPO or copper changes how many transceivers a build buys and from whom. That is one way to reduce exposure to a transceiver curb. But CPO from a maker that later gets listed moves the problem into the switch itself.</p>
+    </article>
+  </div>
+</section>
+
+<section class="band" id="background">
+  <h2>Background: seven years of tightening, from named companies to whole product categories to the parts inside them</h2>
+  <p class="sub">Each stage reused the tools of the one before and widened their reach. Optical transceivers are the next logical step. Knowing this history helps counsel judge how likely the reported curb is and what shape it would take.</p>
+  <div class="tl" id="bg"></div>
+  <p class="note">Why optics now: Chinese suppliers make about two-thirds of the world's transceivers, and advanced modules carry reprogrammable firmware, which the S.5548 sponsors cite as the security concern. China has a counter-lever: since February 2025 it has licensed exports of indium phosphide, the laser substrate inside most modules, and released them slowly.</p>
+</section>
+
+<section class="band" id="injects">
+  <h2>The eight injects: what each simulates, how the engine treats a part, and how hard it hits the two case studies</h2>
+  <p class="sub">An inject (codes start with INJ) is one regulatory signal turned into rules the simulation can apply. Impact ratings are for the Microsoft case studies below, at today's evidence. High means a build phase or a fleet-wide SKU decision is at stake. Medium means specific parts need re-qualification or proof. Low means no direct exposure unless the facts change.</p>
+  <div class="scroll"><table class="stack" id="injTable"><thead><tr><th>Inject</th><th>Status</th><th>What it simulates</th><th>How the engine treats a part</th><th class="cf">Fairwater</th><th class="cm">Maia 200</th><th>Decisions it moves</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="band" id="candidates">
+  <h2>Eight more injects to consider, ranked by how ready they are to load</h2>
+  <p class="sub">Each one comes from something that happened, or was formally previewed, in 2025–2026. "Ready" means there is official text to model now. "Watch" means build the inject but keep it switched off until a trigger fires. Three of them work through a different lever from the FCC: who tests the device, who may buy US parts, and who supplies raw materials.</p>
+  <div class="scroll"><table class="stack" id="candTable"><thead><tr><th>Candidate inject</th><th>Status</th><th>What happened</th><th>Why it matters for optics and datacenters</th><th class="cf">Fairwater</th><th class="cm">Maia 200</th><th>Readiness</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="band" id="cases">
+  <h2>Two Microsoft case studies: switch between them with the toggle</h2>
+  <p class="sub">Microsoft is the clearest real-world test. Reuters reported on Nov 10, 2026 that it is lobbying the administration to drop the transceiver curb. It has 35 US datacenters under construction and 134 planned (Cleanview data cited by Reuters). Microsoft declined to comment and hasn't disclosed its transceiver suppliers, so every supplier and quantity in the parts lists below is illustrative. Public facts are marked as Microsoft-stated or reported.</p>
+  <div class="cstog" role="group" aria-label="Switch case study"><span class="ll">Case study</span><button type="button" data-cs="fw" aria-pressed="true">Fairwater</button><button type="button" data-cs="mx" aria-pressed="false">Maia 200</button></div>
+  <div id="cs"></div>
+</section>
+
 <section class="band" id="instruments">
   <h2>Seven instruments. Four bind today, and none of them restricts Chinese transceivers in commercial sites</h2>
   <p class="sub">Each row is one inject in the simulation. The evidence mark tells you how far to trust it: a solid mark means enacted, a box means adopted, a dashed box means proposed, and a dotted box means reported.</p>
   <div class="scroll"><table class="stack" id="instTable"><thead><tr><th>Instrument</th><th>Status</th><th>Who is bound</th><th>What triggers it</th><th>What it does not reach</th><th>Key date</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="band" id="noregret">
+  <h2>No-regret moves: ten steps that pay off whether the curb is adopted, rewritten or shelved</h2>
+  <p class="sub">A move is no-regret when it is cheap, reversible and still useful in every scenario, including the one where nothing new is adopted. The grid shows why: every row has value in every column. Tick moves off as your team completes them. Ticks are kept in this browser only.</p>
+  <div class="nrbar"><b id="nrDone">0</b> of <span id="nrTot">10</span> done <button type="button" id="nrReset">Clear ticks</button></div>
+  <div class="scroll"><table class="nrt" id="nrTable"><thead><tr><th>Move</th><th>Owner</th><th>Cost</th><th title="Curb shelved">Curb shelved</th><th title="Curb adopted from 3.2T with 65% exemption">Curb adopted</th><th title="InnoLight / Eoptolink listed by name">Named-producer listing</th><th title="S.5548 language passes, e.g. in an NDAA">S.5548 enacted</th><th title="BIS affiliates rule returns or China minerals suspension lapses">Export-control cliff</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">● strong value &nbsp; ○ some value. Each move's first step and evidence of completion are listed under it.</p>
 </section>
 
 <section class="band" id="timeline">
@@ -218,7 +363,7 @@ dl.gl dt{font-weight:700;padding-right:12px}
       <li><a href="https://public-inspection.federalregister.gov/2026-18535.pdf">Federal Register final rule, effective Oct 13, 2026</a></li>
       <li><a href="https://public-inspection.federalregister.gov/2026-16197.pdf">Federal Register Third FNPRM</a></li>
       <li><a href="https://www.fcc.gov/supplychain/coveredlist">FCC Covered List (live) and Conditional Approvals</a></li>
-      <li><a href="https://docs.fcc.gov/public/attachments/DA-26-278A1.pdf">DA 26-278, foreign-produced routers</a></li>
+      <li><a href="https://docs.fcc.gov/public/attachments/DA-26-278A1.pdf">DA 26-278 (an FCC order issued under delegated authority, DA), foreign-produced routers</a></li>
       <li><a href="https://docs.fcc.gov/public/attachments/DA-26-786A1.pdf">DA 26-786, power inverters and robots</a> and <a href="https://docs.fcc.gov/public/attachments/DA-26-870A1.pdf">DA 26-870 modification</a></li>
       <li><a href="https://docs.fcc.gov/public/attachments/DA-26-635A1.pdf">DA 26-635, import/marketing ban on previously authorized covered equipment</a></li>
       <li><a href="https://docs.fcc.gov/public/attachments/DA-26-390A1.txt">DA 26-390</a>, <a href="https://docs.fcc.gov/public/attachments/DA-26-768A1.pdf">DA 26-768</a>, <a href="https://docs.fcc.gov/public/attachments/DA-26-957A1.pdf">DA 26-957</a>: router Conditional Approval terms</li>
@@ -237,6 +382,26 @@ dl.gl dt{font-weight:700;padding-right:12px}
       <li><a href="https://www.dlapiper.com/en-ca/insights/publications/2026/07/fcc-adds-foreign-made-power-inverters-and-advanced-robotics">DLA Piper on inverter Conditional Approvals</a></li>
       <li><a href="https://federalnewsnetwork.com/defense-main/2026/07/dod-issues-guidance-as-ban-on-chinese-companies-takes-effect/">Federal News Network on Section 805 phases</a></li>
       <li><a href="https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/">TrendForce on indium phosphide supply</a></li>
+      <li><a href="https://www.congress.gov/crs-product/LSB10895">Congressional Research Service (CRS): FCC 2022 rules banning authorizations of covered equipment</a></li>
+      <li><a href="https://cset.georgetown.edu/article/fcc-bans-sale-of-new-devices-from-chinese-companies-huawei-zte-and-others">Center for Security and Emerging Technology (CSET): Secure Equipment Act and the 2022 order</a></li>
+    </ul><h3>Candidate injects</h3><ul class="src">
+      <li><a href="https://www.wiley.law/alert-FCC-Further-Restricts-Foreign-Participation-in-Equipment-Authorization-Program-Seeks-Comment-on-Additional-Bad-Labs-Safeguards">Wiley: FCC "Bad Labs" Third Report and Order (R&O) (Oct 29, 2026)</a></li>
+      <li><a href="https://www.compliancetestservices.com/ingress/fcc-test-lab-reciprocity-third-ro-2028">Dec 1, 2028 reciprocal-lab cutoff</a></li>
+      <li><a href="https://kpmg.com/us/en/taxnewsflash/news/2026/11/bis-affiliates-rule-suspension.html">KPMG: BIS Affiliates Rule suspension to Jan 10, 2027</a></li>
+      <li><a href="https://casrai.org/news/china-mofcom-extends-gallium-germanium-antimony-us-export-suspension-jan-2027">China extends gallium/germanium pause to Jan 27, 2027</a></li>
+      <li><a href="https://www.ape-m.com/en/china-export-controls">Tracker: China critical-metals controls incl. indium</a></li>
+      <li><a href="https://www.dorsey.com/insights/united-states-to-restrict-items-to-data-centers-that-provide-remote-access-to-china-and-other-countries">Dorsey: BIS Data Center Rule (Nov 16, 2026)</a></li>
+      <li><a href="https://internationaltradetoday.com/article/2025/09/04/bis-previews-new-icts-rules-for-data-centers-network-devices-connected-vehicles-2509040056?BC=bc_6a0b6221af463">BIS previews ICTS data-center networking rule</a></li>
+      <li><a href="https://casrai.org/news/bis-retn-us-llc-icts-supply-chain-prohibition-final-determination-2026-24367">ICTS Final Determination against RETN</a></li>
+      <li><a href="https://www.ghy.com/trade-compliance/us-25-percent-tariff-semiconductors-section-232">Section 232 semiconductor tariff and data-center exemption</a></li>
+    </ul><h3>Microsoft case studies</h3><ul class="src">
+      <li><a href="https://finance.yahoo.com/technology/articles/microsoft-pushes-trump-halt-ban-182245631.html">Microsoft lobbying against the curb (Reuters, Nov 10, 2026) and Coherent capacity</a></li>
+      <li><a href="https://www.insidedeeptech.com/microsoft-fairwater-ai-superfactory-wisconsin-atlanta-full-guide">Fairwater guide: sites, dates, 800G two-tier Ethernet, SONiC</a></li>
+      <li><a href="https://azure.microsoft.com/en-us/blog/microsofts-strategic-ai-datacenter-planning-enables-seamless-large-scale-nvidia-rubin-deployments">Azure blog: Vera Rubin NVL72 in Fairwater sites</a></li>
+      <li><a href="https://techcommunity.microsoft.com/blog/azureinfrastructureblog/maia-200-software-defined-dataflow-and-all-ethernet-networking-for-efficient-inf/4548198">Microsoft: Maia 200 all-Ethernet networking</a></li>
+      <li><a href="https://www.datacenterdynamics.com/en/news/microsoft-unveils-maia-200-inferencing-chip">DatacenterDynamics (DCD): Maia 200 regions (Iowa, Arizona)</a></li>
+      <li><a href="https://finance.yahoo.com/news/marvell-stock-rises-broadcom-hopes-174950288.html">Maia 200 rack composition and ramp (BNP Paribas, reported)</a></li>
+      <li><a href="https://azure.microsoft.com/en-us/solutions/government">Azure for US Government: Secret and Top Secret clouds</a></li>
     </ul></div>
   </div>
 </section>
@@ -250,12 +415,12 @@ const EV={E:'Enacted',A:'Adopted',P:'Proposed',R:'Reported',N:'Analyst'};
 const ev=k=>`<span class="ev ${k}">${EV[k]}</span>`;
 
 const INST=[
- {n:'FCC 26-50 component rule (47 CFR 2.902–2.903)',e:'E',who:'Applicants for new FCC equipment authorization: manufacturers, importers, white-label brands, TCBs',trig:'A device contains a logic-bearing hardware component produced by a Covered List entity (including subsidiaries and affiliates), and the device would be barred if that entity had made it. "Produced by" is judged on the totality of the circumstances.',not:'Previously authorized equipment. Pending applications, unless amended to change a logic-bearing part. Purely mechanical or fixed non-programmable parts. Firmware. It applies only to producer-based entries, not to production-location categories such as routers, inverters or drones.',d:'Effective Oct 13, 2026'},
+ {n:'FCC 26-50 component rule (Title 47, Code of Federal Regulations (CFR), 2.902–2.903)',e:'E',who:'Applicants for new FCC equipment authorization: manufacturers, importers, white-label brands, telecommunication certification bodies (TCBs)',trig:'A device contains a logic-bearing hardware component produced by a Covered List entity (including subsidiaries and affiliates), and the device would be barred if that entity had made it. "Produced by" is judged on the totality of the circumstances.',not:'Previously authorized equipment. Pending applications, unless amended to change a logic-bearing part. Purely mechanical or fixed non-programmable parts. Firmware. It applies only to producer-based entries, not to production-location categories such as routers, inverters or drones.',d:'Effective Oct 13, 2026'},
  {n:'FCC 26-50 Third FNPRM',e:'P',who:'Same, if adopted',trig:'Would split the Covered List into producer-based and production-location-based categories, add white-label rules and HBOM/SBOM disclosure, and possibly extend the ban to software/firmware or to any component from a foreign-adversary-controlled producer',not:'Nothing yet. It is a proposal.',d:'Open proceeding'},
  {n:'Reported FCC curb on new Chinese optical transceiver models',e:'R',who:'Would bind applicants for new transceiver authorizations. Installed and previously authorized models are reportedly untouched.',trig:'Reported: phase-in from the 3.2T generation, with a possible exemption at 65% or more US-sourced BOM value',not:'As of this week there is no draft text, no named proceeding and no published threat determination. InnoLight, Eoptolink, Dongshan Precision and TFC are not on the Covered List.',d:'Reuters, Nov 17, 2026: pressing ahead'},
  {n:'S.5548, Securing NSS from Chinese Optical Transceivers Act',e:'P',who:'Executive agencies procuring for national security systems, and by flow-down their contractors',trig:'Covered transceivers from InnoLight and Eoptolink and affiliates, with authority to name more. Extends the Section 5949 semiconductor model.',not:'Commercial data centers that don\'t sell into NSS. Five-year transition, with waivers available.',d:'Introduced Sep 24, 2026'},
- {n:'Section 1260H list + FY24 NDAA Section 805',e:'E',who:'DoD contracting, and contractors through DFARS',trig:'Zhongji InnoLight was listed June 8, 2026. The direct ban on DoD contracts with listed entities and the entities they control started June 30, 2026. The indirect ban, which reaches goods produced by listed entities through other contractors, starts June 30, 2027.',not:'Civil agencies and commercial buyers. Some services that connect to third-party facilities.',d:'Jun 30, 2026 and Jun 30, 2027'},
- {n:'FY23 NDAA Section 5949 (semiconductors)',e:'A',who:'Executive agencies, and contractors through certification',trig:'Electronic products that contain covered Chinese semiconductors (SMIC, YMTC, CXMT and others)',not:'Equipment acquired before the effective date, including its spares, per the proposed FAR rule. Contractors may reasonably rely on supplier certifications.',d:'Effective Dec 23, 2027'},
+ {n:'Section 1260H list + FY24 NDAA Section 805',e:'E',who:'DoD contracting, and contractors through the Defense Federal Acquisition Regulation Supplement (DFARS)',trig:'Zhongji InnoLight was listed June 8, 2026. The direct ban on DoD contracts with listed entities and the entities they control started June 30, 2026. The indirect ban, which reaches goods produced by listed entities through other contractors, starts June 30, 2027.',not:'Civil agencies and commercial buyers. Some services that connect to third-party facilities.',d:'Jun 30, 2026 and Jun 30, 2027'},
+ {n:'FY23 NDAA Section 5949 (semiconductors)',e:'A',who:'Executive agencies, and contractors through certification',trig:'Electronic products that contain covered Chinese semiconductors (SMIC, YMTC, CXMT and others)',not:'Equipment acquired before the effective date, including its spares, per the proposed Federal Acquisition Regulation (FAR) rule. Contractors may reasonably rely on supplier certifications.',d:'Effective Dec 23, 2027'},
  {n:'Category Covered List entries: consumer-grade routers and power inverters',e:'E',who:'Applicants for new authorizations of foreign-produced devices in those categories',trig:'Production abroad (Buy American "domestic end product" test for inverters), unless DoW or DHS grants a Conditional Approval that is tied to an onshoring plan with quarterly updates',not:'Previously authorized models. US-produced routers that contain foreign parts. Enterprise and datacenter routers, which the router entry doesn\'t name.',d:'Mar 23 and Jul 28, 2026'}
 ];
 
@@ -293,21 +458,22 @@ const ELS=[
 
 const DEC=[
  {id:'fed',n:'Federal / NSS tenant segregation',s:'Separate halls or fabrics on a vetted supply chain',o:'Legal + Design',I:4,L:5,dr:[['Section 805 indirect ban',()=>1,.8,1],['Section 5949 analog',()=>1,.5,1],['S.5548',()=>V.bill,1,1]],by:'Before Jun 30, 2027 (Section 805 indirect ban)',chg:'S.5548 folded into an NDAA, or a site with no federal tenants',mv:'Map NSS workloads, zone them physically, and require Section 805 and 5949 certifications from suppliers to those zones'},
- {id:'gen',n:'Optics generation timing',s:'How long to stay on 1.6T, and when to qualify 3.2T',o:'Design + Procurement',I:5,L:5,dr:[['Transceiver curb',()=>V.curb,1,0],['InP export licensing',()=>1,.3,0]],by:'Before Phase 2 orders (about 2028)',chg:'Draft FCC text naming 3.2T, or the curb being shelved',mv:'Qualify two non-Chinese 3.2T sources in parallel, and keep the 1.6T fabric extensible'},
- {id:'arch',n:'Architecture shift: LPO, CPO or copper',s:'Fewer or different optics in the fabric',o:'Design',I:4,L:5,dr:[['Transceiver curb',()=>V.curb,.8,0],['InP export licensing',()=>1,.3,0],['Producer-listing cascade to CPO hosts',()=>V.type==='prod'?Math.max(V.curb,.2):.05,1,0]],by:'Next fabric design review',chg:'Curb written as a named-producer listing, which makes CPO from a listed maker a host-device problem',mv:'Copper or AEC in-rack, LPO where the reach allows, and CPO only from a switch vendor with a clean optics chain'},
- {id:'sup',n:'Transceiver supplier mix',s:'Share of Chinese vs. US and allied modules',o:'Procurement',I:5,L:3,dr:[['Transceiver curb',()=>V.curb,1,0],['S.5548',()=>V.bill,.6,1],['1260H / Section 805',()=>1,.3,1]],by:'Next supply agreement renewal',chg:'Adoption of the curb or of S.5548; Western capacity coming online',mv:'Dual-source every high-volume SKU, write volume flex into contracts, and track Coherent and Lumentum capacity'},
- {id:'pow',n:'Power chain sourcing: inverters, BESS, UPS',s:'Domestic or Conditionally Approved equipment',o:'Procurement + Engineering',I:3,L:4,dr:[['Inverter Covered List entry',()=>1,.8,0]],by:'Before power refresh; vendor applications due Jan 1, 2028',chg:'The vendor receives or loses a Conditional Approval',mv:'Ask each vendor about its Conditional Approval status and onshoring plan, and plan a second source'},
- {id:'k',n:'Contract terms and flow-downs',s:'Reps, change-in-law, HBOM delivery, notice, certifications',o:'Legal',I:4,L:1,nr:1,dr:[['Component rule',()=>1,.5,0],['Transceiver curb',()=>V.curb,.7,0],['S.5548 / 5949 certifications',()=>Math.max(V.bill,1*.6),.6,1]],by:'Now, in every new supply agreement',chg:'Rarely. This step is worth taking whichever way the evidence moves.',mv:'Require origin and producer representations, sub-component disclosure, a duty to notify of listings, and termination or substitution rights'},
- {id:'aud',n:'Inside-the-box audit of switches and servers',s:'Logic-bearing sub-component provenance',o:'Compliance',I:3,L:2,dr:[['Component rule',()=>1,.7,0],['FNPRM extension',()=>V.fn,.5,0]],by:'Before any new model or hardware revision',chg:'FNPRM adopted with firmware or any-component scope',mv:'Get an HBOM from each OEM for every new SKU, and screen producers and parents in Sayari'},
- {id:'hb',n:'HBOM / SBOM evidence program',s:'Records that make exemptions and certifications defensible',o:'Compliance',I:3,L:1,nr:1,dr:[['FNPRM disclosure',()=>V.fn,1,0],['65% exemption proof',()=>V.curb,.8,0],['Conditional Approval filings',()=>1,.5,0]],by:'Now',chg:'FNPRM withdrawn and curb shelved',mv:'Keep per-part FCC IDs, production sites, parent entities and BOM value shares in one register'},
- {id:'ltb',n:'Lock authorized SKUs / last-time buy',s:'Buy forward before new-model rules bite',o:'Procurement',I:4,L:3,dr:[['Transceiver curb',()=>V.curb,1,0],['Grandfather withdrawal precedent',()=>1,.2,0]],by:'Before the curb\'s effective date',chg:'Signs the FCC would also bar import of previously authorized transceivers',mv:'Stage buys rather than one bulk purchase, and price in carrying cost and the risk that grandfathering is withdrawn'},
- {id:'mg',n:'Management plane: OOB routers, BMCs, consoles',s:'Small devices that carry logic',o:'Engineering',I:2,L:1,dr:[['Router category entry',()=>1,.3,0],['Router approval expiries',()=>1,.4,0],['Component rule',()=>1,.3,0]],by:'Oct 31, 2027 (first approval expiries)',chg:'Router entry extended beyond consumer grade',mv:'Inventory OOB gear, prefer enterprise or US-produced units, and track approval end dates'},
+ {id:'gen',n:'Optics generation timing',s:'How long to stay on 1.6 terabit-per-second (1.6T) optics, and when to qualify 3.2 terabit-per-second (3.2T) optics',o:'Design + Procurement',I:5,L:5,dr:[['Transceiver curb',()=>V.curb,1,0],['InP export licensing',()=>1,.3,0],['Test-lab rule (Dec 1, 2028)',()=>V.labs,.4,0]],by:'Before Phase 2 orders (about 2028)',chg:'Draft FCC text naming 3.2T, or the curb being shelved',mv:'Qualify two non-Chinese 3.2T sources in parallel, and keep the 1.6T fabric extensible'},
+ {id:'arch',n:'Architecture shift: linear-drive pluggable optics (LPO), co-packaged optics (CPO) or copper',s:'Fewer or different optics in the fabric',o:'Design',I:4,L:5,dr:[['Transceiver curb',()=>V.curb,.8,0],['InP export licensing',()=>1,.3,0],['Producer-listing cascade to CPO hosts',()=>V.prod?Math.max(V.curb,.2):.05,1,0]],by:'Next fabric design review',chg:'Curb written as a named-producer listing, which makes CPO from a listed maker a host-device problem',mv:'Copper or AEC in-rack, LPO where the reach allows, and CPO only from a switch vendor with a clean optics chain'},
+ {id:'sup',n:'Transceiver supplier mix',s:'Share of Chinese vs. US and allied modules',o:'Procurement',I:5,L:3,dr:[['Transceiver curb',()=>V.curb,1,0],['S.5548',()=>V.bill,.6,1],['1260H / Section 805',()=>1,.3,1],['Test-lab rule (Dec 1, 2028)',()=>V.labs,.4,0],['Named listing: affiliates, no overseas escape',()=>V.prod?Math.max(V.curb,.2):0,.5,0]],by:'Next supply agreement renewal',chg:'Adoption of the curb or of S.5548; Western capacity coming online',mv:'Dual-source every high-volume SKU, write volume flex into contracts, and track Coherent and Lumentum capacity'},
+ {id:'pow',n:'Power chain sourcing: inverters, battery energy storage systems (BESS), uninterruptible power supplies (UPS)',s:'Domestic or Conditionally Approved equipment',o:'Procurement + Engineering',I:3,L:4,dr:[['Inverter Covered List entry',()=>1,.8,0]],by:'Before power refresh; vendor applications due Jan 1, 2028',chg:'The vendor receives or loses a Conditional Approval',mv:'Ask each vendor about its Conditional Approval status and onshoring plan, and plan a second source'},
+ {id:'k',n:'Contract terms and flow-downs',s:'Reps, change-in-law, HBOM delivery, notice, certifications',o:'Legal',I:4,L:1,nr:1,dr:[['Component rule',()=>1,.5,0],['Transceiver curb',()=>V.curb,.7,0],['S.5548 / 5949 certifications',()=>Math.max(V.bill,1*.6),.6,1],['BIS Data Center Rule assurances',()=>V.dcr,.3,0]],by:'Now, in every new supply agreement',chg:'Rarely. This step is worth taking whichever way the evidence moves.',mv:'Require origin and producer representations, sub-component disclosure, a duty to notify of listings, and termination or substitution rights'},
+ {id:'aud',n:'Inside-the-box audit of switches and servers',s:'Logic-bearing sub-component provenance',o:'Compliance',I:3,L:2,dr:[['Component rule',()=>1,.7,0],['FNPRM extension',()=>V.fn,.5,0],['Test-lab rule (Dec 1, 2028)',()=>V.labs,.3,0],['Named listing cascades to host devices',()=>V.prod?Math.max(V.curb,.2):0,.6,0]],by:'Before any new model or hardware revision',chg:'FNPRM adopted with firmware or any-component scope',mv:'Get an HBOM from each OEM for every new SKU, and screen producers and parents in Sayari'},
+ {id:'hb',n:'HBOM / SBOM evidence program',s:'Records that make exemptions and certifications defensible',o:'Compliance',I:3,L:1,nr:1,dr:[['FNPRM disclosure',()=>V.fn,1,0],['65% exemption proof',()=>V.curb,.8,0],['Conditional Approval filings',()=>1,.5,0],['Test-lab rule (Dec 1, 2028)',()=>V.labs,.5,0]],by:'Now',chg:'FNPRM withdrawn and curb shelved',mv:'Keep per-part FCC IDs, production sites, parent entities and BOM value shares in one register'},
+ {id:'ltb',n:'Lock authorized stock-keeping units (SKUs) / last-time buy',s:'Buy forward before new-model rules bite',o:'Procurement',I:4,L:3,dr:[['Transceiver curb',()=>V.curb,1,0],['Grandfather withdrawal precedent',()=>1,.2,0],['Test-lab rule (Dec 1, 2028)',()=>V.labs,.4,0]],by:'Before the curb\'s effective date',chg:'Signs the FCC would also bar import of previously authorized transceivers',mv:'Stage buys rather than one bulk purchase, and price in carrying cost and the risk that grandfathering is withdrawn'},
+ {id:'kyc',n:'Tenant screening for D:5 remote access',s:'Who may rent the capacity',o:'Compliance + Sales',I:4,L:2,dr:[['BIS Data Center Rule',()=>V.dcr,1,0]],by:'Now (rule in force)',chg:'Rule withdrawn or thresholds raised',mv:'Check each customer\'s ultimate parent at onboarding, calculate TPP across linked sites, and add contractual assurances'},
+ {id:'mg',n:'Management plane: out-of-band (OOB) routers, baseboard management controllers (BMCs), consoles',s:'Small devices that carry logic',o:'Engineering',I:2,L:1,dr:[['Router category entry',()=>1,.3,0],['Router approval expiries',()=>1,.4,0],['Component rule',()=>1,.3,0]],by:'Oct 31, 2027 (first approval expiries)',chg:'Router entry extended beyond consumer grade',mv:'Inventory OOB gear, prefer enterprise or US-produced units, and track approval end dates'},
  {id:'eng',n:'Regulatory engagement',s:'FNPRM comments, coalition positions',o:'Legal',I:2,L:1,dr:[['FNPRM',()=>V.fn,1,0]],by:'Comment windows as noticed',chg:'Proceeding closes',mv:'File or join comments on the scope of the HBOM rules and on the 65% measurement method'}
 ];
 
 const QS=[
  ['1. Would a transceiver curb be a producer listing or a production-location category?','It decides whether Thai output by InnoLight or Eoptolink helps, and whether the component rule could cascade to host switches with co-packaged optics.','Moves: architecture shift, supplier mix, optics generation'],
- ['2. Do our pluggable transceiver SKUs each hold their own FCC authorization, and by which route (certification or SDoC)?','A curb on new authorizations bites only where each module needs its own grant. The FNPRM also asks about requiring certification in Covered List sectors.','Moves: last-time buy, optics generation'],
+ ['2. Do our pluggable transceiver SKUs each hold their own FCC authorization, and by which route (certification or a supplier declaration of conformity (SDoC))?','A curb on new authorizations bites only where each module needs its own grant. The FNPRM also asks about requiring certification in Covered List sectors.','Moves: last-time buy, optics generation'],
  ['3. Who produced each module and its DSP and laser, and who ultimately controls them?','The totality-of-circumstances test and the 1260H "controlled by" language reach parents and affiliates. This is Sayari work.','Moves: audit, supplier mix, federal segregation'],
  ['4. How would the 65% US-content share be measured?','BOM value from US companies and a Buy American component-cost test can give opposite answers for the same module. Get the costed BOMs.','Moves: supplier mix, HBOM program'],
  ['5. Are we a contractor providing an NSS, or a commercial host for tenants who are?','That decides whether S.5548, Section 805 flow-downs and Section 5949 certifications reach us, or only our customers.','Moves: federal segregation, contract terms'],
@@ -330,8 +496,143 @@ const GL=[
  ['Grandfathering','Models authorized before a rule takes effect keep their authorization. The FCC can still bar their further import and marketing in a separate action.']
 ];
 
+const BG=[
+ ['2018–2019','Named companies, federal buying. Section 889 of the fiscal year (FY) 2019 NDAA bars agencies from buying, or contracting with firms that use, Huawei, ZTE, Hikvision, Dahua and Hytera telecom and video gear. The Secure and Trusted Communications Networks Act of 2019 creates the FCC Covered List.','E'],
+ ['Mar 12, 2021','The first Covered List names those five companies and their subsidiaries and affiliates. Carriers and service providers come later.','E'],
+ ['Nov 2021 – Nov 2022','From federal buying to the whole US market. The Secure Equipment Act (signed Nov 11, 2021) directs the FCC to stop authorizing Covered List gear. The FCC order of Nov 25, 2022 bars new authorizations and leaves previously authorized models alone. This is the "new models only" pattern the transceiver curb reportedly follows.','E'],
+ ['2021–2024','Chinese military companies. Section 1260H (FY2021 NDAA) creates DoD\'s annual list. Section 5949 (FY2023) bans federal purchase of products with covered Chinese chips from Dec 23, 2027. Section 805 (FY2024) turns the 1260H list into DoD procurement bans in 2026 and 2027. S.5548 copies the 5949 model for optics.','E'],
+ ['Dec 2025 – Jul 2026','Whole categories by place of production. National security determinations from a White House interagency body add foreign-produced drones, consumer routers, inverters and robots. No company is named, and the exit is a Department of War (DoW) or Department of Homeland Security (DHS) Conditional Approval tied to onshoring. The FCC may add items only on such a determination, which is the step a transceiver curb would still need.','E'],
+ ['Jun – Oct 2026','Inside the box, and back into the installed base. The FCC ends import and marketing of older previously authorized covered gear (June 26). The component rule takes effect Oct 13. The FNPRM floats HBOM/SBOM, firmware and splitting the list.','E'],
+ ['Aug – Nov 2026','Optics. Reuters reports a draft curb on new Chinese transceiver models (Aug 4). Hyperscalers lobby the White House (Sep–Nov). S.5548 is introduced (Sep 24). Reuters says the administration is pressing ahead (Nov 17). Still no FCC text.','R']
+];
+
+const INJ=[
+ {id:'INJ-FCC-26-50',e:'E',sim:'New FCC authorization refused for any device whose logic-bearing sub-component was produced by a Covered List entity.',eng:'Checks each part and its sub-components (management system-on-chip (SoC), digital signal processor (DSP), baseboard management controller (BMC), network interface card (NIC)). A match flags the parent and names the sub-component. Already-authorized SKUs show "installed base safe, next revision exposed".',f:['M','Commodity white-box switches on SONiC (Software for Open Networking in the Cloud, the Microsoft switch operating system) from several original design manufacturers (ODMs), plus new GB300 / Vera Rubin rack SKUs for Wisconsin 2: every new model needs sub-component provenance.'],m:['M','Microsoft-designed trays and racks put Microsoft or its ODM in the applicant role, so the audit is its own. No known Covered List parts.'],dec:'Inside-the-box audit · Contract terms'},
+ {id:'INJ-FNPRM-FW',e:'P',sim:'Possible extension to software and firmware from Covered List producers, plus HBOM/SBOM disclosure and a producer/location split of the list.',eng:'Parts with third-party firmware turn amber. Parts with an HBOM on file show "documented".',f:['M','SONiC is Microsoft\'s own switch operating system, which lowers exposure. Transceiver, NIC and BMC firmware is still vendor-supplied.'],m:['M','First-party silicon and transport stack. Third-party firmware in switches, optics and power gear remains.'],dec:'HBOM/SBOM program · Audit'},
+ {id:'INJ-OPTICS-3_2T',e:'R',sim:'Reported FCC curb on new Chinese transceiver models from the 3.2T generation, with a possible exemption at 65% or more US-sourced BOM value.',eng:'Matches optical transceivers with a China-headquartered maker at 3.2T or above. The 65% exemption is checked against us_bom_value_pct. Capped at amber because the evidence is only reported.',f:['H','Wisconsin 2 is due in 2028, inside the 3.2T ramp. The fabric runs 800 gigabit-per-second (800G) links between graphics processing units (GPUs) today on a two-tier Ethernet back-end. Coherent says calendar 2027 is "basically booked out".'],m:['M','Racks ramping from the second half of 2026 through 2027 use current-generation optics, which a new-model curb spares. The next Maia generation and its scale-out would land in the 3.2T window.'],dec:'Optics generation · Supplier mix · Architecture · Last-time buy'},
+ {id:'INJ-S5548',e:'P',sim:'Federal procurement ban on InnoLight and Eoptolink transceivers (and affiliates) in national security systems, five years after enactment.',eng:'Applies only to zones flagged federal_nss. Commercial zones are untouched.',f:['L','Commercial training capacity with no announced NSS use.'],m:['L','Live in commercial regions (US Central, US West 3). This becomes High only if Maia capacity goes into Azure Government Secret or Top Secret, which has not been announced.'],dec:'Federal segregation · Supplier mix'},
+ {id:'INJ-1260H',e:'E',sim:'InnoLight on DoD\'s 1260H list. DoD can\'t contract directly with it (from June 30, 2026), or for goods produced by it through others (from June 30, 2027).',eng:'Flags parts whose producer or parent is on the DoD 1260H list, in DoD-serving zones only.',f:['L','Not a DoD contract vehicle.'],m:['L','Same, unless capacity is sold into Azure Government DoD regions.'],dec:'Federal segregation · Contract terms'},
+ {id:'INJ-INVERTERS',e:'E',sim:'New foreign-produced power inverters blocked unless the model has a DoW or DHS Conditional Approval.',eng:'Matches inverter and BESS power-conversion parts made outside the US (Buy American test), unless an approval is on file.',f:['M','Site BESS and solar inverters and any grid-tie power conversion for a 2028 building. Whether UPS inverters fall in scope is a question for counsel.'],m:['M','Same question for the UPS and BESS serving inference regions.'],dec:'Power chain sourcing'},
+ {id:'INJ-ROUTERS',e:'E',sim:'New foreign-produced consumer-grade routers blocked unless Conditionally Approved.',eng:'Matches oob_router parts flagged consumer_grade.',f:['L','Datacenter and enterprise routers are not named in the entry.'],m:['L','Same.'],dec:'Management plane'},
+ {id:'INJ-CA-EXPIRY',e:'E',sim:'Router Conditional Approvals end between Oct 31, 2027 and Mar 6, 2028 unless renewed.',eng:'After each part\'s expiry date, it turns amber for any new or replacement order.',f:['L','Only consumer-grade OOB or edge units are affected.'],m:['L','Same.'],dec:'Management plane'}
+];
+
+const LK={
+ fcc2650:['FCC 26-50 text','https://docs.fcc.gov/public/attachments/FCC-26-50A1.pdf'],fr:['Federal Register final rule','https://public-inspection.federalregister.gov/2026-18535.pdf'],
+ comp2:['Squire Patton Boggs analysis','https://www.squirepattonboggs.com/insights/publications/fcc-logic-bearing-hardware-component-rules-take-effect/'],
+ fnprm:['Federal Register further notice','https://public-inspection.federalregister.gov/2026-16197.pdf'],fnprm2:['Arnold & Porter analysis','https://www.arnoldporter.com/en/perspectives/blogs/enforcement-edge/2026/09/fccs-next-move-on-supply-chain-security'],
+ cl:['FCC Covered List (live)','https://www.fcc.gov/supplychain/coveredlist'],
+ reuters:['Reuters Nov 17 summary','https://jpozo.substack.com/p/pozos-photonics-intelligence-briefing-047'],curb2:['3.2T phase-in and 65% readout','https://roctelecom.com/insights/fcc-optical-module-rules-update/'],
+ govinfo:['GovInfoSecurity: no FCC text yet','https://www.govinfosecurity.com/us-fcc-weighs-chinese-transceiver-supply-chain-crackdown-a-32584'],
+ s5548:['S.5548 sponsors release','https://www.mccormick.senate.gov/news/press-releases/senators-mccormick-gallego-cornyn-fetterman-introduce-bill-to-keep-chinese-transceivers-out-of-u-s-national-security-systems/'],
+ h1260:['1260H list notice','https://public-inspection.federalregister.gov/2026-11571.pdf'],s805:['Section 805 guidance','https://www.businessdefense.gov/805-waiver-request.html'],
+ s805b:['Section 805 phases','https://federalnewsnetwork.com/defense-main/2026/07/dod-issues-guidance-as-ban-on-chinese-companies-takes-effect/'],
+ far:['FAR proposed rule, Section 5949','https://www.federalregister.gov/documents/2026/02/17/2026-03065/federal-acquisition-regulation-prohibition-on-certain-semiconductor-products-and-services'],
+ rtr:['DA 26-278, routers','https://docs.fcc.gov/public/attachments/DA-26-278A1.pdf'],inv:['DA 26-786, inverters','https://docs.fcc.gov/public/attachments/DA-26-786A1.pdf'],
+ inv2:['DA 26-870, modification','https://docs.fcc.gov/public/attachments/DA-26-870A1.pdf'],inv3:['DLA Piper on approvals','https://www.dlapiper.com/en-ca/insights/publications/2026/07/fcc-adds-foreign-made-power-inverters-and-advanced-robotics'],
+ ca:['DA 26-957, router approvals','https://docs.fcc.gov/public/attachments/DA-26-957A1.pdf'],ca2:['DA 26-768','https://docs.fcc.gov/public/attachments/DA-26-768A1.pdf'],
+ labs:['Wiley: test-lab order','https://www.wiley.law/alert-FCC-Further-Restricts-Foreign-Participation-in-Equipment-Authorization-Program-Seeks-Comment-on-Additional-Bad-Labs-Safeguards'],
+ labs2:['Dec 1, 2028 lab cutoff','https://www.compliancetestservices.com/ingress/fcc-test-lab-reciprocity-third-ro-2028'],
+ affil:['KPMG: Affiliates Rule suspension','https://kpmg.com/us/en/taxnewsflash/news/2026/11/bis-affiliates-rule-suspension.html'],
+ chmin:['China extends minerals pause','https://casrai.org/news/china-mofcom-extends-gallium-germanium-antimony-us-export-suspension-jan-2027'],chmin2:['China controls tracker','https://www.ape-m.com/en/china-export-controls'],
+ inp:['TrendForce on indium phosphide','https://trendforce.com/news/2026/08/06/news-inp-shortage-emerges-as-ai-optical-interconnect-bottleneck/'],
+ dcr:['Dorsey: BIS Data Center Rule','https://www.dorsey.com/insights/united-states-to-restrict-items-to-data-centers-that-provide-remote-access-to-china-and-other-countries'],
+ icts:['BIS previews data-center rule','https://internationaltradetoday.com/article/2025/09/04/bis-previews-new-icts-rules-for-data-centers-network-devices-connected-vehicles-2509040056?BC=bc_6a0b6221af463'],
+ retn:['Final Determination against RETN','https://casrai.org/news/bis-retn-us-llc-icts-supply-chain-prohibition-final-determination-2026-24367'],
+ s232:['Section 232 chip tariff','https://www.ghy.com/trade-compliance/us-25-percent-tariff-semiconductors-section-232'],
+ mslobby:['Reuters: Microsoft lobbying','https://finance.yahoo.com/technology/articles/microsoft-pushes-trump-halt-ban-182245631.html'],
+ fwguide:['Fairwater guide','https://www.insidedeeptech.com/microsoft-fairwater-ai-superfactory-wisconsin-atlanta-full-guide'],
+ rubin:['Azure blog: Vera Rubin in Fairwater','https://azure.microsoft.com/en-us/blog/microsofts-strategic-ai-datacenter-planning-enables-seamless-large-scale-nvidia-rubin-deployments'],
+ maia:['Microsoft: Maia 200 networking','https://techcommunity.microsoft.com/blog/azureinfrastructureblog/maia-200-software-defined-dataflow-and-all-ethernet-networking-for-efficient-inf/4548198'],
+ maiadcd:['DatacenterDynamics: Maia 200 regions','https://www.datacenterdynamics.com/en/news/microsoft-unveils-maia-200-inferencing-chip'],
+ maiabnp:['Maia 200 rack (BNP Paribas)','https://finance.yahoo.com/news/marvell-stock-rises-broadcom-hopes-174950288.html'],
+ azgov:['Azure for US Government','https://azure.microsoft.com/en-us/solutions/government']
+};
+const links=keys=>keys&&keys.length?`<div class="srcl">${keys.map(k=>`<a href="${LK[k][1]}" target="_blank" rel="noopener">${esc(LK[k][0])}</a>`).join('')}</div>`:'';
+const INJSRC={'INJ-FCC-26-50':['fcc2650','fr','comp2'],'INJ-FNPRM-FW':['fnprm','fnprm2'],'INJ-OPTICS-3_2T':['reuters','curb2','govinfo'],'INJ-S5548':['s5548'],'INJ-1260H':['h1260','s805','s805b'],'INJ-INVERTERS':['inv','inv2','inv3'],'INJ-ROUTERS':['rtr','cl'],'INJ-CA-EXPIRY':['ca','ca2']};
+const CANDSRC=[['labs','labs2'],['affil'],['chmin','chmin2','inp'],['dcr'],['icts','retn'],['s5548'],['cl'],['s232']];
+const INSTSRC=[['fcc2650','fr','comp2'],['fnprm','fnprm2'],['reuters','curb2','govinfo'],['s5548'],['h1260','s805','s805b'],['far'],['rtr','inv','inv2','inv3','cl']];
+const CSX={fw:{ms:'Fairwater is Microsoft\'s largest AI training build and its biggest use of optics. Wisconsin 2 is due in 2028, the year the reported curb would start, so the optics for it are being chosen now. The reported lobbying against the curb maps most directly onto a build like this.',links:['fwguide','rubin','mslobby']},
+ mx:{ms:'Maia 200 is Microsoft\'s own chip and rack design, so Microsoft, not a vendor, files for FCC authorization and has to prove where every logic-bearing part comes from. It also carries the federal angle: if Maia capacity moves into Azure Government Secret or Top Secret regions, the defense purchasing bans start to apply.',links:['maia','maiadcd','maiabnp','azgov']}};
+const IMN={H:'High',M:'Medium',L:'Low'};
+const imc=([k,why])=>`<span class="im ${k}">${IMN[k]}</span><span class="im-why">${esc(why)}</span>`;
+
+// Case-study lens. rel = how much each decision matters to that build (0 to 1).
+// First decision = highest weight × rel at the current evidence. Most relevant impact = the inject that moves the
+// first decision with the highest rating for that build (main injects before candidates on a tie).
+const LENS={
+ fw:{n:'Fairwater',k:'f',rel:{gen:1,sup:1,kyc:.9,arch:.8,ltb:.7,pow:.6,aud:.6,k:.5,hb:.5,eng:.3,mg:.2,fed:.1},
+  note:'Commercial training capacity with no announced NSS use, so federal segregation barely applies.'},
+ mx:{n:'Maia 200',k:'m',rel:{ltb:1,hb:1,aud:.8,gen:.6,kyc:.6,k:.6,sup:.5,pow:.5,arch:.4,fed:.3,mg:.3,eng:.3},
+  note:'Federal segregation counts only if Maia capacity moves into Azure Government, which has not been announced.'}
+};
+let lens='',selAuto=true;
+const IMR={H:3,M:2,L:1};
+const CS=[
+ {kind:'Case study 1 · AI training superfactory',n:'Microsoft Fairwater (Wisconsin and Atlanta, linked by the AI wide area network (WAN))',facts:[
+   ['Wisconsin site 1 fully operational since June 23, 2026. Atlanta running since October 2025. A second Wisconsin facility ($4B) is due in 2028.','Microsoft-stated'],
+   ['Hundreds of thousands of NVIDIA GB200 GPUs in NVL72 racks (72 GPUs joined by NVIDIA NVLink). Microsoft says the design takes Vera Rubin NVL72 next.','Microsoft-stated'],
+   ['Two-tier Ethernet back-end with 800 gigabit-per-second links between GPUs, running Microsoft\'s SONiC on commodity switches.','Microsoft-stated, via coverage'],
+   ['AI WAN: more than 120,000 new fiber miles linking the sites.','Microsoft-stated']],
+  why:'This is where transceiver volume concentrates. A flat GPU fabric means optics on every GPU link, and the 2028 building lands inside the reported 3.2T phase-in. Commodity white-box switches also put sub-component provenance (component rule) on every new SKU.',
+  bom:[['1.6T pluggable module (fabric, 2028)','InnoLight · China/Thailand','46,000'],['1.6T pluggable module (fabric, 2028)','Coherent · US','18,000'],['3.2T pluggable module (Phase 2 refresh)','Eoptolink · China/Thailand, 40% US BOM','24,000'],['3.2T pluggable module (Phase 2 refresh)','InnoLight · US DSP and laser, 68% US BOM','24,000'],['51.2 terabit-per-second (51.2T) white-box switch (SONiC)','ODM · Taiwan, management SoC to verify','2,400'],['BESS power conversion system','Foreign-produced, no approval','40']],
+  call:'Key decision: optics generation timing and supplier mix for Wisconsin 2 (weights 73 and 66 with today\'s laws switched on). Qualify two non-Chinese 3.2T sources now, or design the 2028 fabric to stay on 1.6T longer.'},
+ {kind:'Case study 2 · First-party inference platform',n:'Azure Maia 200 accelerator racks',facts:[
+   ['Announced January 2026. A 3nm inference accelerator with an on-die Ethernet NIC and 2.8 terabytes per second (TB/s) of bidirectional scale-up bandwidth per chip, in clusters of up to 6,144.','Microsoft-stated'],
+   ['Live in US Central (near Des Moines, Iowa), with US West 3 (near Phoenix) next.','Microsoft-stated'],
+   ['Two-tier all-Ethernet scale-up. Four chips per tray on direct, non-switched links.','Microsoft-stated'],
+   ['Rack reportedly has 12 compute trays, 6 central processing unit (CPU) head nodes, 4 tier-1 scale-up switches and 2 top-of-rack switches. Ramp from the second half of 2026 into 2027.','Reported, BNP Paribas']],
+  why:'Microsoft designs the system, so it, or its ODM, is closest to the FCC applicant role. The component rule and any HBOM duty become its own filings, not a vendor\'s. Racks rolling out now use current-generation parts, which new-model rules spare. The exposure is the next Maia generation, and any move of this capacity into Azure Government regions.',
+  bom:[['Maia 200 compute tray','Microsoft design · ODM · Taiwan','12 per rack'],['Tier-1 Ethernet scale-up switch','Merchant switch chip · ODM · Taiwan','4 per rack'],['800G inter-rack optics','Mixed Chinese and US vendors (illustrative)','~64 per rack'],['Top-of-rack switch','Merchant switch chip · ODM','2 per rack'],['Rack BMC and management controller','Taiwanese silicon · verify producer','18 per rack'],['UPS / inverter (site)','Foreign-produced, model to verify','per hall']],
+  call:'Key decision: lock and document today\'s SKUs (last-time buy 50, HBOM program 41, no-regret). Keep any Azure Government expansion on a vetted supply chain (federal segregation 82 if that happens).'}
+];
+$('#bg').innerHTML=BG.map(([d,t,e])=>`<div class="d">${esc(d)}</div><div>${ev(e)} ${esc(t)}</div>`).join('');
+const IMPDEC={'INJ-FCC-26-50':['aud','k'],'INJ-FNPRM-FW':['hb','aud'],'INJ-OPTICS-3_2T':['gen','sup','arch','ltb'],'INJ-S5548':['fed','sup'],'INJ-1260H':['fed','k'],'INJ-INVERTERS':['pow'],'INJ-ROUTERS':['mg'],'INJ-CA-EXPIRY':['mg']};
+const rowCls=(key,lk,lead)=>lk?(key===lead?' class="lead"':''):'';
+const leadTag=(key,lead)=>key===lead?'<span class="lt">Most relevant impact</span>':'';
+const drawInj=(lk,ck,lead)=>{$('#injTable').className='stack'+(ck?' lens-'+ck:'');$('#injTable tbody').innerHTML=INJ.map(i=>{const key='imp-'+i.id;const dim=ck&&i[ck][0]==='L'&&key!==lead;return `<tr id="${key}"${dim?' class="dim"':rowCls(key,lk,lead)}><td data-l="Inject"><b>${esc(i.id)}</b>${leadTag(key,lead)}${links(INJSRC[i.id])}</td><td data-l="Status">${ev(i.e)}</td><td data-l="Simulates">${esc(i.sim)}</td><td data-l="Engine">${esc(i.eng)}</td><td data-l="Fairwater" class="cf">${imc(i.f)}</td><td data-l="Maia 200" class="cm">${imc(i.m)}</td><td data-l="Moves">${esc(i.dec)}</td></tr>`}).join('')};
+let csView='fw';
+const expoBox=key=>{const k=key==='fw'?'f':'m',nm=key==='fw'?'Fairwater':'Maia 200';const all=[...INJ.map(i=>({n:i.id,r:i[k]})),...CAND.map(c=>({n:c.n,r:c[k]}))];const H=all.filter(x=>x.r[0]==='H'),M=all.filter(x=>x.r[0]==='M'),L=all.filter(x=>x.r[0]==='L');
+  return `<div class="expo"><h4>Microsoft\'s exposure in ${nm}: ${H.length} high, ${M.length} medium, ${L.length} low across ${all.length} injects</h4><ul>${H.map(x=>`<li><span class="im H">High</span> <b>${esc(x.n)}</b>: ${esc(x.r[1])}</li>`).join('')}${M.map(x=>`<li><span class="im M">Medium</span> <b>${esc(x.n)}</b>: ${esc(x.r[1])}</li>`).join('')}</ul><p class="note" style="margin:6px 0 0">Ratings are analyst judgments at today\'s evidence, from the two inject tables above. Spend figures for this case are in the Simulation tab of the main page.</p></div>`};
+const drawCS=lk=>{const view=lk||csView;document.querySelectorAll('.cstog button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cs===view)));$('#cs').innerHTML=CS.map((c,ci)=>{const key=ci?'mx':'fw';if(key!==view)return '';return `<article class="case${lk===key?' on':''}" id="case-${key}"><div class="kind">${esc(c.kind)}</div><h3>${esc(c.n)}</h3><button type="button" class="lensbtn" data-lens="${lk===key?'':key}" aria-pressed="${lk===key}">${lk===key?'Clear lens':'Apply '+esc(LENS[key].n)+' lens to the board'}</button><ul>${c.facts.map(([f,t])=>`<li>${esc(f)} <span class="tag">(${esc(t)})</span></li>`).join('')}</ul>${links(CSX[key].links)}<p><b>Why it is exposed.</b> ${esc(c.why)}</p><div class="mswhy"><b>Why this case matters to Microsoft.</b> ${esc(CSX[key].ms)}</div>${expoBox(key)}<div class="scroll"><table><thead><tr><th>Illustrative parts-list line</th><th>Maker · origin</th><th>Qty</th></tr></thead><tbody>${c.bom.map(([a,b,q])=>`<tr><td>${esc(a)}</td><td>${esc(b)}</td><td class="num">${esc(q)}</td></tr>`).join('')}</tbody></table></div><div class="call">${esc(c.call)}</div></article>`}).join('')};
+
+const CAND=[
+ {n:'FCC "Bad Labs": testing only in the US or reciprocal economies',e:'A',what:'FCC adopted a Third Report & Order on Oct 29, 2026 (3–0). For applications received from Dec 1, 2028, testing must be done by labs in the US or in economies with a mutual recognition agreement. A 2025 order had already de-recognized labs controlled by foreign adversaries; the FCC reports that 29 labs lost recognition.',why:'Any new transceiver or switch model tested in mainland China would need re-testing elsewhere just as 3.2T ramps. This adds time and cost, and works even if the curb is shelved. Check each SKU\'s test-lab location.',f:['M','2028 build overlaps the Dec 1, 2028 cutoff.'],m:['M','Next-generation SKUs and their test labs.'],r:'r',rt:'Ready: adopted text'},
+ {n:'BIS 50% Affiliates Rule snaps back',e:'A',what:'The rule treats companies 50% or more owned by Entity List parties as listed. It was suspended in Nov 2025 and extended on Nov 9, 2026 through Jan 10, 2027. It returns automatically unless BIS extends it again.',why:'The 65% US-content route depends on shipping US DSPs and lasers to module assemblers abroad. If an assembler is an affiliate of a listed party, those exports need a license. Ownership screening, not name screening, decides it.',f:['M','US-content optics assembled abroad.'],m:['L','Fewer China-assembled parts.'],r:'w',rt:'Watch: Jan 10, 2027'},
+ {n:'China export controls on optics materials',e:'E',what:'Indium, the basis of the indium phosphide (InP) lasers in most modules, has needed a Chinese export license since Feb 2025. On Nov 24, 2026 China extended its pause on the US-specific gallium, germanium and antimony ban to Jan 27, 2027. Its Oct 2025 rare-earth package is paused to Jan 10, 2027.',why:'This is a counter-move that hits every vendor, including US ones, because lasers need InP and some use gallium compounds. A lapse would squeeze supply at the same moment a US curb shifts demand to non-Chinese makers.',f:['H','Volume buyer when Western capacity is already booked.'],m:['M','Current rollout is already sourced, so the risk is next-generation supply.'],r:'w',rt:'Watch: Jan 10 and Jan 27, 2027'},
+ {n:'BIS Data Center Rule (remote access by D:5 companies)',e:'E',what:'Interim final rule announced Nov 16, 2026. Exports, re-exports and in-country transfers of advanced compute items to data centers of more than 12,000,000 total processing performance (TPP) that give remote access to companies headquartered in or owned from D:5 countries (including China) now carry new license and due-diligence duties.',why:'This works on the customer side, not supply: who may rent the capacity. Large artificial intelligence (AI) sites cross the threshold, and linked sites can count together. Tenant and customer screening becomes a compliance control.',f:['H','A linked multi-site superfactory far above the threshold.'],m:['M','Inference capacity sold to Azure customers.'],r:'r',rt:'Ready: interim final rule (IFR) text'},
+ {n:'Commerce information and communications technology and services (ICTS) rule on data-center networking and services',e:'N',what:'BIS previewed (Sep 2025) a rule restricting foreign-adversary-linked firms that deal in, install or service datacenter networking equipment. ICTS powers already forced removal elsewhere: a Final Determination orders RETN to remove its US equipment by Jan 1, 2027.',why:'This is the only instrument here that can reach the installed base and service contracts, not just new authorizations. It turns grandfathered parts and Chinese-linked installers or maintainers into a risk.',f:['M','Installers, maintainers and spares across the fleet.'],m:['M','Same.'],r:'w',rt:'Watch: unified agenda / notice of proposed rulemaking (NPRM)'},
+ {n:'FY2027 NDAA as a vehicle for S.5548',e:'P',what:'The House passed H.R. 8800 on Jul 22, 2026, the Senate committee reported S. 4784, and the conference is running into the lame-duck session. Whether transceiver language is included is not confirmed.',why:'Standalone bills rarely pass, but NDAAs do. If S.5548 language rides along, the federal NSS ban gets an enactment date and its five-year clock starts.',f:['L','No NSS use announced.'],m:['L','High only if moved into Azure Government.'],r:'w',rt:'Watch: conference text'},
+ {n:'InnoLight / Eoptolink named on the Covered List',e:'N',what:'A scenario variant: the curb is written as a producer listing (with subsidiaries and affiliates) instead of a 3.2T category.',why:'A producer listing brings FCC 26-50 into play. Switches or CPO hosts that contain the listed maker\'s optics engines could be refused new authorizations, and overseas plants would not help.',f:['H','The whole fabric qualification is at stake.'],m:['M','Next-generation scale-out.'],r:'r',rt:'Ready: uses existing rules'},
+ {n:'Section 232 semiconductor tariffs, Phase 2',e:'R',what:'A 25% tariff on certain advanced chips took effect Jan 15, 2026, with an exemption for US data-center use. Broader Phase 2 tariffs on semiconductors and derivative products have been floated but not adopted.',why:'This is a cost inject, not an access ban. If the data-center exemption narrows or derivatives (modules, switches) are added, the cost gap between Chinese and US sources changes.',f:['M','Capex-heavy 2028 build.'],m:['L','Exemption covers current use.'],r:'w',rt:'Watch: proclamation'}
+];
+const CANDDEC=[['gen','sup','ltb','aud','hb'],['sup'],['gen','arch'],['kyc','k'],['aud','mg'],['fed','sup'],['sup','arch','aud'],['sup']];
+const drawCand=(lk,ck,lead)=>{$('#candTable').className='stack'+(ck?' lens-'+ck:'');$('#candTable tbody').innerHTML=CAND.map((c,ix)=>{const key='imp-c'+ix;const dim=ck&&c[ck][0]==='L'&&key!==lead;return `<tr id="${key}"${dim?' class="dim"':rowCls(key,lk,lead)}><td data-l="Candidate"><b>${esc(c.n)}</b>${leadTag(key,lead)}${links(CANDSRC[ix])}</td><td data-l="Status">${ev(c.e)}</td><td data-l="What happened">${esc(c.what)}</td><td data-l="Why it matters">${esc(c.why)}</td><td data-l="Fairwater" class="cf">${imc(c.f)}</td><td data-l="Maia 200" class="cm">${imc(c.m)}</td><td data-l="Readiness"><span class="rd ${c.r}">${esc(c.rt)}</span></td></tr>`}).join('')};
+
+const NR=[
+ ['Build one parts provenance register','Compliance','Low','For each part: producer, ultimate parent, production site, FCC equipment identifier (FCC ID) and grant date, test-lab location, US-content share. Start with optics, switches and power gear.','Register covers 100% of Phase 1 SKUs',[2,2,2,2,2]],
+ ['Put supply-chain clauses in every new agreement','Legal','Low','Origin and producer reps, sub-component disclosure, a duty to notify of any listing, change-in-law and substitution rights, Section 805 and 5949 certification flow-downs.','Clause set approved and in the template',[1,2,2,2,2]],
+ ['Screen suppliers by ownership, not name, every quarter','Compliance','Low','Run tier-1 and tier-2 suppliers through Sayari for 1260H, Entity List plus 50% affiliates, and Covered List affiliates.','Quarterly screen logged with Sayari IDs',[1,2,2,2,2]],
+ ['Map every SKU\'s FCC authorization and test lab','Compliance + Eng','Low','Record the route (certification or a supplier declaration of conformity, SDoC), the grant date, and where the lab sits relative to the Dec 1, 2028 reciprocal-economy cutoff.','Map shows lab country for each SKU',[1,2,2,1,1]],
+ ['Qualify a second non-Chinese source for each high-volume optic','Engineering','Medium','Qualification only, no volume commitment. Start with the 1.6T fabric optic and the first 3.2T part.','Two sources qualified per top-5 SKU',[1,2,2,2,2]],
+ ['Keep the next fabric optics-agnostic','Design','Low','Specify ports and cages that take pluggable, LPO and copper or active electrical cables (AEC). Avoid single-vendor CPO lock-in until the listing question is settled.','Design review sign-off on optics options',[1,2,2,1,1]],
+ ['Tag federal-capable zones and baseline their parts list','Legal + Design','Low','Mark any hall that could host NSS or DoD work, and freeze a vetted parts list for it.','Zones flagged; baseline parts list approved',[1,1,1,2,1]],
+ ['Track Conditional Approval and suspension dates on one calendar','Procurement','Low','Router and inverter approval end dates, Jan 10 and Jan 27, 2027 suspension cliffs, and NDAA conference milestones. Each date is linked to a sim inject.','Calendar live with owners per date',[1,2,1,2,2]],
+ ['Screen tenants for D:5 remote access','Compliance','Low','Required now under the Nov 16, 2026 BIS Data Center Rule where thresholds are met. It also documents good faith for the other rules.','Know-your-customer (KYC) check in onboarding flow',[2,2,2,2,2]],
+ ['Put the company\'s evidence on the record','Legal','Low','Comment in the FCC 26-50 FNPRM on HBOM scope and on how a US-content share would be measured. Use the register as evidence.','Comment filed or joined',[1,2,1,1,1]]
+];
+const MK=['—','○','●'];
+let ticks={};try{ticks=JSON.parse(localStorage.getItem('nrTicks')||'{}')}catch(e){ticks={}}
+const drawNR=()=>{
+ $('#nrTable tbody').innerHTML=NR.map(([n,o,c,first,done,v],i)=>`<tr class="${ticks[i]?'done':''}"><td data-l="Move"><label class="mv"><input type="checkbox" data-i="${i}" ${ticks[i]?'checked':''}><span><b>${esc(n)}</b><small>First step: ${esc(first)}</small><small>Done when: ${esc(done)}</small></span></label></td><td>${esc(o)}</td><td>${esc(c)}</td>${v.map(x=>`<td class="mk">${MK[x]}</td>`).join('')}</tr>`).join('');
+ $('#nrDone').textContent=Object.values(ticks).filter(Boolean).length;$('#nrTot').textContent=NR.length;
+};
+drawNR();
+$('#nrTable').addEventListener('change',e=>{const i=e.target.dataset.i;if(i===undefined)return;ticks[i]=e.target.checked;try{localStorage.setItem('nrTicks',JSON.stringify(ticks))}catch(x){}drawNR()});
+$('#nrReset').addEventListener('click',()=>{ticks={};try{localStorage.removeItem('nrTicks')}catch(x){}drawNR()});
+
 const V={};
-const read=()=>{V.curb=+$('#s-curb').value;V.type=$('#s-type').value;V.bill=+$('#s-bill').value;V.fn=+$('#s-fn').value;V.fed=$('#s-fed').checked};
+const read=()=>{V.curb=+$('#s-curb').value;V.labs=$('#s-labs').checked?.9:0;V.dcr=$('#s-dcr').checked?1:0;V.prod=$('#s-prod').checked;V.bill=+$('#s-bill').value;V.fn=+$('#s-fn').value;V.fed=$('#s-fed').checked};
 const calc=d=>{let q=1;const parts=d.dr.map(([nm,pf,r,fed])=>{const p=pf();const rr=fed&&!V.fed?r*.1:r;q*=1-p*rr;return {nm,p,r:rr}});const P=1-q;const w=Math.round(100*P*(0.6*d.I+0.4*d.L)/5);return {P,w,parts}};
 const tier=w=>w>=60?'now':w>=40?'plan':'watch';
 const TN={now:'Decide now',plan:'Plan this quarter',watch:'Monitor'};
@@ -340,22 +641,54 @@ let sel='fed';
 const render=()=>{
   read();
   const rows=DEC.map(d=>({d,...calc(d)})).sort((a,b)=>b.w-a.w);
+  const on=[V.labs?'Test-lab rule':'',V.dcr?'BIS Data Center Rule':'',V.prod?'Named-producer listing':''].filter(Boolean);
+  $('#active').innerHTML='Ready injects on: '+(on.length?on.map(x=>'<b>'+esc(x)+'</b>').join(' · '):'<b>none</b>')+' · '+DEC.length+' decisions ranked';
   $('#board').innerHTML=rows.map(({d,w})=>`<div class="row" role="listitem" tabindex="0" data-id="${d.id}" aria-label="${esc(d.n)}, weight ${w}"><div class="nm">${esc(d.n)}${d.nr?'<span class="nr">No-regret</span>':''}<small>${esc(d.s)}</small></div><div class="trk"><div class="bar t-${tier(w)}" style="width:${w}%"></div></div><div class="val">${w}</div></div>`).join('');
+  const L=LENS[lens];
+  let first=null,lead=null,leadRow=null,rank={};
+  if(L){
+    const byRel=rows.map(x=>({...x,s:x.w*(L.rel[x.d.id]||0)})).sort((a,b)=>b.s-a.s);
+    byRel.forEach((x,i)=>rank[x.d.id]=i+1);
+    first=byRel[0];
+    if(selAuto)sel=first.d.id;
+    const imps=[...INJ.map(i=>({key:'imp-'+i.id,n:i.id,im:i[L.k],ds:IMPDEC[i.id],tab:'Injects and impact'})),...CAND.map((c,ix)=>({key:'imp-c'+ix,n:c.n,im:c[L.k],ds:CANDDEC[ix],tab:'Candidate injects'}))];
+    const pool=imps.filter(x=>x.ds.includes(first.d.id));
+    const best=a=>a.reduce((b,x)=>IMR[x.im[0]]>IMR[b.im[0]]?x:b);
+    leadRow=best(pool.length?pool:imps);lead=leadRow.key;
+  }
+  $('#board').querySelectorAll('.row').forEach(el=>{const id=el.dataset.id;el.classList.toggle('sel',id===sel);if(!L)return;
+    if(id===first.d.id){el.classList.add('first');el.querySelector('.nm').insertAdjacentHTML('beforeend',`<span class="lt">First for ${esc(L.n)}</span>`)}
+    else if((L.rel[id]||0)<.5)el.classList.add('dim')});
+  const lb=$('#lensbox');
+  if(L){
+    const f=first;
+    lb.hidden=false;
+    lb.innerHTML=`<b>${esc(L.n)} lens.</b> Decisions are ranked by weight × relevance to this build; low-relevance rows are faded. ${esc(L.note)}<div class="lg">
+      <div><dt>First decision</dt><dd class="big">${esc(f.d.n)}</dd><dd>Weight <b>${f.w}</b> · ${TN[tier(f.w)]} · act by ${esc(f.d.by)}</dd><dd class="lk"><b>First move:</b> ${esc(f.d.mv)}</dd></div>
+      <div><dt>Most relevant impact</dt><dd class="big">${esc(leadRow.n)}</dd><dd>${imc(leadRow.im)}</dd><dd class="lk"><a href="#${lead}" data-flash="${lead}">See it in ${esc(leadRow.tab)}</a><a href="#case-${lens}">Case study</a></dd></div></div>`;
+  }else{lb.hidden=true;lb.innerHTML=''}
+  document.querySelectorAll('.lens button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lens===lens)));
+  drawInj(lens,L&&L.k,lead);drawCand(lens,L&&L.k,lead);drawCS(lens);
   const r=rows.find(x=>x.d.id===sel)||rows[0];
-  $('#detail').innerHTML=`<h3>${esc(r.d.n)}: ${r.w} · ${TN[tier(r.w)]}</h3><div class="g"><div><dt>Drivers (probability × relevance)</dt><dd>${r.parts.map(p=>`${esc(p.nm)}: <span style="white-space:nowrap">${p.p.toFixed(2)} × ${p.r.toFixed(2)}</span>`).join('<br>')}</dd></div><div><dt>Combined probability</dt><dd>${r.P.toFixed(2)}</dd><dt>Impact / lock-in</dt><dd>${r.d.I} / ${r.d.L}</dd></div><div><dt>Owner</dt><dd>${esc(r.d.o)}</dd><dt>Act by</dt><dd>${esc(r.d.by)}</dd></div><div><dt>Moves that reduce it</dt><dd>${esc(r.d.mv)}</dd></div></div>`;
+  $('#detail').innerHTML=`<h3>${esc(r.d.n)}: ${r.w} · ${TN[tier(r.w)]}</h3><div class="g"><div><dt>Drivers (probability × relevance)</dt><dd>${r.parts.map(p=>`${esc(p.nm)}: <span style="white-space:nowrap">${p.p.toFixed(2)} × ${p.r.toFixed(2)}</span>`).join('<br>')}</dd></div><div><dt>Combined probability</dt><dd>${r.P.toFixed(2)}</dd><dt>Impact / lock-in</dt><dd>${r.d.I} / ${r.d.L}</dd></div><div><dt>Owner</dt><dd>${esc(r.d.o)}</dd><dt>Act by</dt><dd>${esc(r.d.by)}</dd></div><div><dt>Moves that reduce it</dt><dd>${esc(r.d.mv)}</dd></div>${L?`<div><dt>For ${esc(L.n)}</dt><dd>Relevance ${(L.rel[r.d.id]||0).toFixed(1)} · ranks #${rank[r.d.id]} of ${DEC.length}${r.d.id===first.d.id?' · <b>first decision</b>':''}</dd></div>`:''}</div>`;
   $('#decTable tbody').innerHTML=rows.map(({d,w})=>`<tr><td data-l="Decision"><b>${esc(d.n)}</b>${d.nr?'<span class="nr">No-regret</span>':''}</td><td data-l="Owner">${esc(d.o)}</td><td data-l="Weight" class="num"><b>${w}</b> · ${TN[tier(w)]}</td><td data-l="Act by">${esc(d.by)}</td><td data-l="What would change it">${esc(d.chg)}</td></tr>`).join('');
 };
 
-$('#instTable tbody').innerHTML=INST.map(i=>`<tr><td data-l="Instrument"><b>${esc(i.n)}</b></td><td data-l="Status">${ev(i.e)}</td><td data-l="Who is bound">${esc(i.who)}</td><td data-l="Trigger">${esc(i.trig)}</td><td data-l="Not reached">${esc(i.not)}</td><td data-l="Key date">${esc(i.d)}</td></tr>`).join('');
+$('#instTable tbody').innerHTML=INST.map((i,ix)=>`<tr><td data-l="Instrument"><b>${esc(i.n)}</b>${links(INSTSRC[ix])}</td><td data-l="Status">${ev(i.e)}</td><td data-l="Who is bound">${esc(i.who)}</td><td data-l="Trigger">${esc(i.trig)}</td><td data-l="Not reached">${esc(i.not)}</td><td data-l="Key date">${esc(i.d)}</td></tr>`).join('');
 $('#tl').innerHTML=TL.map(([d,t,e,f],ix)=>{const today=d==='Nov 17, 2026';return `<div class="d${f?' f':''}${today?' today':''}">${esc(d)}</div><div${today?' class="today"':''}>${ev(e)} ${esc(t)}</div>`}).join('');
 $('#els').innerHTML=ELS.map(([h,p,w],i)=>`<div class="el"><h3>${i+1}. ${esc(h)}</h3><p>${esc(p)}</p><p class="where">In the sim: ${esc(w)}</p></div>`).join('');
 $('#qs').innerHTML=QS.map(([h,p,m])=>`<div class="q"><h3>${esc(h)}</h3><p>${esc(p)}</p><p class="moves">${esc(m)}</p></div>`).join('');
 $('#gl').innerHTML=GL.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('');
 
-['#s-curb','#s-type','#s-bill','#s-fn','#s-fed'].forEach(id=>$(id).addEventListener('change',render));
-$('#reset').addEventListener('click',()=>{$('#s-curb').value='0.4';$('#s-type').value='loc';$('#s-bill').value='0.35';$('#s-fn').value='0.6';$('#s-fed').checked=true;render()});
-$('#board').addEventListener('click',e=>{const r=e.target.closest('.row');if(r){sel=r.dataset.id;render()}});
-$('#board').addEventListener('keydown',e=>{const r=e.target.closest('.row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=r.dataset.id;render();const n=document.querySelector(`.row[data-id="${sel}"]`);if(n)n.focus()}});
+['#s-curb','#s-labs','#s-dcr','#s-prod','#s-bill','#s-fn','#s-fed'].forEach(id=>$(id).addEventListener('change',render));
+$('#reset').addEventListener('click',()=>{$('#s-curb').value='0.4';$('#s-labs').checked=true;$('#s-dcr').checked=true;$('#s-prod').checked=false;$('#s-bill').value='0.35';$('#s-fn').value='0.6';$('#s-fed').checked=true;render()});
+$('#board').addEventListener('click',e=>{const r=e.target.closest('.row');if(r){sel=r.dataset.id;selAuto=false;render()}});
+const setLens=(k,scroll)=>{lens=k;if(k)csView=k;selAuto=true;render();if(scroll)$('#weights').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+document.querySelector('.lens').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLens(b.dataset.lens)});
+$('#cs').addEventListener('click',e=>{const b=e.target.closest('.lensbtn');if(b)setLens(b.dataset.lens,true)});
+document.querySelector('.cstog').addEventListener('click',e=>{const b=e.target.closest('[data-cs]');if(!b)return;csView=b.dataset.cs;if(lens)setLens(csView);else render()});
+$('#lensbox').addEventListener('click',e=>{const a=e.target.closest('[data-flash]');if(!a)return;const t=document.getElementById(a.dataset.flash);if(t){t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}});
+$('#board').addEventListener('keydown',e=>{const r=e.target.closest('.row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();sel=r.dataset.id;selAuto=false;render();const n=document.querySelector(`.row[data-id="${sel}"]`);if(n)n.focus()}});
 render();
 }
 </script>

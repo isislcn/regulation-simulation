@@ -2,89 +2,1280 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Reg-Intel Inject — Mock Simulator</title>
+<title>Reg-Intel Inject: regulation simulation for two Microsoft AI builds</title>
 <style>
-:root{--bg:#f5f5f2;--paper:#fff;--ink:#111;--muted:#686868;--line:#d8d8d2;--red:#d93636;--amber:#c99116;--green:#237a57;--blue:#3b63cf}
-*{box-sizing:border-box} body{margin:0;font:14px/1.42 Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
-header{height:64px;background:#101010;color:#fff;display:flex;align-items:center;padding:0 24px;position:sticky;top:0;z-index:20}
-.brand{font-weight:800;font-size:16px;letter-spacing:.01em}.brand span{color:#ff7777}.status{margin-left:auto;font-size:12px;color:#bbb;border:1px solid #444;padding:5px 8px;border-radius:20px}
-.tabs{height:49px;background:var(--paper);border-bottom:1px solid var(--line);display:flex;padding:0 24px;gap:4px;position:sticky;top:64px;z-index:19}.tab{border:0;background:none;padding:0 14px;font-weight:700;color:#777;border-bottom:3px solid transparent;cursor:pointer}.tab.active{color:#111;border-bottom-color:var(--red)}
-.notice{background:#fff1cf;border-bottom:1px solid #dfc989;padding:7px 24px;font-size:12px}
-main{max-width:1440px;margin:auto;padding:18px 24px 40px}.view{display:none}.view.active{display:block}
-.toolbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.toolbar h1{font-size:23px;margin:0}.toolbar h1 small{display:block;color:var(--muted);font-size:12px;font-weight:500;margin-top:2px}.actions{display:flex;gap:8px}.btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:8px 11px;font-weight:700;cursor:pointer}.btn.primary{background:#111;color:#fff;border-color:#111}.btn:disabled{opacity:.5}
-.sim-grid{display:grid;grid-template-columns:220px minmax(500px,1fr) 290px;gap:12px}.panel{background:var(--paper);border:1px solid var(--line);border-radius:9px}.panel-title{height:43px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-bottom:1px solid var(--line);font-weight:800}.panel-title span{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em}
-.library{padding:8px}.inject{border:1px solid var(--line);border-radius:7px;padding:9px;margin-bottom:7px;cursor:pointer}.inject.selected{border-left:4px solid var(--red)}.inject h3{font-size:12px;margin:4px 0 5px}.inject p{font-size:11px;color:var(--muted);margin:0}.badge{display:inline-block;border-radius:10px;padding:2px 7px;font-size:9px;font-weight:800;text-transform:uppercase}.badge.red{background:#ffe2e2;color:#9f1717}.badge.amber{background:#fff0c2;color:#7c5800}.badge.blue{background:#e7edff;color:#3554a8}.badge.green{background:#dff3ea;color:#1c6849}.toggle{float:right;accent-color:var(--red)}
-.center{min-width:0}.timeline-wrap{padding:12px}.timeline-head{display:flex;align-items:center;justify-content:space-between}.timeline-head strong{font-size:12px}.timeline{height:94px;margin-top:8px;position:relative;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:linear-gradient(to bottom,#fff 49%,#fafafa 50%)}.years{display:flex;justify-content:space-between;color:#777;font-size:10px;padding-top:4px}.mark{position:absolute;width:7px;height:7px;border-radius:50%;top:-4px}.mark.reg{background:var(--red)}.mark.est{background:var(--amber)}.build{position:absolute;height:16px;border-radius:3px;font-size:9px;line-height:16px;padding:0 5px;overflow:hidden}.phase1{left:10%;top:43px;width:22%;background:#cfd7eb}.phase2{left:43%;top:43px;width:32%;background:#c6aeca}.phase3{left:68%;top:64px;width:23%;background:#b9d5c8}.cursor{position:absolute;top:0;bottom:0;width:2px;background:var(--red);left:33%;z-index:3}.cursor:before{content:'2027';position:absolute;top:-18px;left:-18px;background:var(--red);color:white;font-size:9px;padding:2px 5px;border-radius:3px}.slider{width:100%;accent-color:var(--red);margin:7px 0 0}
-.heatmap{padding:12px}.legend{display:flex;gap:10px;font-size:10px;color:var(--muted);margin:7px 0}.dot{width:8px;height:8px;border-radius:50%;display:inline-block;margin-right:4px}.dot.clear{background:#35a373}.dot.watch{background:var(--amber)}.dot.blocked{background:var(--red)}
-table{width:100%;border-collapse:collapse}th{font-size:10px;text-align:left;color:var(--muted);border-bottom:1px solid var(--line);padding:7px 5px}td{border-bottom:1px solid #ededeb;padding:7px 5px;font-size:11px}.heat td{text-align:center}.cell{border:0;width:44px;height:30px;border-radius:5px;font-size:9px;font-weight:800;cursor:pointer}.cell.clear{background:#e7f3ed;color:#1d6c4c}.cell.watch{background:#fff0ca;color:#80600a}.cell.blocked{background:#ffe1e1;color:#9d1d1d}.parts{padding:12px}.part-row{cursor:pointer}.part-row.selected{background:#fff7f7}.exposed{color:var(--red);font-weight:800}.pill{font-size:9px;font-weight:800;border-radius:10px;padding:3px 6px}.pill.clear{background:#e7f3ed;color:#1d6c4c}.pill.watch{background:#fff0ca;color:#80600a}.pill.blocked{background:#ffe1e1;color:#9d1d1d}
-.trace{padding:12px}.trace h3{font-size:14px;margin:0 0 8px}.trace .bigstate{font-size:19px;font-weight:900;color:var(--amber)}.trace dl{margin:10px 0}.trace dt{font-size:10px;color:var(--muted);text-transform:uppercase}.trace dd{margin:2px 0 8px;font-size:12px}.predicate{background:#f5f5f2;border-left:3px solid var(--green);padding:7px;margin:5px 0;font-size:11px}.lever{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:8px 0;font-size:11px}.lever input{accent-color:var(--red)}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:16px}.card h3{margin:0 0 8px}.metric{font-size:30px;font-weight:900}.metric.red{color:var(--red)}
-.overview-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,.75fr);gap:12px;margin-top:12px}.rule-card{background:#fff;border:1px solid var(--line);border-radius:9px;padding:16px}.rule-card h2{font-size:17px;margin:0 0 10px}.rule-card h3{font-size:13px;margin:13px 0 3px}.rule-card p{margin:4px 0;color:#555;font-size:12px}.rule-card ul{margin:7px 0 0;padding-left:18px;font-size:12px}.rule-card li{margin:5px 0}.status-row{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 0}.status-row:first-of-type{border-top:0}.status-row strong{display:block;font-size:12px}.status-row p{margin:2px 0 0}.source-links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.source-links a{font-size:11px;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:4px 8px;background:#fafafa}.source-links a:hover{border-color:#111}.callout{border-left:4px solid var(--amber);background:#fff8df;padding:10px 12px;font-size:12px;margin:10px 0}.callout.confirmed{border-left-color:var(--green);background:#edf7f2}.decision-list{margin:0;padding:0;list-style:none}.decision-list li{display:grid;grid-template-columns:28px 1fr;gap:8px;border-top:1px solid var(--line);padding:10px 0}.decision-list b{width:24px;height:24px;border-radius:50%;background:#111;color:#fff;text-align:center;line-height:24px;font-size:11px}.decision-list p{margin:2px 0 0}
-@media(max-width:1050px){.overview-grid{grid-template-columns:1fr}.sim-grid{grid-template-columns:180px minmax(420px,1fr)}.trace{grid-column:1/-1}.cards{grid-template-columns:1fr 1fr}}@media(max-width:760px){header{padding:0 12px}.tabs{padding:0 8px;overflow-x:auto}.tab{white-space:nowrap}.notice{padding:7px 12px}.sim-grid{grid-template-columns:1fr}.library{display:grid;grid-template-columns:1fr 1fr}.trace{grid-column:auto}.cards{grid-template-columns:1fr}main{padding:12px}.actions{display:none}}
+:root{--bg:#f5f5f2;--paper:#fff;--ink:#111;--muted:#5f5f5f;--line:#d8d8d2;--red:#c62828;--amber:#a87400;--green:#1f7a52;--blue:#3554a8;--soft:#fafaf7}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;font:14px/1.5 Inter,system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+a{color:inherit}
+button,input,select{font:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+header{min-height:64px;background:#101010;color:#fff;display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:10px 24px;position:sticky;top:0;z-index:20}
+.brand{font-weight:800;font-size:16px;letter-spacing:.01em}.brand span{color:#ff7777}
+.casebar{display:flex;align-items:center;gap:8px;margin-left:auto;flex-wrap:wrap}
+.casebar .lbl{font-size:12px;color:#bbb}
+.seg{display:inline-flex;border:1px solid #555;border-radius:999px;overflow:hidden}
+.seg button{border:0;background:transparent;color:#ddd;padding:7px 14px;font-weight:700;cursor:pointer;min-height:36px}
+.seg button[aria-pressed=true]{background:#fff;color:#111}
+.seg.light{border-color:var(--line)}.seg.light button{color:#333}.seg.light button[aria-pressed=true]{background:#111;color:#fff}
+.status{font-size:12px;color:#bbb;border:1px solid #444;padding:5px 9px;border-radius:20px}
+.tabs{background:var(--paper);border-bottom:1px solid var(--line);display:flex;padding:0 24px;gap:4px;position:sticky;top:64px;z-index:19;overflow-x:auto}
+.tab{border:0;background:none;padding:14px;font-weight:700;color:#666;border-bottom:3px solid transparent;cursor:pointer;white-space:nowrap}
+.tab[aria-selected=true]{color:#111;border-bottom-color:var(--red)}
+.notice{background:#fff1cf;border-bottom:1px solid #dfc989;padding:8px 24px;font-size:12px}
+main{max-width:1440px;margin:auto;padding:18px 24px 48px}
+.view{display:none}.view.active{display:block}
+.toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.toolbar h1{font-size:24px;line-height:1.2;margin:0;max-width:60ch}.toolbar h1 small{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:4px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:#fff;border-radius:7px;padding:8px 12px;font-weight:700;cursor:pointer;min-height:38px}
+.btn:hover{border-color:#111}.btn.primary{background:#111;color:#fff;border-color:#111}
+.card,.rule-card,.panel{background:var(--paper);border:1px solid var(--line);border-radius:9px}
+.rule-card{padding:16px}.rule-card h2{font-size:18px;margin:0 0 8px}.rule-card h3{font-size:14px;margin:14px 0 4px}
+.rule-card p{margin:4px 0;color:#444}
+.sub{color:var(--muted);font-size:13px;margin:0 0 12px;max-width:85ch}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stack{display:grid;gap:12px;margin-top:12px}
+.tag{font-size:11px;color:var(--muted)}
+.illus{display:inline-block;font-size:10px;font-weight:800;letter-spacing:.04em;border:1px dashed #999;border-radius:4px;padding:1px 6px;color:#555;text-transform:uppercase}
+/* why */
+.why h3{font-size:15px;margin:0 0 6px}.why p{font-size:13px}.why ul{margin:6px 0 0;padding-left:18px;font-size:13px}.why li{margin:4px 0}
+.why .col{border-top:3px solid #111;padding-top:10px}
+.purpose{width:100%;border-collapse:collapse;margin-top:8px}.purpose th{font-size:11px;text-align:left;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 8px 6px 0}.purpose td{font-size:13px;border-bottom:1px solid #ededeb;padding:8px 8px 8px 0;vertical-align:top}
+/* case */
+.casehead{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+.case .kind{font-size:12px;color:var(--muted);font-weight:700}
+.case h2{font-size:22px;margin:2px 0 8px}
+.case ul.facts{margin:6px 0 10px;padding-left:18px}.case ul.facts li{margin:4px 0}
+.call{border-left:5px solid var(--red);padding:8px 12px;background:#fff4f4;margin:10px 0 0;font-size:13px}
+/* tables */
+table{width:100%;border-collapse:collapse}
+th{font-size:11px;text-align:left;color:var(--muted);border-bottom:1px solid var(--line);padding:7px 6px;vertical-align:bottom}
+td{border-bottom:1px solid #ededeb;padding:8px 6px;font-size:12px;vertical-align:top}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.scroll{overflow-x:auto}
+/* metrics */
+.metric{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}.metric.red{color:var(--red)}
+.card{padding:16px}.card h3{margin:0 0 6px;font-size:14px}.card p{margin:4px 0 0;font-size:12px;color:#555}
+/* scenario + lens */
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;font-weight:800;cursor:pointer;min-height:38px}
+.pill-btn[aria-pressed=true]{background:#111;color:#fff;border-color:#111}
+.tog{display:flex;gap:8px;align-items:flex-start;margin-top:10px;font-size:13px}
+.tog input{width:18px;height:18px;flex:none;margin-top:1px;accent-color:var(--red)}
+.lens-result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.lens-result>*{border:1px solid var(--line);border-radius:7px;padding:10px;background:#fff;text-align:left}
+.lens-result button{cursor:pointer;font:inherit;color:inherit}
+.lens-result button:hover{border-color:#111}
+.lens-result .k{font-size:11px;color:var(--muted);display:block}
+.lens-result b.big{display:block;font-size:16px;line-height:1.25;margin:2px 0 4px}
+.lens-result small{display:block;font-size:12px;color:#444;margin-top:3px}
+.lens-result .go{font-size:12px;font-weight:800;color:var(--red);margin-top:6px;display:block}
+/* decisions */
+.dec{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 3em;gap:10px;align-items:center;padding:9px 6px;border-top:1px solid var(--line)}
+.dec .nm{font-weight:700;font-size:13px}.dec .nm small{display:block;font-weight:400;color:var(--muted);font-size:12px}
+.trk{height:12px;background:#efefea;border-radius:3px;overflow:hidden}.bar{height:100%;transition:width .4s}
+.b-now{background:var(--red)}.b-plan{background:#111}.b-watch{background:#9a9a9a}
+.dec .val{font-weight:900;font-size:17px;text-align:right;font-variant-numeric:tabular-nums}
+.dec.first{box-shadow:inset 4px 0 0 var(--red);background:#fff4f4}
+.chip{display:inline-block;font-size:10px;font-weight:800;border-radius:10px;padding:1px 7px;margin-left:6px;vertical-align:1px;white-space:nowrap}
+.chip.H{background:var(--red);color:#fff}.chip.M{background:#111;color:#fff}.chip.L{border:1px solid var(--line);color:var(--muted)}
+.chip.first{background:var(--red);color:#fff}
+/* rules */
+.status-row{display:flex;gap:10px;align-items:flex-start;border-top:1px solid var(--line);padding:10px 6px}
+.status-row:first-of-type{border-top:0}
+.status-row strong{display:block;font-size:13px}.status-row p{margin:3px 0 0;font-size:12px}
+.status-row .purp{color:var(--muted)}
+.status-row.lead{box-shadow:inset 4px 0 0 var(--red);background:#fff4f4}
+.status-row.dim>*{opacity:.5}
+.status-row.off>*{opacity:.35}
+.badge{flex:none;display:inline-block;border-radius:10px;padding:2px 7px;font-size:10px;font-weight:800;text-transform:uppercase;white-space:nowrap}
+.badge.ENACTED,.badge.ADOPTED{background:#dff3ea;color:#17573d}.badge.PROPOSED{background:#e7edff;color:#2d4a96}.badge.REPORTED{background:#fff0c2;color:#6b4c00}.badge.ANALYST{background:#eee;color:#444;border:1px dashed #999}
+.badge.assumed{outline:2px dashed #111;outline-offset:1px}
+.src{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.src a{font-size:11px;text-decoration:none;border:1px solid var(--line);border-radius:14px;padding:3px 8px;background:var(--soft)}.src a:hover{border-color:#111}
+/* no-regret */
+.nrbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:6px 0 8px}.nrbar b{font-size:24px}
+.nrt td.mk{text-align:center;font-size:16px}.nrt th.mk{text-align:center}
+.nrt .mv{display:flex;gap:10px;align-items:flex-start}.nrt .mv input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:var(--red)}
+.nrt .mv small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.nrt tr.done .mv b{text-decoration:line-through;color:var(--muted)}
+.nrt tr.case-rel td:first-child{box-shadow:inset 4px 0 0 var(--red)}
+dl.gl{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);margin:0}
+dl.gl dt,dl.gl dd{margin:0;padding:7px 0;border-bottom:1px solid #ededeb;font-size:13px}dl.gl dt{font-weight:700;padding-right:12px}
+.flash{animation:flash 1.4s ease}@keyframes flash{0%,35%{background:#ffd9d9}}
+/* simulation */
+.sim-grid{display:grid;grid-template-columns:250px minmax(0,1fr) 320px;gap:12px}
+.panel-title{min-height:43px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-bottom:1px solid var(--line);font-weight:800}
+.panel-title span{color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.06em;font-weight:700}
+.library{padding:8px}
+.inject{border:1px solid var(--line);border-radius:7px;padding:9px;margin-bottom:7px;display:grid;grid-template-columns:auto 1fr;gap:4px 8px;align-items:start}
+.inject input{width:18px;height:18px;accent-color:var(--red);margin-top:2px}
+.inject h3{font-size:12px;margin:3px 0 2px}.inject p{font-size:11px;color:var(--muted);margin:0}
+.inject.off{opacity:.55}
+.timeline-wrap{padding:12px}
+.timeline{position:relative;height:150px;margin-top:8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.years{position:absolute;inset:0;pointer-events:none}.years span{position:absolute;top:4px;font-size:10px;color:#777;transform:translateX(-50%)}
+.years i{position:absolute;top:18px;bottom:0;border-left:1px dashed #eee}
+.mark{position:absolute;width:9px;height:9px;border-radius:50%;transform:translateX(-50%);border:2px solid #fff;box-shadow:0 0 0 1px #111}
+.mark.ENACTED,.mark.ADOPTED{background:var(--red)}.mark.PROPOSED{background:var(--blue)}.mark.REPORTED,.mark.ANALYST{background:var(--amber)}
+.mlabel{position:absolute;font-size:10px;font-weight:800;line-height:1;color:#333;transform:translateX(-50%)}
+.tlkey{list-style:none;margin:8px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:4px 12px;font-size:11px}.tlkey .badge{font-size:9px}
+.build{position:absolute;height:18px;border-radius:3px;font-size:10px;line-height:18px;padding:0 6px;overflow:hidden;white-space:nowrap;background:#d9e1f2;color:#1d2b4d}
+.build.b1{background:#e3e3dc;color:#333}.build.b3{background:#e4d4ea;color:#3e2147}
+.cursor{position:absolute;top:0;bottom:0;width:2px;background:var(--red);z-index:3}
+.slider{width:100%;accent-color:var(--red);margin:10px 0 0}
+.timeline-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.heatmap,.parts{padding:12px}
+.legend{display:flex;gap:12px;font-size:11px;color:var(--muted);margin:6px 0;flex-wrap:wrap}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.heat td{text-align:center}.heat td:first-child{text-align:left}
+.cell{border:0;min-width:84px;padding:6px;border-radius:5px;font-size:10px;font-weight:800;cursor:pointer;line-height:1.25}
+.cell.sel{outline:2px solid #111}
+.st-CLEAR,.st-EXEMPT{background:#e7f3ed;color:#17573d}.st-DOC{background:#eef1f7;color:#2d3f6b}.st-WATCH{background:#fff0ca;color:#6b4c00}
+.st-IFENACTED{background:repeating-linear-gradient(45deg,#ffe1e1,#ffe1e1 4px,#fff 4px,#fff 8px);color:#8a1c1c}.st-BLOCKED{background:#ffd6d6;color:#8a1c1c}
+.spill{font-size:10px;font-weight:800;border-radius:10px;padding:3px 7px;white-space:nowrap;display:inline-block}
+.part-row{cursor:pointer}.part-row.selected{background:#fff4f4}.part-row:hover{background:var(--soft)}
+.exposed{color:var(--red);font-weight:800}
+.trace{padding:12px}.trace h3{font-size:14px;margin:0 0 6px}
+.bigstate{font-size:18px;font-weight:900}
+.res{border-top:1px solid var(--line);padding:8px 0}
+.res .hd{display:flex;justify-content:space-between;gap:6px;align-items:center}
+.res ul{margin:4px 0 0;padding-left:0;list-style:none;font-size:11px}.res li{margin:2px 0}
+.ok{color:var(--green);font-weight:800}.no{color:#999;font-weight:800}
+.lever{display:flex;gap:8px;align-items:flex-start;border-top:1px solid var(--line);padding:8px 0;font-size:12px}
+.lever input{width:18px;height:18px;flex:none;accent-color:var(--red)}
+.lever small{display:block;color:var(--muted)}
+.siteduty{border-left:4px solid var(--red);background:#fff4f4;padding:8px 10px;font-size:12px;margin:8px 12px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.chips span{font-size:11px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:3px 8px}
+.chips span b{font-weight:800}
+.libcard{padding:14px}.libcard h3{margin:6px 0 4px;font-size:15px}.libcard dl{margin:6px 0 0;display:grid;grid-template-columns:8.5em 1fr;gap:3px 10px;font-size:12px}.libcard dt{color:var(--muted);font-weight:700}.libcard dd{margin:0}
+.libcard .top{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.drop{border:2px dashed #bbb;border-radius:9px;padding:18px;text-align:center;background:#fff}
+.drop.over{border-color:var(--red);background:#fff4f4}
+.errs{font-size:12px;color:var(--red);margin:8px 0 0;padding-left:18px}
+.okmsg{font-size:12px;color:var(--green);font-weight:700;margin-top:8px}
+pre.code{background:var(--soft);border:1px solid var(--line);border-radius:6px;padding:10px;font-size:11px;overflow:auto;margin:6px 0}
+code{font-size:12px;background:#f0f0ea;padding:0 4px;border-radius:3px}
+#method ul,#method ol{padding-left:18px}#method li{margin:4px 0;font-size:13px}
+.xbox h3{font-size:16px;margin:0 0 6px}.xbox p,.xbox li{font-size:13px}.xbox ul{padding-left:18px;margin:6px 0}
+.expo{border:2px solid #111;border-radius:8px;padding:12px 14px;margin-top:12px;background:#fff}.expo h3{margin:0 0 6px}.expo .big{font-size:26px;font-weight:900;color:var(--red)}
+.expo ul{margin:6px 0 0;padding-left:18px}.expo li{font-size:13px;margin:3px 0}
+.mswhy{border-left:5px solid #111;background:var(--soft);padding:8px 12px;margin:10px 0 0;font-size:13px}
+.memo{padding:24px;max-width:900px}.memo h2{margin:0 0 4px}.memo h3{margin:18px 0 6px;font-size:15px}.memo p,.memo li{font-size:13px}
+@media(max-width:1150px){.sim-grid{grid-template-columns:220px minmax(0,1fr)}.sim-grid>aside:last-child{grid-column:1/-1}}
+@media(max-width:900px){.grid2,.grid3,.lens-result{grid-template-columns:1fr}.sim-grid{grid-template-columns:1fr}header{position:static}.tabs{top:0}}
+@media(max-width:600px){main{padding:12px}header,.tabs,.notice{padding-left:12px;padding-right:12px}.dec{grid-template-columns:minmax(0,1fr) 3em}.dec .trk{grid-column:1/-1;grid-row:2}dl.gl{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}.flash{animation:none}}
+@media print{header,.tabs,.notice,.view:not(#memo),.toolbar .actions{display:none!important}#memo{display:block!important}body{background:#fff}.panel{border:0}}
 </style>
 </head>
 <body>
-<header><div class="brand">REG-INTEL <span>/</span> INJECT</div><div class="status">Illustrative BOM · As of Nov 23, 2026</div></header>
-<nav class="tabs"><button class="tab active" data-view="overview">Overview</button><button class="tab" data-view="simulation">Simulation</button><button class="tab" data-view="library">Inject library</button><button class="tab" data-view="bom">BOM import</button><button class="tab" data-view="memo">Decision memo</button></nav>
-<div class="notice">Educational simulation for compliance, legal and design teams. Not legal advice. Verify against the live FCC Covered List and official texts.</div>
+<header>
+  <div class="brand">REG-INTEL <span>/</span> INJECT</div>
+  <div class="casebar"><span class="lbl" id="caseLbl">Case study</span>
+    <div class="seg" role="group" aria-labelledby="caseLbl" id="caseSeg"></div>
+    <span class="status" id="statusChip">Illustrative parts list · status as of Nov 29, 2026</span>
+  </div>
+</header>
+<nav class="tabs" role="tablist" aria-label="Simulation tabs">
+  <button class="tab" role="tab" data-view="overview" aria-selected="true">Overview</button>
+  <button class="tab" role="tab" data-view="simulation" aria-selected="false">Simulation</button>
+  <button class="tab" role="tab" data-view="library" aria-selected="false">Inject library</button>
+  <button class="tab" role="tab" data-view="bom" aria-selected="false">Parts list import</button>
+  <button class="tab" role="tab" data-view="memo" aria-selected="false">Decision memo</button>
+  <button class="tab" role="tab" data-view="method" aria-selected="false">Methodology and limitations</button>
+  <button class="tab" role="tab" data-view="howto" aria-selected="false">Tutorial: add injects and case studies</button>
+</nav>
+<div class="notice"><b>A simulation of the United States (US) laws and proposed rules that artificial intelligence (AI) datacenter builders need to watch:</b> Federal Communications Commission (FCC) equipment rules, defense purchasing bans and export controls. Not legal advice. Status as of Nov 29, 2026: check the live FCC Covered List and the official texts before relying on any item.</div>
 <main>
-<section id="overview" class="view active">
-<div class="toolbar"><h1>What is law, what is signaled, and what is actionable?<small>Datacenter scenario · status as of November 23, 2026</small></h1><button class="btn primary" data-view="simulation">Run simulation →</button></div>
-<div class="cards"><div class="card"><h3>Potential exposure</h3><div class="metric red">$18.4M</div><p>Across 3.2T optics, consumer routers and power refreshes.</p></div><div class="card"><h3>Confirmed / adopted exposure</h3><div class="metric">$6.8M</div><p>FCC and federal restrictions that are currently effective or adopted.</p></div><div class="card"><h3>Reported / proposed exposure</h3><div class="metric">$11.6M</div><p>Amber until official rule or legislative text changes the status.</p></div></div>
-<div class="overview-grid">
+
+<!-- ============ OVERVIEW ============ -->
+<section id="overview" class="view active" role="tabpanel">
+<div class="toolbar"><h1>What is law, what is only signaled, and what each of two Microsoft AI builds should do first<small>Two real Microsoft builds tested against US supply-chain rules · status as of November 29, 2026</small></h1>
+  <div class="actions"><button class="btn primary" type="button" data-goto="simulation">Run the simulation →</button></div></div>
+
+<section class="rule-card why" id="why" aria-labelledby="whyH">
+  <h2 id="whyH">Why this matters</h2>
+  <p class="sub">Read this first. It explains the problem, what is at stake, and what each regulation is meant to achieve.</p>
+  <div class="grid3">
+    <div class="col"><h3>What is the matter</h3>
+      <p>AI datacenters link thousands of graphics processing units (GPUs) with optical transceivers. These are small laser modules that turn electrical signals into light. Chinese makers, led by InnoLight and Eoptolink, build about two-thirds of the world's transceivers, and the advanced modules run reprogrammable firmware.</p>
+      <p>US security policy has tightened in three steps: first it banned named companies, then whole product categories (consumer routers, power inverters), and since October 13, 2026 it reaches the logic-bearing parts inside a device. Reuters reports that the FCC is now weighing a curb on new Chinese transceiver models, starting with the 3.2 terabit-per-second (3.2T) generation that follows today's 1.6 terabit-per-second (1.6T) modules. No rule text has been published.</p></div>
+    <div class="col"><h3>What is at stake</h3>
+      <ul>
+        <li><b>Build schedules.</b> A new fabric design has to be approved and tested model by model. A rule that blocks new authorizations can delay a whole building.</li>
+        <li><b>Supply and cost.</b> Western transceiver capacity for 2027 is reported as nearly sold out, so switching suppliers late is slow and expensive.</li>
+        <li><b>Which customers a site may serve.</b> Federal national-security work and remote access by companies from countries of concern now carry their own rules.</li>
+        <li><b>Hard-to-reverse choices.</b> Optics generation, fabric architecture and multi-year supply contracts are locked in years before a rule takes effect.</li>
+        <li><b>Scale.</b> Microsoft has 35 US datacenters under construction and 134 planned (Cleanview data cited by Reuters), and is reported to be lobbying against the curb.</li>
+      </ul></div>
+    <div class="col"><h3>What the regulations are for</h3>
+      <p>Each instrument protects a different thing. Together they aim to keep equipment that a foreign adversary could tamper with, monitor or switch off out of US communications networks, the power grid and national-security systems. They also aim to stop advanced US computing from being put to work for those countries.</p>
+      <p>The trade-off is cost and supply. Rules that cut out the largest suppliers raise prices and lengthen lead times. China holds a counter-lever: since February 2025 it has required export licenses for indium phosphide, the laser material inside most transceivers.</p></div>
+  </div>
+  <div class="scroll"><table class="purpose" aria-label="Purpose of each regulation"><thead><tr><th>Regulation</th><th>Who issues it</th><th>What it is meant to protect</th><th>How it works</th></tr></thead><tbody id="purposeBody"></tbody></table></div>
+  <p class="tag" style="margin-top:8px">How to use this page: (1) pick a case study with the toggle at the top. (2) Pick a scenario. (3) Read the first decision and the rule that hits this build hardest. (4) Open the Simulation tab to see which parts are exposed and when, and try mitigation levers. (5) Print the decision memo.</p>
+</section>
+
+
+<section class="stack" id="explain" aria-labelledby="explainH">
+  <h2 id="explainH" style="font-size:20px;margin:6px 0 0">Key questions answered</h2>
+  <div class="grid2 xgrid">
+    <article class="rule-card xbox" id="x-ms"><h3>Why Microsoft is the test case</h3>
+      <ul>
+        <li><b>It is fighting the curb.</b> Reuters reported on Nov 10, 2026 that Microsoft is lobbying the administration to drop the transceiver curb. Microsoft declined to comment.</li>
+        <li><b>It builds at the largest scale.</b> 35 US datacenters under construction and 134 planned (Cleanview data cited by Reuters). Fairwater alone links hundreds of thousands of GPUs, each link needing optics.</li>
+        <li><b>It designs its own hardware.</b> For its own chips and racks, such as Maia 200, Microsoft or its contract manufacturer is the FCC applicant, so the component rule is its own compliance problem, not a supplier's.</li>
+        <li><b>It sells to the government.</b> Azure Government runs Secret and Top Secret clouds, where the defense purchasing bans below apply.</li>
+        <li><b>It has not disclosed its suppliers</b>, so the parts lists here are illustrative.</li>
+      </ul>
+      <div class="src"><a href="https://finance.yahoo.com/technology/articles/microsoft-pushes-trump-halt-ban-182245631.html" target="_blank" rel="noopener">Reuters via Yahoo Finance: Microsoft lobbying (Nov 10, 2026)</a><a href="https://azure.microsoft.com/en-us/solutions/government" target="_blank" rel="noopener">Azure for US Government</a></div>
+    </article>
+    <article class="rule-card xbox" id="x-32t"><h3>What is 3.2T? Is the curb about the whole US market?</h3>
+      <p><b>3.2T is a speed class, not a market.</b> It means one optical transceiver module carries 3.2 terabits of data per second. Today's AI fabrics run on 800 gigabit (800G) and 1.6T modules; 3.2T is the next generation, expected to ramp around 2028 to 2029.</p>
+      <p><b>No, the reported curb would not cover the whole US market.</b> As reported, it would refuse FCC authorization only to <i>new</i> models, made by Chinese companies, at 3.2T and faster. It would leave alone:</p>
+      <ul><li>models already authorized, which can keep being sold;</li><li>1.6T, 800G and slower modules;</li><li>non-Chinese makers;</li><li>possibly, Chinese models with 65% or more US-sourced parts value (reported, not confirmed).</li></ul>
+      <p>Its reach grows over time, because every new AI fabric moves up to the next speed. Chinese makers supply about two-thirds of transceivers worldwide, so the 3.2T generation is where supply gets tight.</p>
+      <div class="src"><a href="https://jpozo.substack.com/p/pozos-photonics-intelligence-briefing-047" target="_blank" rel="noopener">Reuters Nov 17 summary</a><a href="https://roctelecom.com/insights/fcc-optical-module-rules-update/" target="_blank" rel="noopener">3.2T phase-in and 65% readout</a><a href="https://www.govinfosecurity.com/us-fcc-weighs-chinese-transceiver-supply-chain-crackdown-a-32584" target="_blank" rel="noopener">GovInfoSecurity: no FCC text yet</a></div>
+    </article>
+    <article class="rule-card xbox" id="x-1260h"><h3>What are the 1260H list and Section 5949?</h3>
+      <p><b>Section 1260H list.</b> Section 1260H of the fiscal 2021 National Defense Authorization Act (NDAA) requires the DoD to publish a yearly list of "Chinese military companies" working in the US. Zhongji InnoLight, one of the largest transceiver makers, was added on June 8, 2026. Being listed does not ban anything by itself.</p>
+      <p><b>Section 805</b> of the fiscal 2024 NDAA turns the list into buying bans. The DoD may not contract directly with a listed company from Jun 30, 2026, and may not buy goods that company produced through other suppliers from Jun 30, 2027.</p>
+      <p><b>Section 5949</b> of the fiscal 2023 NDAA bars federal agencies, from Dec 23, 2027, from buying electronic products that contain chips from covered Chinese makers (SMIC, YMTC, CXMT and others). A proposed Federal Acquisition Regulation (FAR) rule sets out how contractors certify.</p>
+      <p><b>What it means for Microsoft:</b> these laws bind federal buying, not commercial datacenters. They matter only for capacity sold to the DoD or other agencies, such as Azure Government regions. That is what the "Serve federal national-security tenants" switch turns on.</p>
+      <div class="src"><a href="https://public-inspection.federalregister.gov/2026-11571.pdf" target="_blank" rel="noopener">1260H list notice (Jun 10, 2026)</a><a href="https://www.businessdefense.gov/805-waiver-request.html" target="_blank" rel="noopener">Section 805 guidance</a><a href="https://federalnewsnetwork.com/defense-main/2026/07/dod-issues-guidance-as-ban-on-chinese-companies-takes-effect/" target="_blank" rel="noopener">Section 805 phases</a><a href="https://www.federalregister.gov/documents/2026/02/17/2026-03065/federal-acquisition-regulation-prohibition-on-certain-semiconductor-products-and-services" target="_blank" rel="noopener">FAR proposed rule, Section 5949</a></div>
+    </article>
+    <article class="rule-card xbox" id="x-lpo"><h3>What are linear-drive pluggable optics (LPO) and co-packaged optics (CPO)?</h3>
+      <p>Every link in an AI fabric needs an optical engine to turn electrical signals into light. There are four ways to build that link:</p>
+      <ul>
+        <li><b>Pluggable transceiver (today's norm):</b> a module that plugs into the front of a switch, with lasers and a digital signal processor (DSP) inside. Easy to buy from several vendors and swap.</li>
+        <li><b>LPO:</b> still a pluggable module, but with no DSP inside; the switch chip drives the signal directly. Less power and cost, fewer chips in the module, but shorter reach and tighter matching to the switch.</li>
+        <li><b>CPO:</b> the optical engines sit in the same package as the switch chip, so there are no front-panel modules. Large power savings, but the optics come with the switch: you cannot change optics supplier, and if the optical-engine maker were put on the Covered List, the whole switch would need a new authorization.</li>
+        <li><b>Copper or active electrical cables (AEC):</b> electrical cables for very short links inside a rack. No optics at all.</li>
+      </ul>
+      <p><b>Why it matters:</b> choosing LPO, CPO or copper changes how many transceivers a build buys and from whom. That is one way to reduce exposure to a transceiver curb. But CPO from a maker that later gets listed moves the problem into the switch itself.</p>
+    </article>
+  </div>
+</section>
+
+<section class="rule-card case stack" id="caseCard" aria-labelledby="caseName"></section>
+
+<div class="grid3 stack" id="metricCards"></div>
+
+<div class="grid2 stack">
+  <div class="rule-card">
+    <h2>1 · Pick a scenario</h2>
+    <p class="sub">Presets change the assumptions about the reported transceiver curb. The parts engine, the decision weights and the memo all update.</p>
+    <div class="pills" role="group" aria-label="Scenario preset" id="presetRow"></div>
+    <div id="scenarioSummary" aria-live="polite" style="margin-top:10px"></div>
+    <label class="tog"><input type="checkbox" id="fedTog"><span><b>Serve federal national-security tenants</b><br><span class="tag" id="fedNote"></span></span></label>
+  </div>
+  <div class="rule-card">
+    <h2>2 · What this build should look at first</h2>
+    <p class="sub" id="lensSub"></p>
+    <div class="lens-result" id="lensResult" aria-live="polite"></div>
+    <p class="tag" id="lensCall" style="margin-top:8px"></p>
+  </div>
+</div>
+
+<div class="grid2 stack">
+  <div class="rule-card" id="rulesCard">
+    <h2>Rules that are law or adopted</h2>
+    <div id="rulesLaw"></div>
+    <h2 style="margin-top:18px">Reported, proposed or assumed: do not treat as law</h2>
+    <div id="rulesSignal"></div>
+  </div>
+  <div class="rule-card">
+    <h2>Decisions ranked for <span id="decCase"></span></h2>
+    <p class="sub">Weight from 0 to 100 = the probability that the rules driving a decision will bind × how much is at stake (impact and lock-in). The order is weight × relevance to this build, so a decision that matters little here sits lower even if its weight is high. Red bars mean decide now (60 or more), black means plan this quarter (40 to 59), grey means monitor.</p>
+    <div id="decList"></div>
+    <p class="tag" style="margin-top:8px">For the full weight board with every evidence control, open the <a href="overview-tab.html">detailed counsel briefing</a>.</p>
+  </div>
+</div>
+
+<section class="rule-card stack" id="noregret" aria-labelledby="nrH">
+  <h2 id="nrH">No-regret moves: steps worth taking whichever way the rules go</h2>
+  <p class="sub">A move counts as no-regret when it is cheap, reversible, and adds value in every one of five scenarios. ● = high value, ○ = some value. Rows with a red edge matter most for the selected case study. Ticks are saved in this browser.</p>
+  <div class="nrbar"><span><b id="nrDone">0</b> of <span id="nrTot">10</span> done</span><button class="btn" type="button" id="nrReset">Clear ticks</button></div>
+  <div class="scroll"><table class="nrt" id="nrTable"><thead><tr><th>Move</th><th>Owner</th><th>Cost</th><th class="mk">Curb shelved</th><th class="mk">Curb adopted</th><th class="mk">Named-producer listing</th><th class="mk">Senate bill enacted</th><th class="mk">Export-control cliff</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<section class="rule-card stack" id="glossary" aria-labelledby="glH">
+  <h2 id="glH">Glossary of terms and abbreviations</h2>
+  <dl class="gl" id="gl"></dl>
+</section>
+</section>
+
+<!-- ============ SIMULATION ============ -->
+<section id="simulation" class="view" role="tabpanel">
+<div class="toolbar"><h1 id="simTitle">Scenario replay<small id="simSub"></small></h1>
+  <div class="actions"><button class="btn" type="button" id="exportBtn">Export scenario (JSON file)</button><button class="btn primary" type="button" id="play">▶ Play timeline</button></div></div>
+<div class="chips" id="simChips" aria-live="polite"></div>
+<div class="sim-grid">
+<aside class="panel"><div class="panel-title">Active injects <span id="injCount"></span></div><div class="library" id="injectList"></div></aside>
 <div>
-<div class="rule-card"><h2>Confirmed rules now in force</h2>
-<div class="status-row"><span class="badge green">ENACTED</span><div><strong>FCC 26-50 · component-level restriction</strong><p>Effective <b>October 13, 2026</b>. A new FCC equipment authorization can be refused where a device contains a logic-bearing hardware component produced by a Covered List entity. Existing FCC grants remain valid; the rule is prospective and does not yet ban software or firmware.</p></div></div>
-<div class="status-row"><span class="badge green">COVERED LIST</span><div><strong>Consumer-grade routers</strong><p>Foreign-produced consumer routers are covered. Conditional approvals exist for named families; waivers and prior grants should be checked by exact model and FCC ID. Enterprise datacenter routers are not named by this category rule.</p></div></div>
-<div class="status-row"><span class="badge green">COVERED LIST</span><div><strong>Foreign-produced power inverters</strong><p>New foreign-produced power inverters cannot receive FCC authorization without Conditional Approval. Applications for approval must be submitted by January 1, 2028, but the underlying prohibition operates now.</p></div></div>
-<div class="status-row"><span class="badge green">FAR / NDAA</span><div><strong>DoD 1260H and semiconductor procurement</strong><p>Section 805 direct restrictions on 1260H entities began June 30, 2026; indirect restrictions begin June 30, 2027. Section 5949 semiconductor restrictions become effective December 23, 2027.</p></div></div>
-<div class="source-links"><a href="https://docs.fcc.gov/public/attachments/FCC-26-50A1.pdf" target="_blank" rel="noopener">FCC 26-50 primary text</a><a href="https://public-inspection.federalregister.gov/2026-18535.pdf" target="_blank" rel="noopener">Federal Register rule</a><a href="https://www.fcc.gov/supplychain/coveredlist" target="_blank" rel="noopener">FCC Covered List</a><a href="https://public-inspection.federalregister.gov/2026-11571.pdf" target="_blank" rel="noopener">1260H notice</a></div>
+  <div class="panel"><div class="timeline-wrap">
+    <div class="timeline-head"><strong>Rules and build phases, 2026 to 2032</strong><span id="dateLabel" aria-live="polite"></span></div>
+    <div class="timeline" id="timeline" aria-hidden="true"></div>
+    <ol class="tlkey" id="tlKey" aria-label="Rule start dates"></ol>
+    <label for="slider" class="tag">Simulation date: drag to see which rules apply at each point.</label>
+    <input class="slider" id="slider" type="range" min="0" max="83" value="10">
+  </div></div>
+  <div class="panel heatmap" style="margin-top:12px"><div class="panel-title" style="padding:0;border:0;min-height:0">Exposure by component and phase <span>Worst state · select a cell to filter</span></div>
+    <div class="legend" id="legend"></div>
+    <div class="scroll"><table class="heat" id="heat"></table></div></div>
+  <div class="panel parts" style="margin-top:12px"><div class="panel-title" style="padding:0;border:0;min-height:0"><span style="font-size:14px;color:#111;letter-spacing:0;text-transform:none;font-weight:800">Parts list</span> <span id="partsCount"></span></div>
+    <div class="scroll"><table><thead><tr><th>Part</th><th>Maker · where made</th><th class="num">Quantity</th><th class="num">Spend at risk</th><th>State</th><th>Rules that hit it</th></tr></thead><tbody id="partBody"></tbody></table></div>
+    <p class="tag" id="partsNote"></p></div>
 </div>
-<div class="rule-card" style="margin-top:12px"><h2>Reported or proposed — do not treat as law</h2>
-<div class="status-row"><span class="badge amber">REPORTED</span><div><strong>Possible new Chinese optical-transceiver curb</strong><p>Reuters reporting describes an FCC restriction on <b>new models</b>, possibly beginning at 3.2T, but no FCC text or proceeding is confirmed. A Morgan Stanley readout mentioned a possible 65% US-BOM exemption. Neither figure should be loaded as binding.</p></div></div>
-<div class="status-row"><span class="badge blue">PROPOSED BILL</span><div><strong>S.5548 · national security systems</strong><p>Introduced September 24, 2026 and referred to committee. It would bar covered InnoLight and Eoptolink transceivers from federal NSS procurement after enactment, with a five-year transition described in the proposal. It is not effective and commercial datacenters are outside its direct scope.</p></div></div>
-<div class="status-row"><span class="badge blue">FNPRM</span><div><strong>Possible expansion beyond component hardware</strong><p>The FCC is seeking comment on software/firmware coverage, HBOM/SBOM disclosure, and separate producer-based versus production-location-based categories. These ideas are not restrictions today.</p></div></div>
-<div class="source-links"><a href="https://www.mccormick.senate.gov/news/press-releases/senators-mccormick-gallego-cornyn-fetterman-introduce-bill-to-keep-chinese-transceivers-out-of-u-s-national-security-systems/" target="_blank" rel="noopener">S.5548 sponsor release</a><a href="https://public-inspection.federalregister.gov/2026-16197.pdf" target="_blank" rel="noopener">FCC FNPRM</a><a href="https://jpozo.substack.com/p/pozos-photonics-intelligence-briefing-047" target="_blank" rel="noopener">Reuters Nov. 17 summary</a></div>
-</div>
-</div>
-<aside class="rule-card"><h2>Before entering the simulation</h2>
-<div class="callout confirmed"><b>Four items define the baseline:</b><br>FCC 26-50; consumer-router category rules; power-inverter category rules; 1260H / 5949 procurement restrictions.</div>
-<div class="callout"><b>Two items remain uncertain:</b><br>The optical-transceiver restriction and S.5548. Keep both as scenario assumptions, not compliance findings.</div>
-<h3>What to collect for each BOM line</h3><ul><li>Exact MPN and FCC ID / grant date</li><li>Actual manufacturer, producer and ultimate parent</li><li>Production and shipment origin</li><li>Logic-bearing subcomponents</li><li>US BOM value and DSP / laser vendors</li><li>Deployment zone and build phase</li><li>Conditional Approval expiry, if applicable</li></ul>
-<h3>Hard decisions to test</h3><ol class="decision-list"><li><b>1</b><div><strong>When to standardize on 3.2T</strong><p>Compare an early buy-forward against qualifying alternate 3.2T SKUs.</p></div></li><li><b>2</b><div><strong>Which 1.6T SKUs to lock</strong><p>Prior-authorized models can preserve installed-base flexibility.</p></div></li><li><b>3</b><div><strong>How to zone federal workloads</strong><p>Separate NSS tenants from commercial zones only when the supply chain and contract scope require it.</p></div></li><li><b>4</b><div><strong>Which power chain to refresh</strong><p>Track Conditional Approval expiry and exact domestic-content treatment.</p></div></li></ol>
+<aside class="panel"><div class="panel-title">Trace and mitigation <span id="traceId"></span></div><div class="trace" id="trace"></div>
+  <div style="padding:0 12px 12px"><h3 style="font-size:13px;margin:8px 0 2px">Mitigation levers</h3><p class="tag" style="margin:0 0 4px">Each lever edits a copy of the parts list. Cost effects are illustrative.</p><div id="levers"></div></div>
+  <div id="siteDuty"></div>
 </aside>
 </div>
 </section>
-<section id="simulation" class="view"><div class="toolbar"><h1>Scenario replay<small>20 MW AI Hall · 2026–2032</small></h1><div class="actions"><button class="btn">Export scenario</button><button class="btn primary" id="play">▶ Play timeline</button></div></div>
-<div class="sim-grid">
-<aside class="panel"><div class="panel-title">Active injects <span>4</span></div><div class="library" id="injectList"></div></aside>
-<div class="center"><div class="panel"><div class="timeline-wrap"><div class="timeline-head"><strong>Exposure timeline</strong><span id="dateLabel">Today · Nov 23, 2026</span></div><div class="timeline"><div class="years"><span>2026</span><span>2027</span><span>2028</span><span>2029</span><span>2030</span><span>2031</span><span>2032</span></div><i class="mark reg" style="left:33%"></i><i class="mark reg" style="left:48%"></i><i class="mark est" style="left:63%"></i><i class="mark reg" style="left:74%"></i><div class="build phase1">P1 · 800G / 1.6T</div><div class="build phase2">P2 · 3.2T upgrade</div><div class="build phase3">P3 · refresh</div><div class="cursor" id="cursor"></div></div><input class="slider" id="timeline" type="range" min="0" max="72" value="11"></div></div>
-<div class="panel heatmap" style="margin-top:12px"><div class="panel-title" style="height:32px;padding:0;border:0">Exposure heatmap <span>Worst state</span></div><div class="legend"><span><i class="dot clear"></i>Clear</span><span><i class="dot watch"></i>Watch</span><span><i class="dot blocked"></i>Blocked</span></div><table class="heat"><thead><tr><th>Component</th><th>Commercial P1</th><th>Commercial P2</th><th>Federal P2</th><th>Refresh P3</th></tr></thead><tbody id="heatBody"></tbody></table></div>
-<div class="panel parts" style="margin-top:12px"><div class="panel-title" style="height:32px;padding:0;border:0">BOM parts <span>12 lines</span></div><table><thead><tr><th>Part</th><th>Maker</th><th>Qty</th><th>At risk</th><th>State</th></tr></thead><tbody id="partBody"></tbody></table></div></div>
-<aside class="panel"><div class="panel-title">Trace & mitigation <span id="traceId">P1-OPT-01</span></div><div class="trace" id="trace"></div></aside>
-</div></section>
-<section id="library" class="view"><div class="toolbar"><h1>Inject library<small>Every active result must be traceable to evidence</small></h1><button class="btn primary">+ New inject</button></div><div class="cards"><div class="card"><span class="badge green">ENACTED</span><h3>FCC 26-50 component rule</h3><p>Effective Oct 13, 2026 · New authorizations only</p></div><div class="card"><span class="badge amber">REPORTED</span><h3>Chinese transceiver curb</h3><p>Possible 3.2T phase-in · 65% US BOM exemption</p></div><div class="card"><span class="badge blue">PROPOSED</span><h3>S.5548</h3><p>National security procurement · Five-year transition</p></div></div></section>
-<section id="bom" class="view"><div class="toolbar"><h1>BOM import<small>CSV / JSON · Illustrative data loaded</small></h1><button class="btn primary">Upload file</button></div><div class="panel" style="padding:18px"><h3>Demo BOM loaded</h3><p>12 illustrative lines · 9 vendors · 3 zones · 3 phases</p><table><thead><tr><th>Field</th><th>Mapped to</th><th>Source</th></tr></thead><tbody><tr><td>Manufacturer Part Number</td><td>mpn</td><td>Demo BOM</td></tr><tr><td>Supplier</td><td>manufacturer</td><td>Demo BOM</td></tr><tr><td>Product speed</td><td>speed_gbps</td><td>Demo BOM</td></tr><tr><td>Deployment zone</td><td>zone_id</td><td>Demo BOM</td></tr></tbody></table></div></section>
-<section id="memo" class="view"><div class="toolbar"><h1>Decision memo<small>Scenario snapshot · November 23, 2026</small></h1><button class="btn primary" onclick="window.print()">Print / save PDF</button></div><div class="panel" style="padding:22px;max-width:850px"><h2>Regulatory exposure decision memo</h2><p><b>Decision:</b> Authorize 3.2T design standard and segregate federal network zones.</p><h3>Summary</h3><p>The reported transceiver curb remains WATCH-level because no FCC draft text or proceeding has been published. The existing component rule creates no exposure for the listed transceiver makers, but white-label switches require subcomponent review.</p><h3>Recommended moves</h3><ol><li>Lock 1.6T qualified SKUs for the near-term fabric.</li><li>Qualify two US-content 3.2T alternatives.</li><li>Segregate federal workloads behind a vetted supply chain.</li></ol></div></section>
+
+<!-- ============ LIBRARY ============ -->
+<section id="library" class="view" role="tabpanel">
+<div class="toolbar"><h1>Inject library<small>Each inject turns one regulatory signal into rules the engine applies. Switch one off to see the build without it. Every result traces back to the sources listed here.</small></h1>
+  <div class="actions"><button class="btn" type="button" id="libAllOn">Switch all on</button><button class="btn" type="button" id="libReset">Reset to scenario</button></div></div>
+<div class="grid3" id="libGrid"></div>
+</section>
+
+<!-- ============ PARTS LIST IMPORT ============ -->
+<section id="bom" class="view" role="tabpanel">
+<div class="toolbar"><h1>Parts list import<small>Replace the illustrative lines for the selected case study with your own research, for example from Sayari. Files are read in your browser and not uploaded anywhere.</small></h1>
+  <div class="actions"><button class="btn" type="button" id="tplBtn">Download template (CSV file)</button><button class="btn" type="button" id="restoreBtn">Restore illustrative list</button></div></div>
+<div class="grid2">
+  <div class="rule-card">
+    <h2>Load a file</h2>
+    <p class="sub">Accepted formats: comma-separated values (CSV) or JavaScript Object Notation (JSON), using the template's column names. Required columns: part_id, description, component_class, manufacturer, qty, phase_id. Rows with errors are skipped and listed, and the rest of the file still loads.</p>
+    <div class="drop" id="drop"><p style="margin:0 0 8px">Drop a file here, or</p><label class="btn primary" for="fileIn" style="display:inline-block">Choose a file</label><input type="file" id="fileIn" accept=".csv,.json,text/csv,application/json" style="position:absolute;left:-9999px"></div>
+    <div id="importMsg" aria-live="polite"></div>
+  </div>
+  <div class="rule-card"><h2>Field guide</h2><div class="scroll"><table><thead><tr><th>Column</th><th>Meaning</th><th>Where to find it</th></tr></thead><tbody id="fieldBody"></tbody></table></div></div>
+</div>
+<div class="rule-card stack"><h2 id="bomTitle"></h2><p class="sub" id="bomSub"></p><div class="scroll"><table id="bomTable"></table></div></div>
+</section>
+
+<!-- ============ MEMO ============ -->
+<section id="memo" class="view" role="tabpanel">
+<div class="toolbar"><h1>Decision memo<small>Built from the current case study, scenario, injects and levers. Change any of them and the memo updates.</small></h1>
+  <div class="actions"><button class="btn primary" type="button" id="printBtn">Print or save as a Portable Document Format (PDF) file</button></div></div>
+<div class="panel memo" id="memoBody"></div>
+</section>
+
+<!-- ============ METHODOLOGY AND LIMITATIONS ============ -->
+<section id="method" class="view" role="tabpanel">
+<div class="toolbar"><h1>Methodology and limitations<small>How every number on this page is produced, which assumptions sit behind it, and what the simulation cannot tell you.</small></h1></div>
+<nav class="pills" aria-label="Jump to" style="margin-bottom:12px"><a class="pill-btn" href="#m-data" style="text-decoration:none">Data and evidence</a><a class="pill-btn" href="#m-engine" style="text-decoration:none">Parts engine</a><a class="pill-btn" href="#m-spend" style="text-decoration:none">Spend at risk</a><a class="pill-btn" href="#m-weights" style="text-decoration:none">Decision weights</a><a class="pill-btn" href="#m-lens" style="text-decoration:none">First decision and hardest-hitting rule</a><a class="pill-btn" href="#m-scen" style="text-decoration:none">Scenarios and levers</a><a class="pill-btn" href="#m-assume" style="text-decoration:none">Assumptions</a><a class="pill-btn" href="#m-limits" style="text-decoration:none">Limitations</a></nav>
+
+<div class="grid2">
+<section class="rule-card" id="m-data"><h2>1 · Data and evidence levels</h2>
+  <p>The simulation combines three kinds of input. Each one is labeled wherever it appears.</p>
+  <ul>
+    <li><b>Regulatory status</b> comes from primary texts (FCC orders, the Federal Register, bill text, DoD notices) and, where no text exists, from named press reporting. It was last checked on Nov 29, 2026.</li>
+    <li><b>Case-study facts</b> are tagged "Microsoft-stated" or "Reported" with the source.</li>
+    <li><b>Parts lists</b> are illustrative. Microsoft has not disclosed its suppliers, so makers, quantities, unit costs, dates and US-content shares are modeling assumptions.</li>
+  </ul>
+  <h3>Evidence levels and how far the engine lets each one go</h3>
+  <div class="scroll"><table><thead><tr><th>Evidence level</th><th>Meaning</th><th>Strongest state shown</th><th class="num">Weight in spend at risk</th></tr></thead><tbody>
+    <tr><td><span class="badge ENACTED">enacted</span></td><td>Law or rule in force</td><td>Blocked</td><td class="num">100%</td></tr>
+    <tr><td><span class="badge ADOPTED">adopted</span></td><td>Adopted, with a future start date</td><td>Blocked</td><td class="num">100%</td></tr>
+    <tr><td><span class="badge PROPOSED">proposed</span></td><td>Bill introduced or rule proposed</td><td>Blocked if enacted</td><td class="num">60%</td></tr>
+    <tr><td><span class="badge REPORTED">reported</span></td><td>Press reports, no official text</td><td>Watch</td><td class="num">40%</td></tr>
+    <tr><td><span class="badge ANALYST">scenario</span></td><td>Analyst scenario or "what if"</td><td>Watch</td><td class="num">20%</td></tr>
+  </tbody></table></div>
+  <p class="tag">A reported rule can never show as Blocked, however its scope matches. A scenario preset can assume a rule is adopted; the badge then gets a dashed outline.</p>
+</section>
+
+<section class="rule-card" id="m-engine"><h2>2 · Parts engine: how each part gets its state</h2>
+  <p>For every part, every switched-on inject and the chosen simulation date, the engine runs these steps in order. The trace panel in the Simulation tab shows each step's result.</p>
+  <ol>
+    <li><b>Apply levers</b> to a copy of the parts list. The original list is never changed.</li>
+    <li><b>Start date.</b> Before an inject's start date, it has no effect (shown as "Not yet").</li>
+    <li><b>Scope.</b> Test the part's fields: component class, maker headquarters, production country, speed, ultimate parent, lists the producer is on. The component rule also tests each logic-bearing sub-component.</li>
+    <li><b>Zone.</b> Federal-only injects apply only when "Serve federal national-security tenants" is on, and not when the vetted-parts-list lever is on.</li>
+    <li><b>Exemptions</b>, such as 65% or more US-sourced parts value, or a Conditional Approval on file, turn the result into Exempt.</li>
+    <li><b>Installed base.</b> Rules that refuse new authorizations do not block a model authorized before the start date. It shows Watch: safe today, next revision exposed.</li>
+    <li><b>Evidence cap</b> (table in section 1).</li>
+    <li><b>Roll-up.</b> A part's state is the worst state across all injects. Every trace is kept.</li>
+  </ol>
+  <p class="tag">States, from mildest: Clear, Exempt, Document (a paperwork duty, such as an HBOM), Watch, Blocked if enacted, Blocked.</p>
+</section>
+
+<section class="rule-card" id="m-spend"><h2>3 · Spend at risk</h2>
+  <p class="formula" style="font-weight:700;border-left:4px solid var(--red);padding:6px 10px;background:var(--soft)">Spend at risk = quantity × unit cost × evidence weight</p>
+  <ul>
+    <li>Counted only for parts in Watch or worse. The evidence weight is the highest among the injects that put the part there.</li>
+    <li>A few results carry their own lower weight because the engine is less sure: an untraced sub-component producer (50% for a new model, 25% for an installed one), a UPS whose scope is a question for counsel (50%), installed units of a named producer (50%).</li>
+    <li>"Document" results (paperwork duties) are not counted.</li>
+    <li>The Overview cards use the end of 2032 as the date. "From rules that are law" counts parts hit by at least one enacted or adopted rule. "From reported or proposed rules only" counts the rest.</li>
+    <li>For Maia 200, quantities are per rack × the number of racks you enter (250 by default, illustrative).</li>
+  </ul>
+</section>
+
+<section class="rule-card" id="m-weights"><h2>4 · Decision weights (0 to 100)</h2>
+  <p>Each decision has drivers: rules that would force it. Each driver has a probability <i>p</i> that it binds (set by the scenario and switches) and a relevance <i>r</i> to that decision (an analyst judgment from 0 to 1).</p>
+  <p class="formula" style="font-weight:700;border-left:4px solid var(--red);padding:6px 10px;background:var(--soft)">Combined probability P = 1 − Π (1 − p × r)<br>Weight = 100 × P × (0.6 × impact + 0.4 × lock-in) ÷ 5</p>
+  <ul>
+    <li>Impact and lock-in are scored 1 to 5 per decision.</li>
+    <li>Federal-only drivers count at a tenth of their relevance when federal tenants are off.</li>
+    <li>Bands: 60 or more = decide now, 40 to 59 = plan this quarter, under 40 = monitor.</li>
+    <li>Today's probabilities: transceiver curb 0.4 (reported), Senate bill S.5548 0.35 (introduced), FCC further notice 0.6 (proposed), test-lab rule 0.9 (adopted, start date ahead), BIS Data Center Rule 1 (in force).</li>
+  </ul>
+  <p class="tag">Same model as the <a href="overview-tab.html">detailed counsel briefing</a>, where every probability can be set by hand. A regression check (scripts/check-overview.mjs) keeps the two in step.</p>
+</section>
+
+<section class="rule-card" id="m-lens"><h2>5 · First decision and the rule that hits hardest</h2>
+  <ul>
+    <li>Each case study gives every decision a relevance from 0 to 1. For example, Fairwater rates optics generation at 1 and federal segregation at 0.1, because no national-security use is announced.</li>
+    <li><b>First decision</b> = the highest weight × relevance at the current settings.</li>
+    <li><b>Rule that hits hardest</b> = among switched-on rules that drive the first decision, the one with the highest impact rating for this build (High, Medium, Low). Ties go to the rule listed first.</li>
+    <li>Impact ratings are analyst judgments, recorded with reasons in the detailed briefing's injects table.</li>
+  </ul>
+</section>
+
+<section class="rule-card" id="m-scen"><h2>6 · Scenarios and levers</h2>
+  <div class="scroll"><table><thead><tr><th>Preset</th><th>What changes</th></tr></thead><tbody>
+    <tr><td><b>Today</b></td><td>Curb reported (capped at Watch, probability 0.4).</td></tr>
+    <tr><td><b>Curb adopted</b></td><td>Curb treated as adopted from Jan 1, 2028, with the 65% US-content exemption (probability 1).</td></tr>
+    <tr><td><b>Named listing</b></td><td>InnoLight and Eoptolink assumed named on the Covered List from Jun 1, 2027: new models blocked at any speed, no 65% exemption, installed units on Watch.</td></tr>
+    <tr><td><b>Curb shelved</b></td><td>Curb switched off (probability 0). Laws in force still apply.</td></tr>
+  </tbody></table></div>
+  <h3>Levers</h3>
+  <p>Each lever edits a copy of the parts list: stay on 1.6T (3.2T lines become authorized 1.6T models, cost −45% on those lines), raise US content to 68% (+12%), switch Chinese optics to a US maker (+25%, about 16 weeks longer lead time), collect HBOM and SBOM (+1%, traces every sub-component), approved power gear (+15%), vetted parts list for federal tenants. Cost effects are illustrative percentages of each affected line's spend.</p>
+</section>
+
+<section class="rule-card" id="m-assume"><h2>7 · Assumptions you should know</h2>
+  <ul>
+    <li><b>Transceiver curb start:</b> Jan 1, 2028 (reported range 2028 to 2029). Scope 3.2T and faster, maker headquartered in China, new models only, 65% exemption. None of this is in published text.</li>
+    <li><b>FCC further notice adoption:</b> Dec 31, 2027, assumed for timing only.</li>
+    <li><b>S.5548:</b> enactment assumed Dec 31, 2027, so the ban starts Dec 31, 2032.</li>
+    <li><b>Test-lab rule:</b> modeled as "tested outside mainland China". The real rule accepts the US and economies with a mutual recognition agreement; check each lab.</li>
+    <li><b>Application date</b> for a new model = the order date of its build phase.</li>
+    <li><b>Phase dates</b> for Fairwater Wisconsin 2 and the 3.2T refresh, and for the next Maia generation, are assumptions built around public milestones.</li>
+    <li><b>BIS Data Center Rule</b> is shown as a site-level tenant duty. It does not change part states.</li>
+  </ul>
+</section>
+
+<section class="rule-card" id="m-limits" style="grid-column:1/-1"><h2>8 · Limitations</h2>
+  <div class="grid2">
+  <ul>
+    <li><b>Not legal advice.</b> The engine simplifies rules into tests on a few fields. Real scope turns on definitions, guidance and facts it does not see.</li>
+    <li><b>Illustrative parts.</b> Results describe the modeled parts list, not Microsoft's real supply chain. Replace the list with researched data before drawing conclusions about a supplier.</li>
+    <li><b>Point-in-time status.</b> Rules, lists and approvals change. Nothing updates automatically; the page has no live data feed.</li>
+    <li><b>Judgment calls.</b> Driver probabilities, relevance scores, impact ratings and evidence weights are analyst judgments, not calibrated forecasts. Small changes can reorder close decisions; use the detailed briefing to test sensitivity.</li>
+    <li><b>Costs are partial.</b> Spend at risk is purchase value only. It leaves out delay costs, re-qualification, carrying cost of buying ahead, and the revenue effect of a late building.</li>
+  </ul>
+  <ul>
+    <li><b>Not modeled:</b> a ban on importing already-authorized models, the installed-base reach of a future Commerce information and communications technology and services rule, China's export controls on optics materials, tariffs, and supplier capacity limits.</li>
+    <li><b>Sub-components</b> are only as complete as the parts list. An untraced producer is flagged, but a missing sub-component is invisible.</li>
+    <li><b>One zone per case.</b> Federal tenants are a single switch, not separate halls with their own parts lists.</li>
+    <li><b>Injects you load</b> use a simpler rule format than the built-in ones, and do not feed the decision weights (only the rule list, parts engine and "hits hardest" choice).</li>
+    <li><b>Browser storage.</b> Ticks and loaded files are saved only in this browser. Clearing site data removes them.</li>
+  </ul>
+  </div>
+</section>
+</div>
+</section>
+
+<!-- ============ TUTORIAL ============ -->
+<section id="howto" class="view" role="tabpanel">
+<div class="toolbar"><h1>Tutorial: add your own injects and case studies<small>What information you need, how to write it down, and how to load it into the simulation. Files are read in your browser and saved only in this browser.</small></h1>
+  <div class="actions"><button class="btn" type="button" id="exInjBtn">Download example inject</button><button class="btn" type="button" id="exCaseBtn">Download example case study</button></div></div>
+
+<div class="rule-card"><h2>How the pieces fit</h2>
+  <p>An <b>inject</b> is one regulatory signal written as rules the engine can test against parts. A <b>case study</b> is a build: public facts, build phases and a parts list. The engine tests every part of the selected case against every switched-on inject, at the date you pick. You can add either one without touching the code, by loading a JSON file below. To make an addition permanent for everyone who opens the page, paste the same JSON into the <code>BUILT_IN_EXTRAS</code> block near the top of the script in index.html (step 5 of each part).</p>
+</div>
+
+<div class="grid2 stack">
+<section class="rule-card" id="t-inject"><h2>Part A · Add an inject</h2>
+  <h3>Step 1 · Gather the information</h3>
+  <p>You need the official text, or the best available reporting if there is none. Fill in every required field.</p>
+  <div class="scroll"><table><thead><tr><th>Field</th><th>What to write</th><th>Example</th></tr></thead><tbody id="tInjFields"></tbody></table></div>
+  <h3>Step 2 · Choose the evidence level honestly</h3>
+  <p>Use enacted or adopted only when there is official text. Press reporting is reported, a bill or proposed rule is proposed, and your own "what if" is a scenario (code ANALYST). The engine caps what each level can show; see Methodology, section 1.</p>
+  <h3>Step 3 · Write the scope as conditions</h3>
+  <p>The scope says which parts the inject reaches. Each condition tests one parts-list field:</p>
+  <pre class="code" id="tScopeEx"></pre>
+  <ul>
+    <li><b>Group conditions</b> with <code>all</code> (every condition must hold), <code>any</code> (at least one) or <code>not</code>. Groups can be nested.</li>
+    <li><b>Operators:</b> <code>in</code>, <code>not_in</code>, <code>==</code>, <code>!=</code>, <code>&gt;=</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&lt;</code>, <code>exists</code>, <code>intersects</code> (for lists such as entity_lists), <code>contains</code> (text).</li>
+    <li><b>Fields:</b> any parts-list column (see the Parts list import tab), plus <code>sub_component_producers</code> and <code>sub_component_status</code> to test what is inside a device.</li>
+    <li><b>Exemptions</b> use the same condition format. A part that matches one shows as Exempt.</li>
+    <li><b>applies_to:</b> <code>new_authorizations_only</code> spares models authorized before the start date (they show Watch); <code>all</code> hits installed parts too.</li>
+  </ul>
+  <h3>Step 4 · Load and check</h3>
+  <ol><li>Download the example inject and edit it, or start from your own file.</li><li>Load it here. Errors are listed by field.</li><li>Open the Simulation tab, select a part, and read the trace: each condition shows ✓ or ✗. Adjust the scope until the right parts match.</li></ol>
+  <div class="drop" id="dropInj"><label class="btn primary" for="injFile" style="display:inline-block">Load an inject (JSON file)</label><input type="file" id="injFile" accept=".json,application/json" style="position:absolute;left:-9999px"></div>
+  <div id="injMsg" aria-live="polite"></div>
+  <h3>Step 5 · Make it permanent</h3>
+  <p>Open index.html, find <code>BUILT_IN_EXTRAS</code>, and paste your JSON object into its <code>injects</code> list. Add the sources to the README source list, and record the evidence date.</p>
+</section>
+
+<section class="rule-card" id="t-case"><h2>Part B · Add a case study</h2>
+  <h3>Step 1 · Gather the public facts</h3>
+  <p>Pick a real build with enough public information: location, timing, scale, network and power design. Tag every fact with where it came from, such as "Company-stated" or "Reported, outlet name". Do not present guesses as facts.</p>
+  <div class="scroll"><table><thead><tr><th>Field</th><th>What to write</th><th>Example</th></tr></thead><tbody id="tCaseFields"></tbody></table></div>
+  <h3>Step 2 · Define build phases</h3>
+  <p>Each phase has an ID (P1, P2…), a name, an order date and a go-live date, written YYYY-MM-DD. The order date is used as the date a new model applies for FCC authorization, so it decides whether a rule's start date has passed.</p>
+  <h3>Step 3 · Build the parts list</h3>
+  <p>One line per orderable part, using the same columns as the Parts list import tab. Required for every line: part_id, description, component_class, manufacturer, qty, phase_id. Research makers, parents, production sites and sub-components in Sayari. Mark every invented value as illustrative in the case's notes.</p>
+  <ul>
+    <li><b>sub_components</b> drive the component rule: write <code>name:producer:status</code>, separated by <code>;</code>. Status is <code>clean</code>, <code>unverified</code> or <code>covered</code>.</li>
+    <li><b>fcc_auth_date</b> and <b>new_model</b> decide whether a part is safe as installed base.</li>
+    <li><b>us_bom_value_pct</b> decides the 65% exemption.</li>
+  </ul>
+  <h3>Step 4 · Optional: say what matters to this build</h3>
+  <p><code>relevance</code> gives each decision a score from 0 to 1 (decision IDs: gen, sup, arch, ltb, kyc, pow, aud, k, hb, fed, mg, eng). <code>impact</code> rates each inject High, Medium or Low for this build (inject IDs: comp, fnprm, curb, listing, testlab, inv, dod, s5548, rtr, dcr). Anything left out counts as 0.6 relevance and Medium impact.</p>
+  <h3>Step 5 · Load, check and make permanent</h3>
+  <ol><li>Download the example case study (a fictional enterprise hall) and edit it.</li><li>Load it here. It appears in the case toggle at the top of the page.</li><li>Check the Overview card, the Simulation traces and the memo.</li><li>To make it permanent, paste the JSON object into the <code>cases</code> list of <code>BUILT_IN_EXTRAS</code> in index.html.</li></ol>
+  <div class="drop" id="dropCase"><label class="btn primary" for="caseFile" style="display:inline-block">Load a case study (JSON file)</label><input type="file" id="caseFile" accept=".json,application/json" style="position:absolute;left:-9999px"></div>
+  <div id="caseMsg" aria-live="polite"></div>
+</section>
+</div>
+
+<section class="rule-card stack"><h2>Loaded in this browser</h2><div id="customList"></div></section>
+
+<section class="rule-card stack"><h2>Quality checklist before you share a result</h2>
+  <ul>
+    <li>Every inject has at least one source link, ideally the primary text, and an evidence level that matches it.</li>
+    <li>Start dates are real dates from the text. Estimated dates say so in effective_note.</li>
+    <li>Case-study facts are tagged by source; invented parts data is labeled illustrative.</li>
+    <li>You checked at least one part's trace for each new inject, both a match and a non-match.</li>
+    <li>The memo says "not legal advice", and you have re-checked live sources.</li>
+  </ul>
+</section>
+</section>
 </main>
+
 <script>
-const injects=[
-{title:'FCC 26-50 component rule',kind:'ENACTED',class:'green',date:'Effective Oct 13, 2026',text:'New equipment authorizations'},
-{title:'Optical transceiver curb',kind:'REPORTED',class:'amber',date:'Estimated 2028–2029',text:'3.2T · China producer'},
-{title:'S.5548 federal procurement',kind:'PROPOSED',class:'blue',date:'Enactment + 5 years',text:'NSS tenant zones'},
-{title:'Router / inverter approvals',kind:'ENACTED',class:'green',date:'Expire 2027–2028',text:'Conditional approvals'}];
-const heat=[['Optical transceiver','Clear','Watch','Blocked','Watch'],['Switch / management SoC','Clear','Watch','Blocked','Clear'],['OOB router','Clear','Clear','Clear','Watch'],['Inverter / UPS','Clear','Clear','Clear','Watch']];
-const parts=[['P1-OPT-01','800G QSFP-InnoLight','InnoLight','1,920','Clear'],['P2-OPT-01','3.2T OSFP-Eoptolink','Eoptolink','4,600','$11.6M'],['P2-OPT-02','3.2T OSFP-Coherent','Coherent','4,600','Clear'],['P3-RTR-01','Enterprise router','Sagemcom','48','$0.4M'],['P3-INV-01','Grid inverter','Huawei','32','$0.8M']];
-const list=document.querySelector('#injectList');list.innerHTML=injects.map((i,n)=>`<div class="inject ${n===1?'selected':''}"><input class="toggle" type="checkbox" ${n<2?'checked':''}><span class="badge ${i.class}">${i.kind}</span><h3>${i.title}</h3><p>${i.date}<br>${i.text}</p></div>`).join('');
-document.querySelector('#heatBody').innerHTML=heat.map(r=>`<tr><td style="text-align:left"><b>${r[0]}</b></td>${r.slice(1).map((v,i)=>`<td><button class="cell ${v.toLower===undefined?'clear':v.toLowerCase()}">${v}</button></td>`).join('')}</tr>`).join('');
-document.querySelector('#partBody').innerHTML=parts.map((p,i)=>`<tr class="part-row ${i===1?'selected':''}" data-i="${i}"><td><b>${p[0]}</b><br>${p[1]}</td><td>${p[2]}</td><td>${p[3]}</td><td>${p[4]==='Clear'?'—':'<span class="exposed">'+p[4]+'</span>'}</td><td><span class="pill ${i===1?'watch':p[4]==='Clear'?'clear':'watch'}">${i===1?'WATCH':p[4]==='Clear'?'CLEAR':'WATCH'}</span></td></tr>`).join('');
-function renderTrace(partIndex=1){const p=parts[partIndex];const watch=partIndex===1;document.querySelector('#traceId').textContent=p[0];document.querySelector('#trace').innerHTML=`<h3>${p[1]}</h3><div class="bigstate">${watch?'WATCH':'CLEAR'} <span style="font-size:10px;color:#777">REPORTED</span></div><dl><dt>Maker</dt><dd>${p[2]}</dd><dt>Quantity / spend</dt><dd>${p[3]} units · ${p[4]==='Clear'?'No exposed spend':p[4]}</dd><dt>Effective</dt><dd>Est. Jan 1, 2028</dd></dl><div class="predicate">✓ component_class = optical_transceiver</div><div class="predicate">✓ manufacturer_hq_country = CN</div><div class="predicate">✓ speed_gbps ≥ 3200</div><div class="predicate" style="border-left-color:#c99116">! evidence_level = REPORTED</div><h3 style="margin-top:12px">Mitigation levers</h3><label class="lever"><span>65% US BOM swap</span><input type="checkbox" id="usLever"></label><label class="lever"><span>Switch to LPO / CPO</span><input type="checkbox"></label><label class="lever"><span>Lock 1.6T SKU</span><input type="checkbox"></label>`;}
-renderTrace();
-document.querySelector('#partBody').addEventListener('click',e=>{const r=e.target.closest('tr');if(!r)return;document.querySelectorAll('.part-row').forEach(x=>x.classList.remove('selected'));r.classList.add('selected');renderTrace(+r.dataset.i)});
-function openView(id){document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===id));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));}
-document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>openView(t.dataset.view));
-document.querySelectorAll('button[data-view]').forEach(b=>b.onclick=()=>openView(b.dataset.view));
-const slider=document.querySelector('#timeline'),cursor=document.querySelector('#cursor'),dateLabel=document.querySelector('#dateLabel');slider.oninput=()=>{const y=2026+slider.value/12,c=(+slider.value/72*100);cursor.style.left=c+'%';cursor.dataset.year='';cursor.querySelector?.remove;dateLabel.textContent='Q'+(Math.floor((slider.value%12)/3)+1)+' · '+Math.floor(y)};
-let timer=null;document.querySelector('#play').onclick=e=>{if(timer){clearInterval(timer);timer=null;e.target.textContent='▶ Play timeline';return}timer=setInterval(()=>{let v=+slider.value;if(v>=72){clearInterval(timer);timer=null;e.target.textContent='▶ Play timeline';return}slider.value=v+1;slider.oninput()},180);e.target.textContent='Ⅱ Pause'};
+'use strict';
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const T=s=>Date.parse(s+'T00:00:00Z');
+const fmtD=s=>new Date(T(s)).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'UTC'});
+const money=n=>n>=1e9?'$'+(n/1e9).toFixed(2)+'B':n>=1e6?'$'+(n/1e6).toFixed(1)+'M':n>=1e3?'$'+Math.round(n/1e3)+'K':'$'+Math.round(n);
+const HORIZON='2032-12-31', START='2026-01-01';
+
+/* ---------- evidence model ---------- */
+const STATES={CLEAR:0,EXEMPT:0,DOC:1,WATCH:2,IFENACTED:3,BLOCKED:4};
+const SNAME={CLEAR:'Clear',EXEMPT:'Exempt',DOC:'Document',WATCH:'Watch',IFENACTED:'Blocked if enacted',BLOCKED:'Blocked'};
+const CAP={ENACTED:'BLOCKED',ADOPTED:'BLOCKED',PROPOSED:'IFENACTED',REPORTED:'WATCH',ANALYST:'WATCH'};
+const CONF={ENACTED:1,ADOPTED:1,PROPOSED:.6,REPORTED:.4,ANALYST:.2};
+const cap=(s,ev)=>STATES[s]>STATES[CAP[ev]]?CAP[ev]:s;
+const LAW=ev=>ev==='ENACTED'||ev==='ADOPTED';
+const LISTED=['Zhongji InnoLight','Eoptolink Technology'];
+
+/* ---------- case studies (public facts + ILLUSTRATIVE parts) ---------- */
+const CASES={
+ fw:{name:'Fairwater',full:'Microsoft Fairwater AI training superfactory (Wisconsin and Atlanta, linked by the AI wide area network)',
+  kind:'Case study 1 · AI training superfactory',
+  facts:[
+   ['Wisconsin site 1 fully operational since June 23, 2026. Atlanta running since October 2025. A second Wisconsin facility ($4 billion) is due in 2028.','Microsoft-stated'],
+   ['Hundreds of thousands of NVIDIA GB200 GPUs in NVIDIA\'s 72-GPU NVLink racks (NVL72). Microsoft says the design takes NVIDIA Vera Rubin racks next.','Microsoft-stated'],
+   ['Two-tier Ethernet back-end with 800 gigabit-per-second (800G) GPU-to-GPU links, running SONiC (Software for Open Networking in the Cloud, Microsoft\'s open-source switch operating system) on commodity switches.','Microsoft-stated, via coverage'],
+   ['The AI wide area network (WAN) adds more than 120,000 new fiber miles linking the sites.','Microsoft-stated']],
+  why:'This is where transceiver volume concentrates. A flat GPU fabric puts optics on every GPU link, and the 2028 building lands inside the reported 3.2T phase-in. Commodity white-box switches (built by contract manufacturers to Microsoft\'s design) also mean every new switch model needs sub-component provenance under the component rule.',
+  call:'Key question: how long to stay on 1.6T optics for Wisconsin 2, and whether to qualify two non-Chinese 3.2T sources now.',
+  msWhy:'Fairwater is Microsoft\'s largest AI training build and its biggest use of optics. Wisconsin 2 is due in 2028, the year the reported curb would start, so the optics for it are being chosen now. The reported lobbying against the curb maps most directly onto a build like this.',
+  links:['fwguide','rubin','mslobby'],
+  fedNote:'Not announced for Fairwater. Switch on to test federal-only rules.',
+  site:'Fairwater is a linked multi-site superfactory far above the BIS Data Center Rule threshold. Any remote access by companies headquartered in, or owned from, Country Group D:5 countries (including China) needs a license, so tenants must be screened at onboarding.',
+  phases:[{id:'P1',n:'Wisconsin 1 and Atlanta (live)',order:'2025-01-15',deploy:'2026-06-23'},{id:'P2',n:'Wisconsin 2 build',order:'2027-06-01',deploy:'2028-06-30'},{id:'P3',n:'3.2T optics refresh',order:'2028-09-01',deploy:'2029-06-30'}],
+  parts:[
+   {part_id:'FW-OPT-16A',description:'1.6T transceiver, GPU fabric (Wisconsin 2)',component_class:'optical_transceiver',speed_gbps:1600,manufacturer:'InnoLight',manufacturer_hq_country:'CN',production_country:'TH',ultimate_parent:'Zhongji InnoLight',entity_lists:['DOD_1260H'],logic_bearing:true,sub_components:'DSP:Marvell:clean',us_bom_value_pct:22,fcc_auth_date:'2026-04-15',new_model:false,test_lab_country:'CN',third_party_firmware:true,conditional_approval:false,qty:46000,unit_cost_usd:1150,phase_id:'P2'},
+   {part_id:'FW-OPT-16B',description:'1.6T transceiver, GPU fabric (Wisconsin 2)',component_class:'optical_transceiver',speed_gbps:1600,manufacturer:'Coherent',manufacturer_hq_country:'US',production_country:'US',ultimate_parent:'Coherent Corp.',entity_lists:[],logic_bearing:true,sub_components:'DSP:Broadcom:clean',us_bom_value_pct:72,fcc_auth_date:'2026-05-20',new_model:false,test_lab_country:'US',third_party_firmware:true,conditional_approval:false,qty:18000,unit_cost_usd:1400,phase_id:'P2'},
+   {part_id:'FW-OPT-32A',description:'3.2T transceiver, Phase 3 refresh',component_class:'optical_transceiver',speed_gbps:3200,manufacturer:'Eoptolink',manufacturer_hq_country:'CN',production_country:'TH',ultimate_parent:'Eoptolink Technology',entity_lists:[],logic_bearing:true,sub_components:'DSP:Marvell:clean',us_bom_value_pct:40,fcc_auth_date:'',new_model:true,test_lab_country:'CN',third_party_firmware:true,conditional_approval:false,qty:24000,unit_cost_usd:2400,phase_id:'P3'},
+   {part_id:'FW-OPT-32B',description:'3.2T transceiver with a US-made digital signal processor (DSP) and laser, Phase 3 refresh',component_class:'optical_transceiver',speed_gbps:3200,manufacturer:'InnoLight',manufacturer_hq_country:'CN',production_country:'TH',ultimate_parent:'Zhongji InnoLight',entity_lists:['DOD_1260H'],logic_bearing:true,sub_components:'DSP:Broadcom:clean;Laser:Lumentum:clean',us_bom_value_pct:68,fcc_auth_date:'',new_model:true,test_lab_country:'US',third_party_firmware:true,conditional_approval:false,qty:24000,unit_cost_usd:2650,phase_id:'P3'},
+   {part_id:'FW-SW-512',description:'51.2 terabit-per-second white-box switch running SONiC',component_class:'switch',speed_gbps:'',manufacturer:'Taiwan contract manufacturer',manufacturer_hq_country:'TW',production_country:'TW',ultimate_parent:'Taiwan contract manufacturer',entity_lists:[],logic_bearing:true,sub_components:'Switch chip:Broadcom:clean;Management system-on-chip:not yet traced:unverified',us_bom_value_pct:35,fcc_auth_date:'',new_model:true,test_lab_country:'US',third_party_firmware:true,conditional_approval:false,qty:2400,unit_cost_usd:38000,phase_id:'P2'},
+   {part_id:'FW-PWR-BESS',description:'Battery energy storage system (BESS) power conversion system',component_class:'bess_pcs',speed_gbps:'',manufacturer:'Overseas power-equipment vendor',manufacturer_hq_country:'CN',production_country:'CN',ultimate_parent:'Overseas power-equipment vendor',entity_lists:[],logic_bearing:true,sub_components:'Inverter controller:same vendor:clean',us_bom_value_pct:5,fcc_auth_date:'',new_model:true,test_lab_country:'CN',third_party_firmware:true,conditional_approval:false,qty:40,unit_cost_usd:450000,phase_id:'P2'}]},
+ mx:{name:'Maia 200',full:'Azure Maia 200 accelerator racks (Microsoft\'s own inference chip)',
+  kind:'Case study 2 · First-party inference platform',
+  facts:[
+   ['Announced January 2026. A 3-nanometer inference accelerator with an on-die Ethernet network interface and 2.8 terabytes per second of two-way scale-up bandwidth per chip, in clusters of up to 6,144 chips.','Microsoft-stated'],
+   ['Live in Azure US Central (near Des Moines, Iowa), with US West 3 (near Phoenix, Arizona) next.','Microsoft-stated'],
+   ['Two-tier all-Ethernet scale-up network. Four chips per tray on direct, non-switched links.','Microsoft-stated'],
+   ['Each rack reportedly has 12 compute trays, 6 processor head nodes, 4 tier-1 scale-up switches and 2 top-of-rack switches. Ramp from the second half of 2026 into 2027.','Reported, BNP Paribas']],
+  why:'Microsoft designs the system, so it, or the contract manufacturer that builds it, holds the FCC applicant role. The component rule and any hardware bill of materials duty become Microsoft\'s own filings, not a vendor\'s. Racks rolling out now use current-generation parts, which new-model rules spare. The exposure is the next Maia generation, and any move of this capacity into Azure Government regions.',
+  call:'Key question: Microsoft or its contract manufacturer is the applicant, so the sub-component audit and evidence file are Microsoft\'s own work, not a supplier\'s.',
+  msWhy:'Maia 200 is Microsoft\'s own chip and rack design, so Microsoft, not a vendor, files for FCC authorization and has to prove where every logic-bearing part comes from. It also carries the federal angle: if Maia capacity moves into Azure Government Secret or Top Secret regions, the defense purchasing bans start to apply.',
+  links:['maia','maiadcd','maiabnp','azgov'],
+  fedNote:'Not announced. This would mean moving Maia capacity into Azure Government Secret or Top Secret regions.',
+  site:'Maia 200 inference capacity is sold to Azure customers. Where a region crosses the BIS Data Center Rule threshold, remote access by companies headquartered in, or owned from, Country Group D:5 countries needs a license, so customer screening applies.',
+  racks:250,
+  phases:[{id:'P1',n:'US Central and US West 3 ramp',order:'2026-03-01',deploy:'2027-06-30'},{id:'P2',n:'Next Maia generation (assumed timing)',order:'2028-06-01',deploy:'2029-03-31'}],
+  parts:[
+   {part_id:'MX-TRAY',description:'Maia 200 compute tray (4 accelerators)',component_class:'server',speed_gbps:'',manufacturer:'Microsoft design, Taiwan contract manufacturer',manufacturer_hq_country:'US',production_country:'TW',ultimate_parent:'Microsoft',entity_lists:[],logic_bearing:true,sub_components:'Maia 200 accelerator:TSMC:clean;Baseboard management controller:Taiwan chip vendor:clean',us_bom_value_pct:45,fcc_auth_date:'2026-01-20',new_model:false,test_lab_country:'US',third_party_firmware:true,conditional_approval:false,qty_per_rack:12,unit_cost_usd:160000,phase_id:'P1'},
+   {part_id:'MX-SW-T1',description:'Tier-1 Ethernet scale-up switch',component_class:'switch',speed_gbps:'',manufacturer:'Taiwan contract manufacturer',manufacturer_hq_country:'TW',production_country:'TW',ultimate_parent:'Taiwan contract manufacturer',entity_lists:[],logic_bearing:true,sub_components:'Switch chip:merchant vendor:clean;Management system-on-chip:not yet traced:unverified',us_bom_value_pct:35,fcc_auth_date:'2026-02-10',new_model:false,test_lab_country:'US',third_party_firmware:true,conditional_approval:false,qty_per_rack:4,unit_cost_usd:32000,phase_id:'P1'},
+   {part_id:'MX-OPT-800',description:'800G inter-rack transceiver (modeled on one Chinese vendor; the real mix is unknown)',component_class:'optical_transceiver',speed_gbps:800,manufacturer:'InnoLight',manufacturer_hq_country:'CN',production_country:'TH',ultimate_parent:'Zhongji InnoLight',entity_lists:['DOD_1260H'],logic_bearing:true,sub_components:'DSP:Marvell:clean',us_bom_value_pct:20,fcc_auth_date:'2025-08-12',new_model:false,test_lab_country:'CN',third_party_firmware:true,conditional_approval:false,qty_per_rack:64,unit_cost_usd:600,phase_id:'P1'},
+   {part_id:'MX-SW-TOR',description:'Top-of-rack switch',component_class:'switch',speed_gbps:'',manufacturer:'Taiwan contract manufacturer',manufacturer_hq_country:'TW',production_country:'TW',ultimate_parent:'Taiwan contract manufacturer',entity_lists:[],logic_bearing:true,sub_components:'Switch chip:merchant vendor:clean;Management system-on-chip:Taiwan chip vendor:clean',us_bom_value_pct:35,fcc_auth_date:'2025-11-03',new_model:false,test_lab_country:'US',third_party_firmware:true,conditional_approval:false,qty_per_rack:2,unit_cost_usd:25000,phase_id:'P1'},
+   {part_id:'MX-BMC',description:'Rack baseboard management controller (BMC)',component_class:'bmc',speed_gbps:'',manufacturer:'Taiwan chip vendor',manufacturer_hq_country:'TW',production_country:'TW',ultimate_parent:'Taiwan chip vendor',entity_lists:[],logic_bearing:true,sub_components:'Controller chip:producer not yet traced:unverified',us_bom_value_pct:10,fcc_auth_date:'2026-01-05',new_model:false,test_lab_country:'US',third_party_firmware:true,conditional_approval:false,qty_per_rack:18,unit_cost_usd:140,phase_id:'P1'},
+   {part_id:'MX-UPS',description:'Uninterruptible power supply (UPS) with built-in inverter, one per data hall',component_class:'ups',speed_gbps:'',manufacturer:'Overseas power-equipment vendor',manufacturer_hq_country:'DE',production_country:'MX',ultimate_parent:'Overseas power-equipment vendor',entity_lists:[],logic_bearing:true,sub_components:'Inverter controller:same vendor:clean',us_bom_value_pct:15,fcc_auth_date:'',new_model:true,test_lab_country:'US',third_party_firmware:true,conditional_approval:false,qty:6,unit_cost_usd:600000,phase_id:'P1'}]}
+};
+const dataNote=()=>S.imported[S.caseId]?'Your imported parts list.':curCase().custom?(curCase().notes||'Case study and parts list supplied by you.'):ILLUS_NOTE;
+const ILLUS_NOTE='Microsoft has not disclosed its suppliers. Makers, quantities, unit costs, dates and US-content shares in this list are illustrative modeling assumptions, not Microsoft data. Public facts above are tagged by source.';
+const CLS={optical_transceiver:'Optical transceivers',switch:'Switches',server:'Compute trays',bmc:'Management controllers',bess_pcs:'Battery storage power conversion',ups:'Uninterruptible power supplies',inverter:'Inverters',oob_router:'Out-of-band routers',other:'Other'};
+const CC={CN:'China',TH:'Thailand',US:'United States',TW:'Taiwan',DE:'Germany',MX:'Mexico',MY:'Malaysia',JP:'Japan',KR:'South Korea'};
+const cn=c=>CC[c]||c||'unknown';
+const phaseName=(c,id)=>{const ph=c.phases.find(x=>x.id===id);return ph?'Phase '+id.replace(/^P/,'')+' · '+ph.n:id};
+
+/* ---------- injects ---------- */
+const SRC={
+ fcc2650:['FCC 26-50 text','https://docs.fcc.gov/public/attachments/FCC-26-50A1.pdf'],
+ fr:['Federal Register final rule','https://public-inspection.federalregister.gov/2026-18535.pdf'],
+ fnprm:['Federal Register further notice','https://public-inspection.federalregister.gov/2026-16197.pdf'],
+ cl:['FCC Covered List (live)','https://www.fcc.gov/supplychain/coveredlist'],
+ rtr:['FCC DA 26-278, routers','https://docs.fcc.gov/public/attachments/DA-26-278A1.pdf'],
+ inv:['FCC DA 26-786, inverters','https://docs.fcc.gov/public/attachments/DA-26-786A1.pdf'],
+ inv2:['FCC DA 26-870, modification','https://docs.fcc.gov/public/attachments/DA-26-870A1.pdf'],
+ ca:['FCC DA 26-957, router approvals','https://docs.fcc.gov/public/attachments/DA-26-957A1.pdf'],
+ h1260:['1260H list notice (Federal Register)','https://public-inspection.federalregister.gov/2026-11571.pdf'],
+ s805:['Section 805 guidance','https://www.businessdefense.gov/805-waiver-request.html'],
+ s5548:['S.5548 sponsor release','https://www.mccormick.senate.gov/news/press-releases/senators-mccormick-gallego-cornyn-fetterman-introduce-bill-to-keep-chinese-transceivers-out-of-u-s-national-security-systems/'],
+ reuters:['Reuters Nov 17 coverage (secondary)','https://jpozo.substack.com/p/pozos-photonics-intelligence-briefing-047'],
+ labs:['Wiley: test-lab Third Report and Order','https://www.wiley.law/alert-FCC-Further-Restricts-Foreign-Participation-in-Equipment-Authorization-Program-Seeks-Comment-on-Additional-Bad-Labs-Safeguards'],
+ labs2:['Dec 1, 2028 reciprocal-lab cutoff','https://www.compliancetestservices.com/ingress/fcc-test-lab-reciprocity-third-ro-2028'],
+ dcr:['Dorsey: BIS Data Center Rule','https://www.dorsey.com/insights/united-states-to-restrict-items-to-data-centers-that-provide-remote-access-to-china-and-other-countries'],
+ s805b:['Section 805 phases','https://federalnewsnetwork.com/defense-main/2026/07/dod-issues-guidance-as-ban-on-chinese-companies-takes-effect/'],
+ curb2:['3.2T phase-in and 65% readout','https://roctelecom.com/insights/fcc-optical-module-rules-update/'],
+ govinfo:['GovInfoSecurity: no FCC text yet','https://www.govinfosecurity.com/us-fcc-weighs-chinese-transceiver-supply-chain-crackdown-a-32584'],
+ inv3:['DLA Piper on inverter approvals','https://www.dlapiper.com/en-ca/insights/publications/2026/07/fcc-adds-foreign-made-power-inverters-and-advanced-robotics'],
+ comp2:['Squire Patton Boggs on the component rule','https://www.squirepattonboggs.com/insights/publications/fcc-logic-bearing-hardware-component-rules-take-effect/'],
+ fnprm2:['Arnold & Porter on the further notice','https://www.arnoldporter.com/en/perspectives/blogs/enforcement-edge/2026/09/fccs-next-move-on-supply-chain-security'],
+ mslobby:['Reuters: Microsoft lobbying (Nov 10, 2026)','https://finance.yahoo.com/technology/articles/microsoft-pushes-trump-halt-ban-182245631.html'],
+ fwguide:['Fairwater guide','https://www.insidedeeptech.com/microsoft-fairwater-ai-superfactory-wisconsin-atlanta-full-guide'],
+ rubin:['Azure blog: Vera Rubin in Fairwater','https://azure.microsoft.com/en-us/blog/microsofts-strategic-ai-datacenter-planning-enables-seamless-large-scale-nvidia-rubin-deployments'],
+ maia:['Microsoft: Maia 200 networking','https://techcommunity.microsoft.com/blog/azureinfrastructureblog/maia-200-software-defined-dataflow-and-all-ethernet-networking-for-efficient-inf/4548198'],
+ maiadcd:['DatacenterDynamics: Maia 200 regions','https://www.datacenterdynamics.com/en/news/microsoft-unveils-maia-200-inferencing-chip'],
+ maiabnp:['Maia 200 rack (BNP Paribas, reported)','https://finance.yahoo.com/news/marvell-stock-rises-broadcom-hopes-174950288.html'],
+ azgov:['Azure for US Government','https://azure.microsoft.com/en-us/solutions/government'],
+ far:['FAR proposed rule, Section 5949','https://www.federalregister.gov/documents/2026/02/17/2026-03065/federal-acquisition-regulation-prohibition-on-certain-semiconductor-products-and-services']
+};
+const pred=(label,ok)=>[label,!!ok];
+const newAuth=(p,eff)=>p.new_model&&T(p._app)>=T(eff);
+const INJ=[
+ {id:'comp',code:'INJ-FCC-26-50',title:'FCC 26-50: component rule',short:'Component rule',ev:'ENACTED',eff:'2026-10-13',issuer:'FCC',
+  purpose:'Close the gap where a Covered List company\'s chip or module sits inside an unlisted device.',
+  how:'Refuses new FCC equipment authorization for any device with a logic-bearing part produced by a Covered List entity. Devices already authorized keep their grants.',
+  reaches:'New models of switches, servers, transceivers and power gear, checked part by part.',not:'Devices already authorized. Software and firmware (still proposed).',
+  r:{fw:'M',mx:'M'},dec:['aud','k'],src:['fcc2650','fr','comp2','cl'],
+  test(p,c){const subs=p._subs;const preds=[pred('Logic-bearing part',p.logic_bearing)];
+   if(!p.logic_bearing)return{state:'CLEAR',why:'Not a logic-bearing part.',preds};
+   const cov=subs.filter(s=>s.covered),unv=subs.filter(s=>s.status==='unverified');const na=newAuth(p,this.eff);
+   preds.push(pred('Needs a new authorization after Oct 13, 2026',na));
+   preds.push(pred('Every sub-component producer traced',!unv.length));
+   preds.push(pred('A sub-component producer is on the Covered List',cov.length));
+   if(cov.length)return{state:na?'BLOCKED':'WATCH',conf:na?1:.5,why:(na?'Blocked: ':'Installed base safe, next revision blocked: ')+cov.map(s=>s.name+' from '+s.producer).join(', ')+' is on the Covered List.',preds};
+   if(unv.length)return{state:'WATCH',conf:na?.5:.25,why:'The producer of '+unv.map(s=>s.name.toLowerCase()).join(', ')+' is not traced, so '+(na?'the new authorization cannot show compliance.':'the next revision will need provenance.'),preds};
+   return{state:'CLEAR',why:'All logic-bearing sub-components traced to producers not on the Covered List.',preds}}},
+ {id:'fnprm',code:'INJ-FNPRM-FW',title:'FCC further notice: firmware and bills of materials',short:'Firmware and bills of materials (proposed)',ev:'PROPOSED',eff:'2027-12-31',effNote:'adoption date assumed',issuer:'FCC',
+  purpose:'Extend the component rule to software and firmware, and require hardware and software bills of materials (HBOM and SBOM) as evidence.',
+  how:'A Further Notice of Proposed Rulemaking (FNPRM) asks for comment. Nothing is binding yet.',
+  reaches:'Parts with third-party firmware and no HBOM or SBOM on file.',not:'Today\'s obligations. It is a proposal.',
+  r:{fw:'M',mx:'M'},dec:['hb','aud'],src:['fnprm','fnprm2'],
+  test(p){const preds=[pred('Runs third-party firmware',p.third_party_firmware),pred('HBOM and SBOM on file',p._doc)];
+   if(!p.third_party_firmware)return{state:'CLEAR',why:'No third-party firmware.',preds};
+   if(p._doc)return{state:'EXEMPT',why:'Documented: HBOM and SBOM on file.',preds};
+   return{state:'DOC',conf:0,why:'If adopted, an HBOM and SBOM would be needed for this part. A paperwork duty, not a block.',preds}}},
+ {id:'curb',code:'INJ-OPTICS-3_2T',title:'Reported FCC curb on new Chinese transceiver models',short:'Transceiver curb (reported)',ev:'REPORTED',eff:'2028-01-01',effNote:'estimated, 2028 to 2029',issuer:'FCC',
+  purpose:'Reduce reliance on Chinese optics in US networks, citing reprogrammable firmware in advanced modules.',
+  how:'Reported by Reuters: new Chinese transceiver models from the 3.2T generation could be refused authorization, possibly with an exemption at 65% or more US-sourced parts value. No FCC text exists.',
+  reaches:'New Chinese-made transceiver models at 3.2T and above.',not:'Already-authorized models. 1.6T and slower optics.',
+  r:{fw:'H',mx:'M'},dec:['gen','sup','arch','ltb'],src:['reuters','curb2','govinfo','mslobby'],
+  test(p){const na=newAuth(p,this.eff);const preds=[pred('Optical transceiver',p.component_class==='optical_transceiver'),pred('Maker headquartered in China',p.manufacturer_hq_country==='CN'),pred('3.2T or faster',+p.speed_gbps>=3200),pred('New model after the start date',na)];
+   if(!preds.every(x=>x[1]))return{state:'CLEAR',why:'Outside the reported scope.',preds};
+   const ex=+p.us_bom_value_pct>=65;preds.push(pred('Exempt: 65% or more US parts value ('+p.us_bom_value_pct+'%)',ex));
+   if(ex)return{state:'EXEMPT',why:'Meets the reported 65% US-content exemption.',preds};
+   return{state:'BLOCKED',why:'New Chinese 3.2T model with '+p.us_bom_value_pct+'% US content.',preds}}},
+ {id:'listing',code:'INJ-NAMED-LISTING',title:'InnoLight and Eoptolink named on the Covered List',short:'Named-producer listing (scenario)',ev:'ANALYST',scenarioOnly:true,eff:'2027-06-01',effNote:'assumed for this scenario',issuer:'FCC',
+  purpose:'A variant of the curb: name the producers, with their subsidiaries and affiliates, instead of a speed category.',
+  how:'Every new model from a listed producer is refused authorization at any speed. Overseas plants do not help, and the 65% exemption does not apply.',
+  reaches:'All new InnoLight and Eoptolink models, and hosts that contain their optics engines.',not:'Already-authorized models, unless the FCC also bars their import.',
+  r:{fw:'H',mx:'M'},dec:['sup','arch','aud'],src:['cl'],
+  test(p){const hit=LISTED.includes(p.ultimate_parent);const na=newAuth(p,this.eff);const preds=[pred('Producer or parent named',hit),pred('New model after the listing',na)];
+   if(!hit)return{state:'CLEAR',why:'Producer not named.',preds};
+   return na?{state:'BLOCKED',why:'New model from a named producer.',preds}:{state:'WATCH',conf:.5,why:'Installed base safe, but any new revision is blocked and grandfathering could be withdrawn.',preds}}},
+ {id:'testlab',code:'INJ-TEST-LAB',title:'FCC test-lab rule',short:'Test-lab rule',ev:'ADOPTED',eff:'2028-12-01',issuer:'FCC',
+  purpose:'Make sure the labs that test US equipment are not controlled by foreign adversaries.',
+  how:'For applications received from Dec 1, 2028, testing must be done in the US or in an economy with a mutual recognition agreement with the US.',
+  reaches:'New models tested in mainland China.',not:'Models authorized before the cutoff.',
+  r:{fw:'M',mx:'M'},dec:['gen','sup','ltb','aud','hb'],src:['labs','labs2'],
+  test(p){const na=newAuth(p,this.eff);const ok=p.test_lab_country!=='CN';const preds=[pred('New authorization from Dec 1, 2028',na),pred('Tested in the US or a reciprocal economy ('+cn(p.test_lab_country)+')',ok)];
+   if(!na)return{state:'CLEAR',why:'Applied before the cutoff or already authorized.',preds};
+   return ok?{state:'CLEAR',why:'Tested in an accepted location.',preds}:{state:'BLOCKED',why:'Tested in China; must be re-tested before it can be authorized.',preds}}},
+ {id:'inv',code:'INJ-INVERTERS',title:'Foreign-produced power inverters on the Covered List',short:'Power inverter rule',ev:'ENACTED',eff:'2026-07-28',issuer:'FCC',
+  purpose:'Protect the power grid from inverters that a foreign adversary could control remotely.',
+  how:'New foreign-produced inverter models cannot get FCC authorization unless the Department of War (DoW) or Department of Homeland Security (DHS) grants a Conditional Approval. Vendor applications are due by Jan 1, 2028.',
+  reaches:'Inverters and battery-storage power conversion made outside the US.',not:'US-made units. Whether UPS inverters count is unclear.',
+  r:{fw:'M',mx:'M'},dec:['pow'],src:['inv','inv2','inv3'],
+  test(p){const cls=['inverter','bess_pcs','ups'].includes(p.component_class);const foreign=p.production_country!=='US';const preds=[pred('Inverter, battery storage or UPS',cls),pred('Made outside the US ('+cn(p.production_country)+')',foreign),pred('Conditional Approval on file',p.conditional_approval)];
+   if(!cls||!foreign)return{state:'CLEAR',why:cls?'Made in the US.':'Not power-conversion equipment.',preds};
+   if(p.conditional_approval)return{state:'EXEMPT',why:'Conditional Approval on file.',preds};
+   if(p.component_class==='ups')return{state:'WATCH',conf:.5,why:'Whether a UPS inverter falls in scope is a question for counsel.',preds};
+   return newAuth(p,this.eff)?{state:'BLOCKED',why:'New foreign-produced unit with no Conditional Approval.',preds}:{state:'WATCH',conf:.5,why:'Installed units are safe; replacements need an approved model.',preds}}},
+ {id:'dod',code:'INJ-1260H',title:'Department of Defense 1260H list and Section 805',short:'1260H and Section 805',ev:'ENACTED',eff:'2027-06-30',effNote:'indirect ban; direct ban from Jun 30, 2026',issuer:'Department of Defense (DoD)',fedOnly:true,
+  purpose:'Keep companies tied to China\'s military out of defense contracts.',
+  how:'The DoD may not contract with a listed company from Jun 30, 2026, or buy goods it produced through others from Jun 30, 2027. InnoLight is on the list.',
+  reaches:'Parts from listed producers in zones that serve DoD work.',not:'Commercial zones.',
+  r:{fw:'L',mx:'L'},dec:['fed','k'],src:['h1260','s805','s805b','far'],
+  test(p,c){const hit=p.entity_lists.includes('DOD_1260H');const preds=[pred('Serves federal national-security tenants',c.fed),pred('Producer or parent on the 1260H list',hit)];
+   if(!c.fed)return{state:'CLEAR',why:'Commercial zone only.',preds};
+   if(c.fedSeg){preds.push(pred('Federal zone runs on a vetted parts list',true));return{state:'CLEAR',why:'Federal zone uses a vetted parts list.',preds}}
+   return hit?{state:'BLOCKED',why:'1260H producer in a zone that serves DoD work.',preds}:{state:'CLEAR',why:'Producer not on the list.',preds}}},
+ {id:'s5548',code:'INJ-S5548',title:'Senate bill S.5548: federal national-security procurement ban',short:'S.5548 (proposed)',ev:'PROPOSED',eff:'2032-12-31',effNote:'5 years after an assumed Dec 31, 2027 enactment',issuer:'Congress',fedOnly:true,
+  purpose:'Keep InnoLight and Eoptolink transceivers out of national-security systems (NSS).',
+  how:'Introduced Sep 24, 2026 and referred to committee. It would bar these makers and their affiliates from federal NSS procurement five years after enactment.',
+  reaches:'Federal national-security zones.',not:'Commercial datacenters.',
+  r:{fw:'L',mx:'L'},dec:['fed','sup'],src:['s5548'],
+  test(p,c){const hit=LISTED.includes(p.ultimate_parent)&&p.component_class==='optical_transceiver';const preds=[pred('Serves federal national-security tenants',c.fed),pred('InnoLight or Eoptolink transceiver',hit)];
+   if(!c.fed)return{state:'CLEAR',why:'Commercial zone only.',preds};
+   if(c.fedSeg){preds.push(pred('Federal zone runs on a vetted parts list',true));return{state:'CLEAR',why:'Federal zone uses a vetted parts list.',preds}}
+   return hit?{state:'BLOCKED',why:'Would be barred in national-security systems if enacted.',preds}:{state:'CLEAR',why:'Not a named maker.',preds}}},
+ {id:'rtr',code:'INJ-ROUTERS',title:'Foreign-produced consumer-grade routers',short:'Consumer router rule',ev:'ENACTED',eff:'2026-03-23',issuer:'FCC',
+  purpose:'Stop insecure home and small-office routers being used as entry points into US networks.',
+  how:'New foreign-produced consumer-grade router models are blocked unless Conditionally Approved. Those approvals end between Oct 31, 2027 and Mar 6, 2028 unless renewed.',
+  reaches:'Consumer-grade out-of-band (OOB) management routers.',not:'Datacenter and enterprise routers.',
+  r:{fw:'L',mx:'L'},dec:['mg'],src:['rtr','ca'],
+  test(p){const hit=p.component_class==='oob_router';const preds=[pred('Consumer-grade out-of-band router',hit)];return hit?{state:'WATCH',conf:.5,why:'Check consumer-grade status and approval end date.',preds}:{state:'CLEAR',why:'Not a consumer-grade router.',preds}}}
+];
+const SITE_INJ={id:'dcr',code:'INJ-BIS-DCR',title:'Bureau of Industry and Security (BIS) Data Center Rule',short:'BIS Data Center Rule',ev:'ENACTED',eff:'2026-11-16',issuer:'Commerce Department, BIS',site:true,
+  purpose:'Stop advanced US computing from being rented remotely by companies from countries of concern.',
+  how:'Since Nov 16, 2026, data centers above 12,000,000 total processing performance (TPP) that give remote access to companies headquartered in, or owned from, Country Group D:5 countries (those under a US arms embargo, including China) need a license and due diligence. Linked sites can count together.',
+  reaches:'Who may rent the capacity: a tenant duty, not a parts duty.',not:'Hardware sourcing.',
+  r:{fw:'H',mx:'M'},dec:['kyc','k'],src:['dcr']};
+const allInj=()=>[...INJ,SITE_INJ];
+const rate=(i,k)=>(CASES[k]&&CASES[k].impact&&CASES[k].impact[i.id])||(i.r&&i.r[k])||'M';
+const srcOf=i=>i.src.map(x=>Array.isArray(x)?x:SRC[x]);
+const RN={H:'High',M:'Medium',L:'Low'};
+const shortOf=i=>i.id==='curb'?(S.preset==='adopted'?'Transceiver curb (assumed adopted)':'Transceiver curb (reported)'):i.short;
+const PURPOSE_ROWS=['comp','curb','testlab','inv','dod','s5548','dcr','fnprm'];
+
+/* ---------- scenarios ---------- */
+const PRESETS={
+ today:{n:'Today',sum:'<b>Today: law plus reported risk.</b> The component, inverter and test-lab rules and the BIS Data Center Rule are law. The transceiver curb is only reported, so the engine caps it at Watch.',curb:'REPORTED',on:{curb:1,listing:0},V:{curb:.4,prod:false}},
+ adopted:{n:'Curb adopted',sum:'<b>Curb adopted.</b> Assume the FCC adopts the 3.2T curb with the 65% US-content exemption from Jan 1, 2028. Optics generation, supplier mix and buy-ahead decisions become hard to reverse.',curb:'ADOPTED',on:{curb:1,listing:0},V:{curb:1,prod:false}},
+ listing:{n:'Named listing',sum:'<b>Named-producer listing.</b> Assume InnoLight and Eoptolink are named on the Covered List instead of a speed category. Every new model from them is blocked at any speed, and the 65% exemption no longer helps.',curb:'REPORTED',on:{curb:1,listing:1},V:{curb:.4,prod:true}},
+ shelved:{n:'Curb shelved',sum:'<b>Curb shelved.</b> Assume the FCC drops the transceiver curb. The laws already in force still apply, so tenant screening and evidence work rise to the top.',curb:'REPORTED',on:{curb:0,listing:0},V:{curb:0,prod:false}}
+};
+
+/* ---------- decision weights (same model as overview-tab.html) ---------- */
+const V={};
+const DEC=[
+ {id:'fed',n:'Federal / NSS tenant segregation',s:'Separate halls or fabrics on a vetted supply chain',o:'Legal + Design',I:4,L:5,dr:[['Section 805 indirect ban',()=>1,.8,1],['Section 5949 analog',()=>1,.5,1],['S.5548',()=>V.bill,1,1]],by:'Before Jun 30, 2027 (Section 805 indirect ban)',chg:'S.5548 folded into an NDAA, or a site with no federal tenants',mv:'Map NSS workloads, zone them physically, and require Section 805 and 5949 certifications from suppliers to those zones'},
+ {id:'gen',n:'Optics generation timing',s:'How long to stay on 1.6T, and when to qualify 3.2T',o:'Design + Procurement',I:5,L:5,dr:[['Transceiver curb',()=>V.curb,1,0],['InP export licensing',()=>1,.3,0],['Test-lab rule (Dec 1, 2028)',()=>V.labs,.4,0]],by:'Before Phase 2 orders (about 2028)',chg:'Draft FCC text naming 3.2T, or the curb being shelved',mv:'Qualify two non-Chinese 3.2T sources in parallel, and keep the 1.6T fabric extensible'},
+ {id:'arch',n:'Architecture shift: linear-drive pluggable optics (LPO), co-packaged optics (CPO) or copper',s:'Fewer or different optics in the fabric',o:'Design',I:4,L:5,dr:[['Transceiver curb',()=>V.curb,.8,0],['InP export licensing',()=>1,.3,0],['Producer-listing cascade to CPO hosts',()=>V.prod?Math.max(V.curb,.2):.05,1,0]],by:'Next fabric design review',chg:'Curb written as a named-producer listing, which makes CPO from a listed maker a host-device problem',mv:'Copper or active electrical cables (AEC) in the rack, LPO where the reach allows, and CPO only from a switch vendor with a clean optics chain'},
+ {id:'sup',n:'Transceiver supplier mix',s:'Share of Chinese vs. US and allied modules',o:'Procurement',I:5,L:3,dr:[['Transceiver curb',()=>V.curb,1,0],['S.5548',()=>V.bill,.6,1],['1260H / Section 805',()=>1,.3,1],['Test-lab rule (Dec 1, 2028)',()=>V.labs,.4,0],['Named listing: affiliates, no overseas escape',()=>V.prod?Math.max(V.curb,.2):0,.5,0]],by:'Next supply agreement renewal',chg:'Adoption of the curb or of S.5548; Western capacity coming online',mv:'Dual-source every high-volume SKU, write volume flex into contracts, and track Coherent and Lumentum capacity'},
+ {id:'pow',n:'Power chain sourcing: inverters, BESS, UPS',s:'Domestic or Conditionally Approved equipment',o:'Procurement + Engineering',I:3,L:4,dr:[['Inverter Covered List entry',()=>1,.8,0]],by:'Before power refresh; vendor applications due Jan 1, 2028',chg:'The vendor receives or loses a Conditional Approval',mv:'Ask each vendor about its Conditional Approval status and onshoring plan, and plan a second source'},
+ {id:'k',n:'Contract terms and flow-downs',s:'Reps, change-in-law, HBOM delivery, notice, certifications',o:'Legal',I:4,L:1,nr:1,dr:[['Component rule',()=>1,.5,0],['Transceiver curb',()=>V.curb,.7,0],['S.5548 / 5949 certifications',()=>Math.max(V.bill,1*.6),.6,1],['BIS Data Center Rule assurances',()=>V.dcr,.3,0]],by:'Now, in every new supply agreement',chg:'Rarely. This step is worth taking whichever way the evidence moves.',mv:'Require origin and producer representations, sub-component disclosure, a duty to notify of listings, and termination or substitution rights'},
+ {id:'aud',n:'Inside-the-box audit of switches and servers',s:'Logic-bearing sub-component provenance',o:'Compliance',I:3,L:2,dr:[['Component rule',()=>1,.7,0],['FNPRM extension',()=>V.fn,.5,0],['Test-lab rule (Dec 1, 2028)',()=>V.labs,.3,0],['Named listing cascades to host devices',()=>V.prod?Math.max(V.curb,.2):0,.6,0]],by:'Before any new model or hardware revision',chg:'FNPRM adopted with firmware or any-component scope',mv:'Get an HBOM from each OEM for every new SKU, and screen producers and parents in Sayari'},
+ {id:'hb',n:'HBOM / SBOM evidence program',s:'Records that make exemptions and certifications defensible',o:'Compliance',I:3,L:1,nr:1,dr:[['FNPRM disclosure',()=>V.fn,1,0],['65% exemption proof',()=>V.curb,.8,0],['Conditional Approval filings',()=>1,.5,0],['Test-lab rule (Dec 1, 2028)',()=>V.labs,.5,0]],by:'Now',chg:'FNPRM withdrawn and curb shelved',mv:'Keep per-part FCC IDs, production sites, parent entities and BOM value shares in one register'},
+ {id:'ltb',n:'Lock authorized models / last-time buy',s:'Buy forward before new-model rules bite',o:'Procurement',I:4,L:3,dr:[['Transceiver curb',()=>V.curb,1,0],['Grandfather withdrawal precedent',()=>1,.2,0],['Test-lab rule (Dec 1, 2028)',()=>V.labs,.4,0]],by:'Before the curb\'s effective date',chg:'Signs the FCC would also bar import of previously authorized transceivers',mv:'Stage buys rather than one bulk purchase, and price in carrying cost and the risk that grandfathering is withdrawn'},
+ {id:'kyc',n:'Tenant screening for remote access from countries of concern',s:'Who may rent the capacity',o:'Compliance + Sales',I:4,L:2,dr:[['BIS Data Center Rule',()=>V.dcr,1,0]],by:'Now (rule in force)',chg:'Rule withdrawn or thresholds raised',mv:'Check each customer\'s ultimate parent at onboarding, calculate TPP across linked sites, and add contractual assurances'},
+ {id:'mg',n:'Management plane: OOB routers, BMCs, consoles',s:'Small devices that carry logic',o:'Engineering',I:2,L:1,dr:[['Router category entry',()=>1,.3,0],['Router approval expiries',()=>1,.4,0],['Component rule',()=>1,.3,0]],by:'Oct 31, 2027 (first approval expiries)',chg:'Router entry extended beyond consumer grade',mv:'Inventory OOB gear, prefer enterprise or US-produced units, and track approval end dates'},
+ {id:'eng',n:'Regulatory engagement',s:'FNPRM comments, coalition positions',o:'Legal',I:2,L:1,dr:[['FNPRM',()=>V.fn,1,0]],by:'Comment windows as noticed',chg:'Proceeding closes',mv:'File or join comments on the scope of the HBOM rules and on the 65% measurement method'}
+];
+const LENS={
+ fw:{rel:{gen:1,sup:1,kyc:.9,arch:.8,ltb:.7,pow:.6,aud:.6,k:.5,hb:.5,eng:.3,mg:.2,fed:.1}},
+ mx:{rel:{ltb:1,hb:1,aud:.8,gen:.6,kyc:.6,k:.6,sup:.5,pow:.5,arch:.4,fed:.3,mg:.3,eng:.3}}
+};
+const calcW=d=>{let q=1;for(const[,pf,r,f]of d.dr){q*=1-pf()*(f&&!V.fed?r*.1:r)}return Math.round(100*(1-q)*(.6*d.I+.4*d.L)/5)};
+const tier=w=>w>=60?'now':w>=40?'plan':'watch';const TN={now:'Decide now',plan:'Plan this quarter',watch:'Monitor'};
+
+/* ---------- no-regret moves ---------- */
+const NR=[
+ ['Build one parts provenance register','Compliance','Low','For each part: producer, ultimate parent, production site, FCC equipment identifier (FCC ID) and grant date, test-lab location, US-content share. Start with optics, switches and power gear.','Register covers every Phase 1 stock-keeping unit (SKU)',[2,2,2,2,2],['fw','mx']],
+ ['Put supply-chain clauses in every new agreement','Legal','Low','Origin and producer representations, sub-component disclosure, a duty to notify of any listing, change-in-law and substitution rights, and Section 805 and 5949 certification flow-downs.','Clause set approved and in the template',[1,2,2,2,2],['fw','mx']],
+ ['Screen suppliers by ownership, not name, every quarter','Compliance','Low','Run tier-1 and tier-2 suppliers through Sayari for the 1260H list, the BIS Entity List plus 50%-owned affiliates, and Covered List affiliates.','Quarterly screen logged with Sayari IDs',[1,2,2,2,2],['fw']],
+ ['Map every SKU\'s FCC authorization and test lab','Compliance and engineering','Low','Record the route (certification or supplier\'s declaration of conformity), the grant date, and where the lab sits relative to the Dec 1, 2028 reciprocal-economy cutoff.','Map shows lab country for each SKU',[1,2,2,1,1],['fw','mx']],
+ ['Qualify a second non-Chinese source for each high-volume optic','Engineering','Medium','Qualification only, no volume commitment. Start with the 1.6T fabric optic and the first 3.2T part.','Two sources qualified per top-5 SKU',[1,2,2,2,2],['fw']],
+ ['Keep the next fabric optics-agnostic','Design','Low','Specify ports that take pluggable modules, linear-drive pluggable optics and copper cables. Avoid locking in one vendor\'s co-packaged optics until the listing question is settled.','Design review sign-off on optics options',[1,2,2,1,1],['fw']],
+ ['Tag federal-capable zones and baseline their parts list','Legal and design','Low','Mark any hall that could host national-security or DoD work, and freeze a vetted parts list for it.','Zones flagged; baseline parts list approved',[1,1,1,2,1],['mx']],
+ ['Track approval and suspension dates on one calendar','Procurement','Low','Router and inverter Conditional Approval end dates, the Jan 10 and Jan 27, 2027 export-control suspension cliffs, and National Defense Authorization Act (NDAA) conference milestones.','Calendar live with an owner per date',[1,2,1,2,2],['fw','mx']],
+ ['Screen tenants for Country Group D:5 remote access','Compliance','Low','Required now under the Nov 16, 2026 BIS Data Center Rule where thresholds are met. It also documents good faith for the other rules.','Know-your-customer check in onboarding',[2,2,2,2,2],['fw','mx']],
+ ['Put the company\'s evidence on the record','Legal','Low','Comment in the FCC 26-50 further notice on the scope of the HBOM duty and on how a US-content share would be measured. Use the register as evidence.','Comment filed or joined',[1,2,1,1,1],['mx']]
+];
+
+const GL=[
+ ['AI','Artificial intelligence.'],['GPU','Graphics processing unit: the chip that trains and runs AI models.'],
+ ['FCC','Federal Communications Commission. It authorizes electronic equipment for sale in the US and keeps the Covered List.'],
+ ['Covered List','The FCC list of equipment and services judged to pose an unacceptable national-security risk. Listed gear cannot get new FCC authorization. Named producers include subsidiaries and affiliates.'],
+ ['Equipment authorization','FCC approval needed before most electronic devices are imported, marketed or sold in the US.'],
+ ['Conditional Approval','A DoW or DHS decision that exempts specific foreign-produced devices from a category ban. It is tied to an onshoring plan and may expire.'],
+ ['FNPRM','Further Notice of Proposed Rulemaking: the FCC asking for comment on rules it may adopt later.'],
+ ['HBOM / SBOM','Hardware and software bills of materials: records of what is inside a device.'],
+ ['BOM','Bill of materials: the parts list for a build.'],
+ ['SKU','Stock-keeping unit: one orderable product model.'],
+ ['3.2T, 1.6T, 800G','Transceiver speeds: 3.2 terabits, 1.6 terabits and 800 gigabits per second.'],
+ ['DSP','Digital signal processor: the chip inside a transceiver that cleans up the signal.'],
+ ['BMC','Baseboard management controller: a small computer on a board that lets operators manage hardware remotely.'],
+ ['BESS','Battery energy storage system.'],['UPS','Uninterruptible power supply.'],
+ ['OOB','Out-of-band: a separate management network used when the main network is down.'],
+ ['SONiC','Software for Open Networking in the Cloud: the switch operating system Microsoft open-sourced.'],
+ ['WAN','Wide area network: links between sites.'],
+ ['DoD / DoW','Department of Defense, also styled Department of War.'],['DHS','Department of Homeland Security.'],
+ ['1260H list','The DoD\'s annual list of Chinese military companies. Section 805 of the fiscal 2024 NDAA turns it into procurement bans.'],
+ ['NDAA','National Defense Authorization Act: the annual defense law, often used to carry other provisions.'],
+ ['NSS','National security system: a federal system used for intelligence, military command, weapons or classified work.'],
+ ['BIS','Bureau of Industry and Security, the Commerce Department office that runs export controls.'],
+ ['Country Group D:5','Countries under a US arms embargo, including China.'],
+ ['TPP','Total processing performance: the BIS measure of computing power.'],
+ ['CSV / JSON','Comma-separated values and JavaScript Object Notation: two common data file formats.']
+];
+
+/* ---------- state ---------- */
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const S={caseId:'fw',preset:'today',fed:{fw:false,mx:false},on:{},lev:{},month:10,sel:null,filter:null,racks:250,imported:{fw:null,mx:null}};
+const resetInjects=()=>{for(const i of allInj())S.on[i.id]=true;Object.assign(S.on,PRESETS[S.preset].on)};
+resetInjects();
+let ticks=store.get('nrTicks',{});
+
+const LEVERS=[
+ {id:'stay16',n:'Stay on authorized 1.6T optics for the refresh',d:'Turns new 3.2T lines into already-authorized 1.6T models. Less bandwidth per port.',cost:p=>p.component_class==='optical_transceiver'&&+p.speed_gbps>=3200?-.45:0,
+  apply:p=>{if(p.component_class==='optical_transceiver'&&+p.speed_gbps>=3200){p.speed_gbps=1600;p.new_model=false;p.fcc_auth_date='2026-04-15';p._note.push('Stayed on 1.6T')}}},
+ {id:'uscontent',n:'Raise US content: US-made DSP and laser',d:'Sets US content to 68% on Chinese-made optics, over the reported 65% line.',cost:p=>p.manufacturer_hq_country==='CN'&&p.component_class==='optical_transceiver'?.12:0,
+  apply:p=>{if(p.manufacturer_hq_country==='CN'&&p.component_class==='optical_transceiver'&&+p.us_bom_value_pct<68){p.us_bom_value_pct=68;p._note.push('US DSP and laser')}}},
+ {id:'usvendor',n:'Switch Chinese optics to a US maker',d:'Replaces InnoLight and Eoptolink lines with a US maker. About 16 weeks longer lead time.',cost:p=>p.manufacturer_hq_country==='CN'&&p.component_class==='optical_transceiver'?.25:0,
+  apply:p=>{if(p.manufacturer_hq_country==='CN'&&p.component_class==='optical_transceiver'){Object.assign(p,{manufacturer:'US maker (Coherent or Lumentum)',manufacturer_hq_country:'US',production_country:'US',ultimate_parent:'US maker',entity_lists:[],test_lab_country:'US',us_bom_value_pct:72});p._note.push('US maker')}}},
+ {id:'hbom',n:'Get HBOM and SBOM from every supplier',d:'Traces every sub-component producer and documents firmware.',cost:()=>.01,
+  apply:p=>{p._doc=true;p._subs.forEach(s=>{if(s.status==='unverified'){s.status='clean';s.producer='traced, not listed'}})}},
+ {id:'power',n:'Buy US-made or Conditionally Approved power gear',d:'Inverter, battery storage and UPS lines get an approved model.',cost:p=>['inverter','bess_pcs','ups'].includes(p.component_class)?.15:0,
+  apply:p=>{if(['inverter','bess_pcs','ups'].includes(p.component_class)){p.conditional_approval=true;p._note.push('Approved model')}}},
+ {id:'fedseg',n:'Run federal tenants on a vetted parts list',d:'Only matters when federal tenants are switched on. Duplicates part of the fabric.',cost:()=>0,apply:()=>{}}
+];
+
+/* ---------- engine ---------- */
+const parseSubs=s=>String(s||'').split(';').map(x=>x.trim()).filter(Boolean).map(x=>{const[n,pr,st]=x.split(':');return{name:(n||'').trim(),producer:(pr||'').trim(),status:(st||'clean').trim(),covered:(st||'').trim()==='covered'}});
+const curCase=()=>CASES[S.caseId];
+const rawParts=()=>{const c=curCase();const list=S.imported[S.caseId]||c.parts;return list.map(p=>({...p,qty:p.qty_per_rack?p.qty_per_rack*S.racks:+p.qty,entity_lists:Array.isArray(p.entity_lists)?p.entity_lists:String(p.entity_lists||'').split(';').map(x=>x.trim()).filter(Boolean)}))};
+function workParts(){
+  const c=curCase();const ph=Object.fromEntries(c.phases.map(x=>[x.id,x]));let costDelta=0,base=0;
+  const out=rawParts().map(p0=>{const p={...p0,entity_lists:[...p0.entity_lists],_subs:parseSubs(p0.sub_components),_note:[],_doc:false};
+    p._app=(ph[p.phase_id]||c.phases[0]).order;
+    if(S.on.listing)p._subs.forEach(s=>{if(LISTED.some(l=>s.producer.includes(l.split(' ')[0])))s.covered=true});
+    const spend=p.qty*p.unit_cost_usd;base+=spend;
+    for(const L of LEVERS)if(S.lev[L.id]){const k=L.cost(p);costDelta+=k*spend;L.apply(p)}
+    return p});
+  return {parts:out,costDelta,base};
+}
+function evalPart(p,date){
+  const ctx={fed:S.fed[S.caseId],fedSeg:!!S.lev.fedseg};const res=[];
+  for(const inj of INJ){if(!S.on[inj.id])continue;
+    const ev=inj.id==='curb'?PRESETS[S.preset].curb:inj.id==='listing'?'ADOPTED':inj.ev;
+    if(T(date)<T(inj.eff)){res.push({inj,ev,state:'CLEAR',pending:true,why:'Not in force until '+fmtD(inj.eff)+'.',preds:[]});continue}
+    const r=inj.test(p,ctx);const st=cap(r.state,ev);
+    res.push({inj,ev,state:st,conf:r.conf??CONF[ev],why:r.why,preds:r.preds,capped:st!==r.state})}
+  let worst=res.reduce((a,b)=>STATES[b.state]>STATES[a.state]?b:a,{state:'CLEAR',conf:0});
+  const spend=p.qty*p.unit_cost_usd;
+  const risk=STATES[worst.state]>=2?spend*Math.max(...res.filter(r=>STATES[r.state]>=2).map(r=>r.conf)):0;
+  return{res,worst,risk,spend};
+}
+const dateAt=m=>{const y=2026+Math.floor(m/12),mo=m%12;return `${y}-${String(mo+1).padStart(2,'0')}-${mo===10&&y===2026?'29':'28'}`};
+
+/* ---------- rendering: header + case ---------- */
+function drawCaseSeg(){
+  const c=curCase();$('#statusChip').textContent=(S.imported[S.caseId]?'Imported parts list':c.custom?'Parts list supplied by you':'Illustrative parts list')+' · status as of Nov 29, 2026';
+  $('#caseSeg').innerHTML=Object.entries(CASES).map(([k,c])=>`<button type="button" data-case="${k}" aria-pressed="${k===S.caseId}">${esc(c.name)}</button>`).join('');
+}
+function drawCase(H){
+  const c=curCase();const parts=rawParts();const imp=!!S.imported[S.caseId];
+  $('#caseCard').innerHTML=`<div class="casehead"><div><div class="kind">${esc(c.kind)}</div><h2 id="caseName">${esc(c.full)}</h2></div>
+   <div class="seg light" role="group" aria-label="Switch case study">${Object.entries(CASES).map(([k,x])=>`<button type="button" data-case="${k}" aria-pressed="${k===S.caseId}">${esc(x.name)}</button>`).join('')}</div></div>
+   <div class="grid2"><div><h3>Public facts</h3><ul class="facts">${c.facts.map(([f,t])=>`<li>${esc(f)} <span class="tag">(${esc(t)})</span></li>`).join('')}</ul><h3>Why it is exposed</h3><p>${esc(c.why)}</p>${c.links&&c.links.length?`<div class="src">${c.links.map(k=>`<a href="${esc(SRC[k][1])}" target="_blank" rel="noopener">${esc(SRC[k][0])}</a>`).join('')}</div>`:''}${c.call?`<div class="call">${esc(c.call)}</div>`:''}${c.msWhy||(c.spec&&c.spec.why_microsoft)?`<div class="mswhy"><b>Why this case matters to Microsoft.</b> ${esc(c.msWhy||c.spec.why_microsoft)}</div>`:''}${exposureBox(c,H)}</div>
+   <div><h3>${imp?'Imported parts list':'Parts list'} <span class="illus">${imp||c.custom?'Your data':'Illustrative'}</span></h3>
+    ${c.racks&&!imp?`<label class="tog" style="margin:4px 0 8px"><span>Racks in the plan (illustrative):</span> <input type="number" id="racksIn" min="1" max="5000" step="10" value="${S.racks}" style="width:6em;height:auto;padding:4px"></label>`:''}
+    <div class="scroll"><table><thead><tr><th>Part</th><th>Maker · where made</th><th class="num">Quantity</th><th class="num">Unit cost</th></tr></thead><tbody>${parts.map(p=>`<tr><td><b>${esc(p.description)}</b><br><span class="tag">${esc(p.part_id)} · ${esc(phaseName(c,p.phase_id))}</span></td><td>${esc(p.manufacturer)} · ${esc(cn(p.production_country))}${p.us_bom_value_pct!==''?`<br><span class="tag">${esc(p.us_bom_value_pct)}% US content</span>`:''}</td><td class="num">${p.qty.toLocaleString()}${p.qty_per_rack?`<br><span class="tag">${p.qty_per_rack} per rack</span>`:''}</td><td class="num">$${(+p.unit_cost_usd).toLocaleString()}</td></tr>`).join('')}</tbody></table></div>
+    <p class="tag">${imp?'Loaded from your file. Restore the original list on the Parts list import tab.':esc(dataNote())}</p></div></div>`;
+}
+
+/* ---------- overview metrics, scenario, lens, decisions ---------- */
+function horizonEval(){const W=workParts();return{W,rows:W.parts.map(p=>({p,...evalPart(p,HORIZON)}))}}
+function exposureBox(c,H){
+  const tot=H.rows.reduce((a,r)=>a+r.spend,0),exp=H.rows.filter(r=>r.risk).sort((a,b)=>b.risk-a.risk),risk=exp.reduce((a,r)=>a+r.risk,0);
+  const rated=allInj().filter(i=>S.on[i.id]).map(i=>({i,r:rate(i,S.caseId)})).filter(x=>x.r!=='L').sort((a,b)=>(a.r==='H'?0:1)-(b.r==='H'?0:1));
+  const who=c.custom?'Exposure in this case':'Microsoft\'s exposure in this case';
+  return `<div class="expo" id="exposure"><h3>${who}</h3>
+   <p style="margin:0"><span class="big">${money(risk)}</span> of ${money(tot)} spend at risk by the end of 2032 · ${exp.length} of ${H.rows.length} parts-list lines exposed · "${esc(PRESETS[S.preset].n)}" scenario${S.fed[S.caseId]?', federal tenants on':''}.</p>
+   ${exp.length?`<ul>${exp.slice(0,3).map(r=>{const w=r.res.filter(x=>STATES[x.state]>=2).sort((a,b)=>STATES[b.state]-STATES[a.state])[0];return `<li><b>${esc(r.p.description)}</b>: ${SNAME[r.worst.state].toLowerCase()} under ${esc(shortOf(w.inj))}, ${money(r.risk)}. ${esc(w.why)}</li>`}).join('')}</ul>`:'<p class="tag">No line is exposed under these settings.</p>'}
+   <p style="margin:8px 0 0;font-size:13px"><b>Rules that matter most here:</b> ${rated.map(x=>`${esc(shortOf(x.i))} <span class="chip ${x.r}" style="margin-left:2px">${RN[x.r]}</span>`).join(' · ')||'none rated High or Medium'}</p>
+   <p class="tag" style="margin-top:6px">Spend figures come from the ${c.custom||S.imported[S.caseId]?'supplied':'illustrative'} parts list, weighted by evidence. Ratings are analyst judgments. See Methodology and limitations.</p></div>`;
+}
+function drawMetrics(H){
+  let all=0,law=0,sig=0;for(const r of H.rows){if(!r.risk)continue;all+=r.risk;const hits=r.res.filter(x=>STATES[x.state]>=2);if(hits.some(x=>LAW(x.ev)))law+=r.spend*Math.max(...hits.filter(x=>LAW(x.ev)).map(x=>x.conf));else sig+=r.risk}
+  const tot=H.rows.reduce((a,r)=>a+r.spend,0);
+  $('#metricCards').innerHTML=`<div class="card"><h3>Spend at risk by the end of 2032</h3><div class="metric red">${money(all)}</div><p>Of ${money(tot)} in this parts list. Weighted by how firm the evidence is (law 100%, proposed 60%, reported 40%).</p></div>
+   <div class="card"><h3>From rules that are law or adopted</h3><div class="metric">${money(law)}</div><p>Parts hit by at least one rule already in force or adopted.</p></div>
+   <div class="card"><h3>From reported or proposed rules only</h3><div class="metric">${money(sig)}</div><p>Exposure that disappears if the signals do not turn into law.</p></div>`;
+}
+function drawScenario(){
+  $('#presetRow').innerHTML=Object.entries(PRESETS).map(([k,p])=>`<button class="pill-btn" type="button" data-preset="${k}" aria-pressed="${k===S.preset}">${esc(p.n)}</button>`).join('');
+  $('#scenarioSummary').innerHTML='<p style="margin:0">'+PRESETS[S.preset].sum+'</p>';
+  $('#fedTog').checked=S.fed[S.caseId];$('#fedNote').textContent=curCase().fedNote;
+}
+function rankDecisions(){
+  Object.assign(V,PRESETS[S.preset].V,{bill:.35,fn:S.on.fnprm?.6:0,labs:S.on.testlab?.9:0,dcr:S.on.dcr?1:0,fed:S.fed[S.caseId]});
+  if(!S.on.curb)V.curb=0;if(!S.on.listing)V.prod=false;
+  const rel=(LENS[S.caseId]||{rel:DEFAULT_REL}).rel;
+  return DEC.map(d=>{const w=calcW(d);return{d,w,s:w*(rel[d.id]||0),rel:rel[d.id]||0}}).sort((a,b)=>b.s-a.s);
+}
+function leadImpact(first){
+  const act=allInj().filter(i=>S.on[i.id]);const k=S.caseId,R={H:3,M:2,L:1};
+  const pool=act.filter(i=>i.dec.includes(first));
+  return (pool.length?pool:act).reduce((b,i)=>R[rate(i,k)]>R[rate(b,k)]?i:b);
+}
+function drawLens(ranked){
+  const c=curCase(),f=ranked[0],lead=leadImpact(f.d.id),rt=rate(lead,S.caseId);
+  $('#lensSub').textContent=`For ${c.name} under the "${PRESETS[S.preset].n}" scenario. Select a card to jump to it.`;
+  $('#lensResult').innerHTML=`<button type="button" data-jump="rule-${lead.id}"><span class="k">Rule that hits this build hardest</span><b class="big">${esc(shortOf(lead))}</b><span class="chip ${rt}" style="margin:0">${{H:'High',M:'Medium',L:'Low'}[rt]} impact</span><small>${esc(lead.purpose)}</small><span class="go">Show the rule ↓</span></button>
+   <button type="button" data-jump="dec-${f.d.id}"><span class="k">First decision</span><b class="big">${esc(f.d.n)}</b><small>Weight ${f.w} · ${TN[tier(f.w)]}</small><small><b>Act by:</b> ${esc(f.d.by)}</small><small><b>First move:</b> ${esc(f.d.mv)}</small><span class="go">Show the decision ↓</span></button>
+   <div><span class="k">Next in line</span>${ranked.slice(1,4).map(x=>`<small><b>${esc(x.d.n)}</b> · ${x.w}</small>`).join('')}</div>`;
+  $('#lensCall').textContent=c.call;
+  return lead;
+}
+function drawDecisions(ranked){
+  $('#decCase').textContent=curCase().name;
+  $('#decList').innerHTML=ranked.slice(0,8).map((x,i)=>`<div class="dec${i===0?' first':''}" id="dec-${x.d.id}"><div class="nm">${esc(x.d.n)}${i===0?'<span class="chip first">First</span>':''}${x.d.nr?'<span class="chip L">No-regret</span>':''}<small>${esc(x.d.s)} · ${esc(x.d.o)}</small></div><div class="trk"><div class="bar b-${tier(x.w)}" style="width:${x.w}%"></div></div><div class="val">${x.w}</div></div>`).join('');
+}
+function drawRules(lead){
+  const k=S.caseId;
+  const row=i=>{const ev=i.id==='curb'?PRESETS[S.preset].curb:i.id==='listing'?'ANALYST':i.ev;const rt=rate(i,k);
+    const cls=['status-row'];if(!S.on[i.id])cls.push('off');else if(i===lead)cls.push('lead');else if(rt==='L')cls.push('dim');
+    return `<div class="${cls.join(' ')}" id="rule-${i.id}"><span class="badge ${ev}${i.id==='curb'&&S.preset==='adopted'?' assumed':''}">${ev==='ANALYST'?'Scenario':ev.toLowerCase()}</span><div><strong>${esc(i.title)}<span class="chip ${rt}">${i===lead?'Hits hardest · ':''}${esc(curCase().name)}: ${{H:'High',M:'Medium',L:'Low'}[rt]}</span></strong><p>${esc(i.how)}</p><p class="purp"><b>Purpose:</b> ${esc(i.purpose)} · <b>From:</b> ${fmtD(i.eff)}${i.effNote?' ('+esc(i.effNote)+')':''}${S.on[i.id]?'':' · <b>switched off</b>'}</p>${i.src.length?`<div class="src">${srcOf(i).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</div>`:''}</div></div>`};
+  const visible=allInj().filter(i=>!i.scenarioOnly||S.on[i.id]);
+  const isLaw=i=>{const ev=i.id==='curb'?PRESETS[S.preset].curb:i.ev;return LAW(ev)&&!i.scenarioOnly};
+  $('#rulesLaw').innerHTML=visible.filter(isLaw).map(row).join('');
+  $('#rulesSignal').innerHTML=visible.filter(i=>!isLaw(i)).map(row).join('');
+}
+function drawPurpose(){
+  $('#purposeBody').innerHTML=PURPOSE_ROWS.map(id=>allInj().find(i=>i.id===id)).map(i=>`<tr><td><b>${esc(i.title)}</b><br><span class="badge ${i.ev}">${i.ev.toLowerCase()}</span>${i.src.length?`<div class="src">${srcOf(i).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</div>`:''}</td><td>${esc(i.issuer)}</td><td>${esc(i.purpose)}</td><td>${esc(i.how)}</td></tr>`).join('');
+}
+function drawNR(){
+  const MK=['—','○','●'];let done=0;
+  $('#nrTable tbody').innerHTML=NR.map(([n,o,c,f,dw,m,rel],i)=>{const on=!!ticks[i];if(on)done++;return `<tr class="${on?'done':''}${rel.includes(S.caseId)?' case-rel':''}"><td><label class="mv"><input type="checkbox" data-i="${i}" ${on?'checked':''}><span><b>${esc(n)}</b><small><b>First step:</b> ${esc(f)}</small><small><b>Done when:</b> ${esc(dw)}</small></span></label></td><td>${esc(o)}</td><td>${esc(c)}</td>${m.map(v=>`<td class="mk" aria-label="${['no value','some value','high value'][v]}">${MK[v]}</td>`).join('')}</tr>`}).join('');
+  $('#nrDone').textContent=done;$('#nrTot').textContent=NR.length;
+}
+function drawGlossary(){$('#gl').innerHTML=GL.map(([t,d])=>`<dt>${esc(t)}</dt><dd>${esc(d)}</dd>`).join('')}
+
+/* ---------- simulation ---------- */
+const pct=d=>Math.max(0,Math.min(100,(T(d)-T(START))/(T(HORIZON)-T(START))*100));
+function drawTimeline(){
+  const c=curCase();let h='<div class="years">';for(let y=2026;y<=2032;y++){const x=pct(y+'-01-01');h+=`<i style="left:${x}%"></i><span style="left:${Math.max(x,2)}%">${y}</span>`}h+='</div>';
+  const act=allInj().filter(i=>S.on[i.id]&&!(i.fedOnly&&!S.fed[S.caseId]));const key=[];
+  act.sort((a,b)=>T(a.eff)-T(b.eff)).forEach((i,n)=>{const x=pct(i.eff);const ev=i.id==='curb'?PRESETS[S.preset].curb:i.id==='listing'?'ANALYST':i.ev;const row=n%3;
+    h+=`<i class="mark ${ev}" style="left:${x}%;top:${26+row*16}px" title="${esc(shortOf(i))}: ${fmtD(i.eff)}"></i><span class="mlabel" style="left:${x}%;top:${36+row*16}px">${n+1}</span>`;key.push(`<li><b>${n+1}</b> <span class="badge ${ev}">${ev==='ANALYST'?'Scenario':ev.toLowerCase()}</span> ${esc(shortOf(i))} · ${fmtD(i.eff)}</li>`)});
+  c.phases.forEach((p,n)=>{const a=pct(p.order),b=pct(p.deploy);h+=`<div class="build b${n+1}" style="left:${a}%;width:${Math.max(b-a,14)}%;top:${96+(n%2)*22}px" title="${esc(p.n)}: order ${fmtD(p.order)}, live ${fmtD(p.deploy)}">${esc(phaseName(c,p.id))}</div>`});
+  h+=`<div class="cursor" id="cursor" style="left:${pct(dateAt(S.month))}%"></div>`;
+  $('#timeline').innerHTML=h;$('#tlKey').innerHTML=key.join('');
+}
+function drawSim(){
+  const c=curCase(),date=dateAt(S.month),W=workParts();
+  const rows=W.parts.map(p=>({p,...evalPart(p,date)}));
+  $('#simSub').textContent=`${c.full} · ${PRESETS[S.preset].n} scenario${S.fed[S.caseId]?' · federal tenants on':''}`;
+  $('#dateLabel').textContent='Simulation date: '+fmtD(date);
+  $('#cursor')&&($('#cursor').style.left=pct(date)+'%');
+  const act=INJ.filter(i=>S.on[i.id]);$('#injCount').textContent=act.length+' of '+INJ.filter(i=>!i.scenarioOnly||S.on[i.id]).length+' on';
+  $('#injectList').innerHTML=INJ.filter(i=>!i.scenarioOnly||S.preset==='listing'||S.on[i.id]).map(i=>{const ev=i.id==='curb'?PRESETS[S.preset].curb:i.id==='listing'?'ANALYST':i.ev;return `<label class="inject${S.on[i.id]?'':' off'}"><input type="checkbox" data-inj="${i.id}" ${S.on[i.id]?'checked':''}><span><span class="badge ${ev}">${ev==='ANALYST'?'Scenario':ev.toLowerCase()}</span><h3>${esc(shortOf(i))}</h3><p>From ${fmtD(i.eff)}${i.fedOnly?' · federal zones only':''}</p></span></label>`}).join('');
+  // chips
+  const lev=LEVERS.filter(l=>S.lev[l.id]).map(l=>l.n);
+  $('#simChips').innerHTML=`<span><b>Case:</b> ${esc(c.name)}</span><span><b>Scenario:</b> ${esc(PRESETS[S.preset].n)}</span><span><b>Federal tenants:</b> ${S.fed[S.caseId]?'on':'off'}</span><span><b>Levers:</b> ${lev.length?esc(lev.join(', ')):'none'}</span>${W.costDelta?`<span><b>Lever cost:</b> ${W.costDelta>0?'+':''}${money(Math.abs(W.costDelta))}${W.costDelta<0?' saved':''} (illustrative)</span>`:''}`;
+  // legend
+  $('#legend').innerHTML=['CLEAR','DOC','WATCH','IFENACTED','BLOCKED'].map(s=>`<span><i class="sw st-${s}"></i>${SNAME[s]}</span>`).join('')+'<span>Document = a paperwork duty, not a block. Reported rules never show as Blocked.</span>';
+  // heatmap
+  const phs=c.phases.filter(ph=>rows.some(r=>r.p.phase_id===ph.id));const classes=[...new Set(rows.map(r=>r.p.component_class))];
+  $('#heat').innerHTML=`<thead><tr><th>Component</th>${phs.map(ph=>`<th>${esc(phaseName(c,ph.id))}</th>`).join('')}</tr></thead><tbody>${classes.map(cl=>`<tr><td><b>${esc(CLS[cl]||cl)}</b></td>${phs.map(ph=>{const rr=rows.filter(r=>r.p.component_class===cl&&r.p.phase_id===ph.id);if(!rr.length)return '<td><span class="tag">none</span></td>';const w=rr.reduce((a,b)=>STATES[b.worst.state]>STATES[a.worst.state]?b:a);const risk=rr.reduce((a,b)=>a+b.risk,0);const key=cl+'|'+ph.id;return `<td><button type="button" class="cell st-${w.worst.state}${S.filter===key?' sel':''}" data-cell="${key}" aria-label="${esc(CLS[cl]||cl)}, ${esc(ph.n)}: ${SNAME[w.worst.state]}">${SNAME[w.worst.state]}<br>${risk?money(risk):'—'}</button></td>`}).join('')}</tr>`).join('')}</tbody>`;
+  // parts
+  const shown=rows.filter(r=>!S.filter||(r.p.component_class+'|'+r.p.phase_id)===S.filter);
+  if(!rows.some(r=>r.p.part_id===S.sel))S.sel=(rows.find(r=>STATES[r.worst.state]>=2)||rows[0]).p.part_id;
+  $('#partsCount').textContent=`${shown.length} of ${rows.length} lines${S.filter?' · filtered':''}`;
+  $('#partBody').innerHTML=shown.map(r=>{const hits=r.res.filter(x=>STATES[x.state]>=1);return `<tr class="part-row${r.p.part_id===S.sel?' selected':''}" data-id="${esc(r.p.part_id)}" tabindex="0"><td><b>${esc(r.p.part_id)}</b><br>${esc(r.p.description)}${r.p._note.length?`<br><span class="tag">Lever: ${esc(r.p._note.join(', '))}</span>`:''}</td><td>${esc(r.p.manufacturer)}<br><span class="tag">${esc(cn(r.p.production_country))}</span></td><td class="num">${r.p.qty.toLocaleString()}</td><td class="num">${r.risk?'<span class="exposed">'+money(r.risk)+'</span>':'—'}</td><td><span class="spill st-${r.worst.state}">${SNAME[r.worst.state]}</span></td><td>${hits.length?hits.map(x=>esc(x.inj.short)).join('<br>'):'<span class="tag">none at this date</span>'}</td></tr>`}).join('');
+  $('#partsNote').textContent=dataNote()+' Spend at risk = quantity × unit cost × evidence weight.';
+  // trace
+  const r=rows.find(x=>x.p.part_id===S.sel);$('#traceId').textContent=r.p.part_id;
+  $('#trace').innerHTML=`<h3>${esc(r.p.description)}</h3><div class="bigstate"><span class="spill st-${r.worst.state}" style="font-size:13px">${SNAME[r.worst.state]}</span></div>
+   <p class="tag" style="margin:6px 0">${esc(r.p.manufacturer)} · made in ${esc(cn(r.p.production_country))} · parent ${esc(r.p.ultimate_parent)} · ${r.p.fcc_auth_date?'FCC authorized '+fmtD(r.p.fcc_auth_date):'new model, application '+fmtD(r.p._app)} · tested in ${esc(cn(r.p.test_lab_country))}</p>
+   ${r.res.map(x=>`<div class="res"><div class="hd"><b style="font-size:12px">${esc(shortOf(x.inj))}</b><span class="spill st-${x.state}">${x.pending?'Not yet':SNAME[x.state]}</span></div><p class="tag" style="margin:2px 0">${esc(x.why)}${x.capped?' Capped because the evidence is only '+x.ev.toLowerCase()+'.':''}</p>${x.preds.length?`<ul>${x.preds.map(([l,ok])=>`<li><span class="${ok?'ok':'no'}">${ok?'✓':'✗'}</span> ${esc(l)}</li>`).join('')}</ul>`:''}</div>`).join('')}`;
+  $('#levers').innerHTML=LEVERS.map(l=>`<label class="lever"><input type="checkbox" data-lev="${l.id}" ${S.lev[l.id]?'checked':''}><span><b>${esc(l.n)}</b><small>${esc(l.d)}</small></span></label>`).join('');
+  $('#siteDuty').innerHTML=S.on.dcr?`<div class="siteduty"><b>Site-level duty: BIS Data Center Rule (in force since ${fmtD(SITE_INJ.eff)})</b><br>${esc(c.site)}</div>`:'';
+  drawTimeline();
+  return rows;
+}
+
+/* ---------- library ---------- */
+function drawLibrary(){
+  $('#libGrid').innerHTML=allInj().map(i=>{const ev=i.id==='curb'?PRESETS[S.preset].curb:i.id==='listing'?'ANALYST':i.ev;return `<article class="card libcard"><div class="top"><span class="badge ${ev}">${ev==='ANALYST'?'Scenario':ev.toLowerCase()}</span><label class="tog" style="margin:0"><input type="checkbox" data-inj="${i.id}" ${S.on[i.id]?'checked':''}> <span>${S.on[i.id]?'On':'Off'}</span></label></div>
+   <h3>${esc(i.title)}</h3><p class="tag">${esc(i.code)} · ${esc(i.issuer)}</p>
+   <dl><dt>Purpose</dt><dd>${esc(i.purpose)}</dd><dt>How it works</dt><dd>${esc(i.how)}</dd><dt>From</dt><dd>${fmtD(i.eff)}${i.effNote?' ('+esc(i.effNote)+')':''}</dd><dt>Reaches</dt><dd>${esc(i.reaches)}</dd><dt>Does not reach</dt><dd>${esc(i.not)}</dd><dt>Impact</dt><dd>${Object.entries(CASES).map(([k,c])=>esc(c.name)+': '+RN[rate(i,k)]).join(' · ')}</dd>${i.custom?'<dt>Added by</dt><dd>You (Tutorial tab)</dd>':''}</dl>
+   ${i.src.length?`<div class="src">${srcOf(i).map(([l,u])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${esc(l)}</a>`).join('')}</div>`:''}</article>`}).join('');
+}
+
+/* ---------- parts list import ---------- */
+const FIELDS=[
+ ['part_id','Your ID for the line','Your own numbering',1],['description','What the part is','Datasheet',1],
+ ['component_class','One of: optical_transceiver, switch, server, bmc, oob_router, ups, inverter, bess_pcs, other','Datasheet',1],
+ ['speed_gbps','Speed in gigabits per second (transceivers)','Datasheet',0],['manufacturer','Actual producer','Sayari entity profile',1],
+ ['manufacturer_hq_country','Producer headquarters as a two-letter country code, for example CN for China, US for United States, TW for Taiwan','Sayari entity profile',0],['production_country','Where it is made','Sayari trade records',0],
+ ['ultimate_parent','Top owner','Sayari ownership graph',0],['entity_lists','Lists separated by ; (DOD_1260H, FCC_COVERED, BIS_ENTITY)','Sayari risk flags',0],
+ ['logic_bearing','true or false','FCC 26-50 definition',0],['sub_components','name:producer:status; status is clean, unverified or covered','Supplier HBOM, trade research',0],
+ ['us_bom_value_pct','US share of parts value, 0 to 100','Supplier statement',0],['fcc_auth_date','FCC grant date, YYYY-MM-DD; blank if new','FCC ID search',0],
+ ['new_model','true if it needs a new FCC authorization','Engineering plan',0],['test_lab_country','Where it was tested','FCC test report',0],
+ ['third_party_firmware','true or false','Supplier',0],['conditional_approval','true if a DoW or DHS approval is on file','FCC Conditional Approvals page',0],
+ ['qty','Units in the plan','Engineering plan',1],['unit_cost_usd','Price per unit in US dollars','Quote',0],['phase_id','Build phase ID for this case study','Case study phases',1]
+];
+const toCSV=rows=>[FIELDS.map(f=>f[0]).join(','),...rows.map(r=>FIELDS.map(([k])=>{let v=r[k];if(Array.isArray(v))v=v.join(';');v=v??'';v=String(v);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(','))].join('\n');
+function parseCSV(t){const rows=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];if(q){if(ch==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=ch}else if(ch==='"')q=true;else if(ch===','){row.push(f);f=''}else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;row.push(f);rows.push(row);row=[];f=''}else f+=ch}if(f!==''||row.length){row.push(f);rows.push(row)}
+  const [h,...b]=rows.filter(r=>r.some(x=>x.trim()!==''));if(!h)return[];return b.map(r=>Object.fromEntries(h.map((k,i)=>[k.trim(),(r[i]??'').trim()])))}
+const bool=v=>v===true||/^(true|yes|1)$/i.test(String(v||''));
+function validate(recs,c=curCase()){
+  const ok=[],errs=[];const phases=c.phases.map(p=>p.id);const classes=Object.keys(CLS);
+  recs.forEach((r,i)=>{const e=[];for(const[k,,,req]of FIELDS)if(req&&(r[k]===undefined||String(r[k]).trim()===''))e.push('missing '+k);
+    if(r.qty!==undefined&&r.qty!==''&&!(+r.qty>0))e.push('qty must be a positive number');
+    if(r.component_class&&!classes.includes(r.component_class))e.push('unknown component_class "'+r.component_class+'"');
+    if(r.phase_id&&!phases.includes(r.phase_id))e.push('phase_id must be one of '+phases.join(', '));
+    if(r.fcc_auth_date&&isNaN(T(r.fcc_auth_date)))e.push('fcc_auth_date must be YYYY-MM-DD');
+    if(e.length){errs.push('Row '+(i+2)+': '+e.join('; '));return}
+    ok.push({part_id:String(r.part_id),description:String(r.description),component_class:r.component_class,speed_gbps:r.speed_gbps===''?'':+r.speed_gbps||'',manufacturer:String(r.manufacturer),
+      manufacturer_hq_country:String(r.manufacturer_hq_country||'').toUpperCase(),production_country:String(r.production_country||'').toUpperCase(),ultimate_parent:String(r.ultimate_parent||r.manufacturer),
+      entity_lists:Array.isArray(r.entity_lists)?r.entity_lists:String(r.entity_lists||'').split(';').map(x=>x.trim()).filter(Boolean),logic_bearing:r.logic_bearing===undefined||r.logic_bearing===''?true:bool(r.logic_bearing),
+      sub_components:String(r.sub_components||''),us_bom_value_pct:r.us_bom_value_pct===''||r.us_bom_value_pct===undefined?'':+r.us_bom_value_pct,fcc_auth_date:String(r.fcc_auth_date||''),
+      new_model:r.new_model===undefined||r.new_model===''?!r.fcc_auth_date:bool(r.new_model),test_lab_country:String(r.test_lab_country||'').toUpperCase(),third_party_firmware:bool(r.third_party_firmware),
+      conditional_approval:bool(r.conditional_approval),qty:+r.qty,unit_cost_usd:+r.unit_cost_usd||0,phase_id:r.phase_id})});
+  return{ok,errs};
+}
+function handleFile(file){
+  const rd=new FileReader();rd.onload=()=>{let recs;try{const t=String(rd.result);recs=/\.json$/i.test(file.name)||/^\s*[\[{]/.test(t)?JSON.parse(t):parseCSV(t);if(!Array.isArray(recs))recs=recs.parts||recs.lines||[]}catch(e){$('#importMsg').innerHTML=`<ul class="errs"><li>Could not read the file: ${esc(e.message)}</li></ul>`;return}
+    const{ok,errs}=validate(recs);
+    if(ok.length){S.imported[S.caseId]=ok;S.sel=null;S.filter=null}
+    $('#importMsg').innerHTML=(ok.length?`<p class="okmsg">Loaded ${ok.length} line${ok.length>1?'s':''} into ${esc(curCase().name)}. Every tab now uses your list.</p>`:'<p class="errs" style="list-style:none">No valid rows found.</p>')+(errs.length?`<ul class="errs">${errs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:'');
+    renderAll()};rd.readAsText(file);
+}
+function drawBOM(){
+  const c=curCase(),parts=rawParts(),imp=!!S.imported[S.caseId];
+  $('#bomTitle').innerHTML=`${esc(c.name)}: ${imp?'imported parts list':'illustrative parts list'} <span class="illus">${imp||c.custom?'Your data':'Illustrative'}</span>`;
+  $('#bomSub').textContent=dataNote()+' Phase IDs for this case: '+c.phases.map(p=>p.id+' = Phase '+p.id.slice(1)+', '+p.n).join('; ')+'.';
+  const cols=FIELDS.map(f=>f[0]);
+  $('#bomTable').innerHTML=`<thead><tr>${cols.map(k=>`<th>${esc(k)}</th>`).join('')}</tr></thead><tbody>${parts.map(p=>`<tr>${cols.map(k=>{let v=p[k];if(Array.isArray(v))v=v.join('; ');return `<td>${esc(v===true?'true':v===false?'false':v)}</td>`}).join('')}</tr>`).join('')}</tbody>`;
+  $('#fieldBody').innerHTML=FIELDS.map(([k,m,w,r])=>`<tr><td><b>${esc(k)}</b>${r?' <span class="chip L">required</span>':''}</td><td>${esc(m)}</td><td>${esc(w)}</td></tr>`).join('');
+  $('#restoreBtn').disabled=!imp;
+}
+
+/* ---------- memo ---------- */
+function drawMemo(H,ranked,lead){
+  const c=curCase(),f=ranked[0];const exp=H.rows.filter(r=>r.risk).sort((a,b)=>b.risk-a.risk);const tot=exp.reduce((a,r)=>a+r.risk,0);
+  const act=allInj().filter(i=>S.on[i.id]);const lev=LEVERS.filter(l=>S.lev[l.id]);const done=NR.filter((_,i)=>ticks[i]);
+  $('#memoBody').innerHTML=`<p class="tag">Prepared ${fmtD('2026-11-29')} · Simulation of US supply-chain rules, not legal advice · ${S.imported[S.caseId]?'Imported parts list':curCase().custom?'Parts list supplied by you':'Illustrative parts list'}</p>
+   <h2>Regulatory exposure memo: ${esc(c.full)}</h2>
+   <p><b>Scenario:</b> ${esc(PRESETS[S.preset].n)}. <b>Federal national-security tenants:</b> ${S.fed[S.caseId]?'included':'not included'}. <b>Mitigation levers:</b> ${lev.length?esc(lev.map(l=>l.n).join('; ')):'none'}.</p>
+   <h3>Bottom line</h3>
+   <p>The first decision for ${esc(c.name)} is <b>${esc(f.d.n)}</b> (weight ${f.w}, ${TN[tier(f.w)].toLowerCase()}; act by: ${esc(f.d.by.charAt(0).toLowerCase()+f.d.by.slice(1))}). The rule that hits this build hardest is <b>${esc(lead.title)}</b> (${lead.ev==='ANALYST'?'scenario':(lead.id==='curb'?PRESETS[S.preset].curb:lead.ev).toLowerCase()}). Spend at risk by the end of 2032 is <b>${money(tot)}</b>, weighted by how firm the evidence is.</p>
+   <h3>Recommended moves</h3><ol>${ranked.slice(0,3).map(x=>`<li><b>${esc(x.d.n)}</b> (weight ${x.w}): ${esc(x.d.mv)}.</li>`).join('')}</ol>
+   <h3>Exposed parts by the end of 2032</h3>${exp.length?`<table><thead><tr><th>Part</th><th>State</th><th class="num">Spend at risk</th><th>Why</th></tr></thead><tbody>${exp.map(r=>`<tr><td>${esc(r.p.part_id)}: ${esc(r.p.description)}</td><td>${SNAME[r.worst.state]}</td><td class="num">${money(r.risk)}</td><td>${esc(r.worst.inj?shortOf(r.worst.inj)+': '+r.worst.why:'')}</td></tr>`).join('')}</tbody></table>`:'<p>No part is exposed under these settings.</p>'}
+   <h3>No-regret moves</h3><p>${done.length} of ${NR.length} done${done.length?': '+esc(done.map(x=>x[0]).join('; ')):''}. Still open: ${esc(NR.filter((_,i)=>!ticks[i]).map(x=>x[0]).join('; ')||'none')}.</p>
+   <h3>Rules applied</h3><ul>${act.map(i=>`<li><b>${esc(i.title)}</b> · ${(i.id==='curb'?PRESETS[S.preset].curb:i.id==='listing'?'scenario':i.ev).toLowerCase()} · from ${fmtD(i.eff)}${i.effNote?' ('+esc(i.effNote)+')':''}</li>`).join('')}</ul>
+   <h3>Limits</h3><p>${esc(dataNote())} See the Methodology and limitations tab. Regulatory status was last checked on Nov 29, 2026. Check live FCC, DoD, Congress and Federal Register sources before relying on any result.</p>`;
+}
+
+/* ---------- render all ---------- */
+let lastLead=null;
+function renderAll(){
+  drawCaseSeg();const H=horizonEval();drawCase(H);drawScenario();drawMetrics(H);
+  const ranked=rankDecisions();lastLead=drawLens(ranked);drawDecisions(ranked);drawRules(lastLead);drawNR();
+  drawSim();drawLibrary();drawBOM();drawMemo(H,ranked,lastLead);drawCustomList();
+}
+
+/* ---------- events ---------- */
+function openView(id){$$('.tab').forEach(x=>x.setAttribute('aria-selected',String(x.dataset.view===id)));$$('.view').forEach(x=>x.classList.toggle('active',x.id===id));window.scrollTo(0,0)}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>openView(t.dataset.view)));
+document.addEventListener('click',e=>{
+  const g=e.target.closest('[data-goto]');if(g){openView(g.dataset.goto);return}
+  const cs=e.target.closest('[data-case]');if(cs){S.caseId=cs.dataset.case;S.sel=null;S.filter=null;if(CASES[S.caseId].racks)S.racks=S.racks||CASES[S.caseId].racks;renderAll();return}
+  const pr=e.target.closest('[data-preset]');if(pr){S.preset=pr.dataset.preset;Object.assign(S.on,PRESETS[S.preset].on);renderAll();return}
+  const j=e.target.closest('[data-jump]');if(j){const t=document.getElementById(j.dataset.jump);if(t){t.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});t.classList.remove('flash');void t.offsetWidth;t.classList.add('flash')}return}
+  const cell=e.target.closest('[data-cell]');if(cell){S.filter=S.filter===cell.dataset.cell?null:cell.dataset.cell;drawSim();return}
+  const pr2=e.target.closest('.part-row');if(pr2){S.sel=pr2.dataset.id;drawSim();return}
+});
+document.addEventListener('keydown',e=>{const r=e.target.closest&&e.target.closest('.part-row');if(r&&(e.key==='Enter'||e.key===' ')){e.preventDefault();S.sel=r.dataset.id;drawSim();const n=document.querySelector(`.part-row[data-id="${CSS.escape(S.sel)}"]`);n&&n.focus()}});
+document.addEventListener('change',e=>{
+  const t=e.target;
+  if(t.dataset.inj){S.on[t.dataset.inj]=t.checked;renderAll();return}
+  if(t.dataset.lev){S.lev[t.dataset.lev]=t.checked;renderAll();return}
+  if(t.id==='fedTog'){S.fed[S.caseId]=t.checked;renderAll();return}
+  if(t.id==='racksIn'){const v=Math.round(+t.value);if(v>0){S.racks=Math.min(v,5000);renderAll()}return}
+  if(t.closest&&t.closest('#nrTable')&&t.dataset.i!==undefined){ticks[t.dataset.i]=t.checked;store.set('nrTicks',ticks);drawNR();drawMemo(horizonEval(),rankDecisions(),lastLead);return}
+  if(t.id==='fileIn'&&t.files[0]){handleFile(t.files[0]);t.value=''}
+  if(t.id==='injFile'&&t.files[0]){onInjectFile(t.files[0]);t.value=''}
+  if(t.id==='caseFile'&&t.files[0]){onCaseFile(t.files[0]);t.value=''}
+});
+$('#nrReset').addEventListener('click',()=>{ticks={};store.set('nrTicks',ticks);renderAll()});
+$('#slider').addEventListener('input',e=>{S.month=+e.target.value;drawSim()});
+let timer=null;$('#play').addEventListener('click',e=>{const b=e.currentTarget;if(timer){clearInterval(timer);timer=null;b.textContent='▶ Play timeline';return}
+  if(S.month>=83)S.month=0;b.textContent='❚❚ Pause';timer=setInterval(()=>{S.month=Math.min(83,S.month+3);$('#slider').value=S.month;drawSim();if(S.month>=83){clearInterval(timer);timer=null;b.textContent='▶ Play timeline'}},450)});
+const download=(name,text,type)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)};
+$('#exportBtn').addEventListener('click',()=>{const date=dateAt(S.month);const W=workParts();
+  const out={exported:'2026-11-29',note:'Simulation of US supply-chain rules for AI datacenters. Not legal advice.',case:S.caseId,caseName:curCase().full,scenario:PRESETS[S.preset].n,federalTenants:S.fed[S.caseId],simulationDate:date,racks:curCase().racks?S.racks:undefined,
+    injectsOn:allInj().filter(i=>S.on[i.id]).map(i=>i.code),levers:LEVERS.filter(l=>S.lev[l.id]).map(l=>l.id),partsSource:S.imported[S.caseId]?'imported':'illustrative',
+    results:W.parts.map(p=>{const r=evalPart(p,date);return{part_id:p.part_id,state:r.worst.state,spendAtRiskUsd:Math.round(r.risk),hits:r.res.filter(x=>STATES[x.state]>=1).map(x=>({inject:x.inj.code,state:x.state,why:x.why}))}})};
+  download(`reg-sim-${S.caseId}-${S.preset}-${date}.json`,JSON.stringify(out,null,2),'application/json')});
+$('#tplBtn').addEventListener('click',()=>download(`parts_template_${S.caseId}.csv`,toCSV([rawParts()[0]].map(p=>({...p,qty:p.qty}))),'text/csv'));
+$('#restoreBtn').addEventListener('click',()=>{S.imported[S.caseId]=null;S.sel=null;S.filter=null;$('#importMsg').innerHTML='<p class="okmsg">Illustrative list restored.</p>';renderAll()});
+$('#libAllOn').addEventListener('click',()=>{allInj().forEach(i=>{if(!i.scenarioOnly)S.on[i.id]=true});renderAll()});
+$('#libReset').addEventListener('click',()=>{resetInjects();renderAll()});
+$('#printBtn').addEventListener('click',()=>window.print());
+const drop=$('#drop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('over')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('over')}));
+drop.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)handleFile(f)});
+
+
+/* ---------- custom injects and case studies (see the Tutorial tab) ---------- */
+// To make an addition permanent for everyone, paste its JSON object into one of these lists.
+const BUILT_IN_EXTRAS={injects:[],cases:[]};
+const EV_CODES=['ENACTED','ADOPTED','PROPOSED','REPORTED','ANALYST'];
+const VIRTUAL_FIELDS=['sub_component_producers','sub_component_status'];
+const OPS={
+ 'in':(v,x)=>Array.isArray(x)&&x.map(String).includes(String(v)),
+ 'not_in':(v,x)=>Array.isArray(x)&&!x.map(String).includes(String(v)),
+ '==':(v,x)=>String(v)===String(x),'!=':(v,x)=>String(v)!==String(x),
+ '>=':(v,x)=>v!==''&&+v>=+x,'<=':(v,x)=>v!==''&&+v<=+x,'>':(v,x)=>v!==''&&+v>+x,'<':(v,x)=>v!==''&&+v<+x,
+ 'exists':v=>v!==undefined&&v!==null&&v!==''&&!(Array.isArray(v)&&!v.length),
+ 'intersects':(v,x)=>(Array.isArray(v)?v:[v]).some(a=>(Array.isArray(x)?x:[x]).map(String).includes(String(a))),
+ 'contains':(v,x)=>String(Array.isArray(v)?v.join(';'):v??'').toLowerCase().includes(String(x).toLowerCase())
+};
+const fieldOf=(p,f)=>f==='sub_component_producers'?p._subs.map(s=>s.producer):f==='sub_component_status'?p._subs.map(s=>s.status):p[f];
+const show=v=>Array.isArray(v)?(v.length?v.join(', '):'none'):(v===''||v==null?'blank':String(v));
+function evalNode(n,p,preds){
+  if(n.all)return n.all.map(x=>evalNode(x,p,preds)).every(Boolean);
+  if(n.any)return n.any.map(x=>evalNode(x,p,preds)).some(Boolean);
+  if(n.not){const sub=[];const r=!evalNode(n.not,p,sub);preds.push(...sub.map(([l,o])=>['NOT: '+l,!o]));return r}
+  const v=fieldOf(p,n.field);const ok=!!OPS[n.op](v,n.value);
+  preds.push([n.label||`${n.field} ${n.op}${n.op==='exists'?'':' '+show(n.value)} (this part: ${show(v)})`,ok]);return ok;
+}
+function checkNode(n,path,errs){
+  if(!n||typeof n!=='object'){errs.push(path+' must be an object');return}
+  const g=['all','any','not'].filter(k=>k in n);
+  if(g.length){for(const k of g){if(k==='not')checkNode(n.not,path+'.not',errs);else if(!Array.isArray(n[k])||!n[k].length)errs.push(path+'.'+k+' must be a non-empty list');else n[k].forEach((x,i)=>checkNode(x,`${path}.${k}[${i}]`,errs))}return}
+  const fields=FIELDS.map(f=>f[0]).concat(VIRTUAL_FIELDS);
+  if(!fields.includes(n.field))errs.push(`${path}.field "${n.field}" is not a parts-list field`);
+  if(!OPS[n.op])errs.push(`${path}.op "${n.op}" is not one of ${Object.keys(OPS).join(', ')}`);
+  if(n.op!=='exists'&&!('value' in n))errs.push(path+'.value is missing');
+  if((n.op==='in'||n.op==='not_in')&&!Array.isArray(n.value))errs.push(path+'.value must be a list for '+n.op);
+}
+const isDate=s=>/^\d{4}-\d{2}-\d{2}$/.test(String(s))&&!isNaN(T(s));
+function validateInject(j){
+  const e=[];if(!j||typeof j!=='object'||Array.isArray(j))return['The file must hold one JSON object'];
+  for(const k of ['id','title','evidence','effective','purpose','scope','consequence'])if(j[k]===undefined||j[k]==='')e.push('missing '+k);
+  if(j.id&&!/^[a-z0-9-]{2,30}$/.test(j.id))e.push('id must be 2 to 30 lowercase letters, digits or hyphens');
+  if(j.id&&allInj().some(i=>i.id===j.id&&!i.custom))e.push('id "'+j.id+'" is already used by a built-in inject');
+  if(j.evidence&&!EV_CODES.includes(j.evidence))e.push('evidence must be one of '+EV_CODES.join(', '));
+  if(j.effective&&!isDate(j.effective))e.push('effective must be a date written YYYY-MM-DD');
+  if(j.consequence&&!['BLOCKED','WATCH','DOC'].includes(j.consequence))e.push('consequence must be BLOCKED, WATCH or DOC');
+  if(j.applies_to&&!['new_authorizations_only','all'].includes(j.applies_to))e.push('applies_to must be new_authorizations_only or all');
+  if(j.scope)checkNode(j.scope,'scope',e);
+  (j.exemptions||[]).forEach((x,i)=>{if(!x.label)e.push(`exemptions[${i}].label is missing`);checkNode(x.when,`exemptions[${i}].when`,e)});
+  if(!Array.isArray(j.sources)||!j.sources.length||!j.sources.every(s=>s&&s.label&&/^https?:\/\//.test(s.url||'')))e.push('sources must list at least one {label, url} with a web address');
+  for(const [k,v] of Object.entries(j.impact||{}))if(!['H','M','L'].includes(v))e.push(`impact.${k} must be H, M or L`);
+  return e;
+}
+function makeInject(j){
+  return{id:j.id,custom:true,code:j.code||'INJ-'+j.id.toUpperCase(),title:j.title,short:j.short||j.title,ev:j.evidence,eff:j.effective,effNote:j.effective_note||'',
+   issuer:j.issuer||'Not stated',purpose:j.purpose,how:j.how||'',reaches:j.reaches||'',not:j.not_reached||'',fedOnly:!!j.federal_only,
+   r:j.impact||{},dec:j.decisions||[],src:j.sources.map(s=>[s.label,s.url]),spec:j,
+   test(p,c){const preds=[];
+    if(this.fedOnly){preds.push(pred('Serves federal national-security tenants',c.fed));if(!c.fed)return{state:'CLEAR',why:'Commercial zone only.',preds};if(c.fedSeg)return{state:'CLEAR',why:'Federal zone uses a vetted parts list.',preds}}
+    if(!evalNode(j.scope,p,preds))return{state:'CLEAR',why:'Outside this inject\'s scope.',preds};
+    for(const x of j.exemptions||[]){const sub=[];const hit=evalNode(x.when,p,sub);preds.push(['Exempt: '+x.label,hit]);if(hit)return{state:'EXEMPT',why:'Exempt: '+x.label+'.',preds}}
+    if((j.applies_to||'new_authorizations_only')==='new_authorizations_only'){const na=newAuth(p,this.eff);preds.push(pred('Needs a new authorization after the start date',na));
+      if(!na)return{state:'WATCH',conf:.5,why:'Installed base safe; the next revision is exposed.',preds}}
+    return{state:j.consequence,conf:j.consequence==='DOC'?0:undefined,why:j.consequence==='DOC'?'Paperwork duty under this inject.':'In scope of this inject.',preds}}};
+}
+function validateCase(j){
+  const e=[];if(!j||typeof j!=='object'||Array.isArray(j))return{errs:['The file must hold one JSON object']};
+  for(const k of ['id','name','full','why','facts','phases','parts'])if(j[k]===undefined||j[k]==='')e.push('missing '+k);
+  if(j.id&&!/^[a-z0-9-]{2,30}$/.test(j.id))e.push('id must be 2 to 30 lowercase letters, digits or hyphens');
+  if(j.id&&CASES[j.id]&&!CASES[j.id].custom)e.push('id "'+j.id+'" is already used by a built-in case study');
+  if(j.facts&&(!Array.isArray(j.facts)||!j.facts.length||!j.facts.every(f=>Array.isArray(f)&&f[0]&&f[1])))e.push('facts must be a list of ["fact", "source tag"] pairs');
+  if(j.phases&&(!Array.isArray(j.phases)||!j.phases.length))e.push('phases must be a non-empty list');
+  (Array.isArray(j.phases)?j.phases:[]).forEach((p,i)=>{if(!p.id||!p.name)e.push(`phases[${i}] needs id and name`);if(!isDate(p.order)||!isDate(p.deploy))e.push(`phases[${i}] needs order and deploy dates written YYYY-MM-DD`)});
+  for(const [k,v] of Object.entries(j.relevance||{})){if(!DEC.some(d=>d.id===k))e.push(`relevance.${k} is not a decision ID`);if(!(v>=0&&v<=1))e.push(`relevance.${k} must be between 0 and 1`)}
+  for(const [k,v] of Object.entries(j.impact||{}))if(!['H','M','L'].includes(v))e.push(`impact.${k} must be H, M or L`);
+  let parts=[];
+  if(Array.isArray(j.parts)&&Array.isArray(j.phases)&&!e.length){const r=validate(j.parts,{phases:j.phases.map(p=>({id:p.id}))});parts=r.ok;r.errs.forEach(x=>e.push('parts: '+x.replace(/^Row (\d+)/,(m,n)=>'line '+(n-1))));if(!parts.length)e.push('parts has no valid lines')}
+  else if(j.parts&&!Array.isArray(j.parts))e.push('parts must be a list');
+  return{errs:e,parts};
+}
+function makeCase(j,parts){
+  return{custom:true,name:j.name,full:j.full,kind:j.kind||'Your case study',facts:j.facts,why:j.why,call:j.key_question||'',fedNote:j.federal_note||'Not stated for this case.',
+   site:j.site_note||'No site-level note provided for this case.',phases:j.phases.map(p=>({id:p.id,n:p.name,order:p.order,deploy:p.deploy})),parts,impact:j.impact||{},notes:j.notes||'',spec:j};
+}
+const DEFAULT_REL={gen:.6,sup:.6,kyc:.6,arch:.6,ltb:.6,pow:.6,aud:.6,k:.6,hb:.6,eng:.6,mg:.6,fed:.6};
+let custom=store.get('regsim.custom.v1',{injects:[],cases:[]});
+function addInject(j,save){const inj=makeInject(j);const at=INJ.findIndex(i=>i.id===j.id);if(at>=0)INJ.splice(at,1,inj);else INJ.push(inj);if(S.on[j.id]===undefined)S.on[j.id]=true;
+  if(save){custom.injects=custom.injects.filter(x=>x.id!==j.id).concat([j]);store.set('regsim.custom.v1',custom)}}
+function addCase(j,parts,save){CASES[j.id]=makeCase(j,parts);LENS[j.id]={rel:Object.assign({},DEFAULT_REL,j.relevance||{})};
+  if(save){custom.cases=custom.cases.filter(x=>x.id!==j.id).concat([j]);store.set('regsim.custom.v1',custom)}}
+function removeCustom(kind,id){
+  if(kind==='inject'){const at=INJ.findIndex(i=>i.id===id&&i.custom);if(at>=0)INJ.splice(at,1);delete S.on[id];custom.injects=custom.injects.filter(x=>x.id!==id)}
+  else{delete CASES[id];delete LENS[id];if(S.caseId===id){S.caseId='fw';S.sel=null;S.filter=null}custom.cases=custom.cases.filter(x=>x.id!==id)}
+  store.set('regsim.custom.v1',custom);renderAll();
+}
+for(const j of BUILT_IN_EXTRAS.injects.concat(custom.injects))if(!validateInject(j).length)addInject(j,false);
+for(const j of BUILT_IN_EXTRAS.cases.concat(custom.cases)){const r=validateCase(j);if(!r.errs.length)addCase(j,r.parts,false)}
+
+const EX_INJECT={id:'affiliates',code:'INJ-BIS-AFFILIATES',title:'BIS 50% Affiliates Rule returns',short:'Affiliates Rule',evidence:'ADOPTED',effective:'2027-01-10',
+ effective_note:'returns automatically unless BIS extends the suspension again',issuer:'Commerce Department, BIS',
+ purpose:'Treat companies 50% or more owned by Entity List parties as listed, so ownership cannot be used to get around export controls.',
+ how:'Exports of US parts to an affiliate of a listed party need a license. Suspended in Nov 2025 and extended on Nov 9, 2026 to Jan 10, 2027.',
+ reaches:'US-made DSPs and lasers shipped to module assemblers abroad that may be owned by listed parties.',not_reached:'Assemblers with no listed owner.',
+ applies_to:'all',federal_only:false,
+ scope:{all:[{field:'component_class',op:'in',value:['optical_transceiver']},{field:'manufacturer_hq_country',op:'==',value:'CN'},{field:'us_bom_value_pct',op:'>=',value:50}]},
+ exemptions:[],consequence:'WATCH',impact:{fw:'M',mx:'L'},decisions:['sup'],
+ sources:[{label:'KPMG: Affiliates Rule suspension to Jan 10, 2027',url:'https://kpmg.com/us/en/taxnewsflash/news/2026/11/bis-affiliates-rule-suspension.html'}]};
+const EX_CASE={id:'example-hall',name:'Example hall',full:'Example: regional enterprise AI hall (fictional, for the tutorial)',kind:'Case study 3 · Fictional example',
+ facts:[['A 12-megawatt hall serving enterprise inference customers, going live in 2028.','Fictional: replace with a sourced fact'],['Two-tier Ethernet fabric on 800G and 1.6T optics.','Fictional: replace with a sourced fact']],
+ why:'Fictional example. Replace with why this build is exposed: which parts, which rules, which dates.',key_question:'Fictional example. Replace with the one question this build has to answer first.',
+ federal_note:'Not announced.',site_note:'Fictional example. Say whether the site crosses the BIS Data Center Rule threshold.',notes:'All parts data in this example is invented.',
+ phases:[{id:'P1',name:'Hall build',order:'2027-09-01',deploy:'2028-06-30'},{id:'P2',name:'Optics upgrade',order:'2029-03-01',deploy:'2029-10-31'}],
+ relevance:{gen:.8,sup:.9,kyc:.7,ltb:.6,hb:.7,fed:.2},impact:{curb:'H',comp:'M',inv:'L'},
+ parts:[{part_id:'EX-OPT-16',description:'1.6T transceiver',component_class:'optical_transceiver',speed_gbps:1600,manufacturer:'Eoptolink',manufacturer_hq_country:'CN',production_country:'TH',ultimate_parent:'Eoptolink Technology',entity_lists:'',logic_bearing:true,sub_components:'DSP:Marvell:clean',us_bom_value_pct:30,fcc_auth_date:'2026-03-01',new_model:false,test_lab_country:'CN',third_party_firmware:true,conditional_approval:false,qty:4000,unit_cost_usd:1100,phase_id:'P1'},
+  {part_id:'EX-OPT-32',description:'3.2T transceiver',component_class:'optical_transceiver',speed_gbps:3200,manufacturer:'InnoLight',manufacturer_hq_country:'CN',production_country:'TH',ultimate_parent:'Zhongji InnoLight',entity_lists:'DOD_1260H',logic_bearing:true,sub_components:'DSP:Broadcom:clean',us_bom_value_pct:55,fcc_auth_date:'',new_model:true,test_lab_country:'CN',third_party_firmware:true,conditional_approval:false,qty:4000,unit_cost_usd:2500,phase_id:'P2'},
+  {part_id:'EX-SW',description:'Leaf switch',component_class:'switch',speed_gbps:'',manufacturer:'Contract manufacturer',manufacturer_hq_country:'TW',production_country:'TW',ultimate_parent:'Contract manufacturer',entity_lists:'',logic_bearing:true,sub_components:'Management system-on-chip:not yet traced:unverified',us_bom_value_pct:30,fcc_auth_date:'',new_model:true,test_lab_country:'US',third_party_firmware:true,conditional_approval:false,qty:120,unit_cost_usd:30000,phase_id:'P1'}]};
+
+const T_INJ_FIELDS=[
+ ['id','Short unique ID: lowercase letters, digits, hyphens','affiliates',1],['title','Full name of the rule','BIS 50% Affiliates Rule returns',1],['short','Short label for lists','Affiliates Rule',0],
+ ['evidence','ENACTED, ADOPTED, PROPOSED, REPORTED or ANALYST (scenario)','ADOPTED',1],['effective','Start date, YYYY-MM-DD','2027-01-10',1],['effective_note','Say if the date is estimated or conditional','returns unless extended',0],
+ ['issuer','Agency or body','Commerce Department, BIS',0],['purpose','What the rule protects, in one sentence','Stop ownership being used to dodge export controls',1],['how','Mechanism in plain words','Exports to affiliates need a license',0],
+ ['reaches / not_reached','What it covers and what it does not','Module assemblers owned by listed parties',0],['applies_to','new_authorizations_only or all','all',0],['federal_only','true if it binds only federal national-security work','false',0],
+ ['scope','Conditions a part must meet (step 3)','component_class in [optical_transceiver]',1],['exemptions','Conditions that take a part out of scope','us_bom_value_pct >= 65',0],
+ ['consequence','BLOCKED, WATCH or DOC (paperwork duty)','WATCH',1],['impact','High, Medium or Low (H, M, L) per case ID','{"fw":"M","mx":"L"}',0],['decisions','Decision IDs it drives (Methodology, section 5)','["sup"]',0],
+ ['sources','At least one {label, url}; primary text first','KPMG summary link',1]];
+const T_CASE_FIELDS=[
+ ['id','Short unique ID','example-hall',1],['name','Label for the toggle','Example hall',1],['full','Full title','Example: regional enterprise AI hall',1],['kind','Type of build','Case study 3 · Inference',0],
+ ['facts','List of ["fact", "source tag"]','["Live in 2028.", "Company-stated"]',1],['why','Why the build is exposed','Optics volume lands in the 3.2T window',1],['key_question','The first question to answer','Stay on 1.6T or qualify 3.2T?',0],
+ ['federal_note / site_note','Federal use; BIS Data Center Rule position','Not announced',0],['phases','List of {id, name, order, deploy}','{"id":"P1","name":"Hall build",…}',1],
+ ['parts','Parts-list lines (columns on the Parts list import tab)','{"part_id":"EX-OPT-16",…}',1],['relevance','Decision ID → 0 to 1','{"gen":0.8}',0],['impact','Inject ID → H, M or L','{"curb":"H"}',0]];
+function drawTutorial(){
+  const row=([k,m,x,r])=>`<tr><td><b>${esc(k)}</b>${r?' <span class="chip L">required</span>':''}</td><td>${esc(m)}</td><td><code>${esc(x)}</code></td></tr>`;
+  $('#tInjFields').innerHTML=T_INJ_FIELDS.map(row).join('');$('#tCaseFields').innerHTML=T_CASE_FIELDS.map(row).join('');
+  $('#tScopeEx').textContent=JSON.stringify({all:[{field:'component_class',op:'in',value:['optical_transceiver']},{field:'manufacturer_hq_country',op:'==',value:'CN'},{any:[{field:'speed_gbps',op:'>=',value:3200},{field:'entity_lists',op:'intersects',value:['DOD_1260H']}]}]},null,2);
+}
+function drawCustomList(){
+  const ci=INJ.filter(i=>i.custom),cc=Object.entries(CASES).filter(([,c])=>c.custom);
+  $('#customList').innerHTML=(!ci.length&&!cc.length)?'<p class="tag">Nothing loaded yet. Load a file in Part A or Part B.</p>':
+   `<ul>${ci.map(i=>`<li>Inject: <b>${esc(i.title)}</b> (${esc(i.id)}, ${esc(i.ev.toLowerCase())}, from ${fmtD(i.eff)}) <button class="btn" type="button" data-remove="inject:${esc(i.id)}">Remove</button></li>`).join('')}${cc.map(([k,c])=>`<li>Case study: <b>${esc(c.full)}</b> (${esc(k)}, ${c.parts.length} parts) <button class="btn" type="button" data-remove="case:${esc(k)}">Remove</button></li>`).join('')}</ul>`;
+}
+function loadJSONFile(file,msgSel,onObj){const rd=new FileReader();rd.onload=()=>{let j;try{j=JSON.parse(String(rd.result))}catch(e){$(msgSel).innerHTML=`<ul class="errs"><li>Not valid JSON: ${esc(e.message)}</li></ul>`;return}onObj(j)};rd.readAsText(file)}
+function onInjectFile(file){loadJSONFile(file,'#injMsg',j=>{const errs=validateInject(j);
+  if(errs.length){$('#injMsg').innerHTML=`<ul class="errs">${errs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;return}
+  addInject(j,true);renderAll();$('#injMsg').innerHTML=`<p class="okmsg">Loaded "${esc(j.title)}". It is switched on in the Inject library and the Simulation.</p>`})}
+function onCaseFile(file){loadJSONFile(file,'#caseMsg',j=>{const r=validateCase(j);
+  if(r.errs.length){$('#caseMsg').innerHTML=`<ul class="errs">${r.errs.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;return}
+  addCase(j,r.parts,true);S.caseId=j.id;S.sel=null;S.filter=null;renderAll();$('#caseMsg').innerHTML=`<p class="okmsg">Loaded "${esc(j.full)}" with ${r.parts.length} parts. It is now selected in the case toggle.</p>`})}
+
+document.addEventListener('click',e=>{const b=e.target.closest('[data-remove]');if(!b)return;const[kind,id]=b.dataset.remove.split(':');removeCustom(kind,id)});
+$('#exInjBtn').addEventListener('click',()=>download('example_inject.json',JSON.stringify(EX_INJECT,null,2),'application/json'));
+$('#exCaseBtn').addEventListener('click',()=>download('example_case_study.json',JSON.stringify(EX_CASE,null,2),'application/json'));
+[['#dropInj',onInjectFile],['#dropCase',onCaseFile]].forEach(([sel,fn])=>{const d=$(sel);['dragenter','dragover'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.add('over')}));['dragleave','drop'].forEach(ev=>d.addEventListener(ev,e=>{e.preventDefault();d.classList.remove('over')}));d.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)fn(f)})});
+drawPurpose();drawGlossary();drawTutorial();renderAll();
 </script>
-</body></html>
+</body>
+</html>
