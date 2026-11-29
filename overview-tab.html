@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Regulation Sim Overview</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a counsel's briefing tab inside a simulation, dense and exact
    IDEA a Swiss railway timetable crossed with a docket sheet: hard rules, hanging dates, status marks
@@ -159,6 +159,52 @@ tr.flash>td{animation:flash 1.6s ease}
 .case.off{opacity:.5}
 .case .lensbtn{margin:4px 0 8px}
 @media(prefers-reduced-motion:reduce){.bar{transition:none}tr.flash>td{animation:none}}
+
+/* ===== Circuit-board theme (matches index.html): navy substrate, blue traces, green chip glow for focus ===== */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark;--bg:#030b17;--ink:#e8f2ff;--grey:#93abc9;--rule:#1f5c9e;--hair:#12345c;--red:#ff5d78;--panel:#0a2142;--chip:#3dff8e;--cyan:#3fd7ff;--blue:#2f9bff;--green:#2fe0a8}
+body{font-family:Inter,system-ui,sans-serif;background:radial-gradient(1100px 520px at 85% -8%,rgba(47,155,255,.22),transparent 60%),radial-gradient(800px 480px at -8% 35%,rgba(61,255,142,.07),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cg fill='none' stroke='%231b4d86' stroke-width='1.2' opacity='.22'%3E%3Cpath d='M0 40h70l20 20h130M40 0v50l20 20v150M110 220v-60l20-20h90M150 0v40l-20 20h-40M0 170h40l20-20h30'/%3E%3C/g%3E%3Cg fill='%232f9bff' opacity='.28'%3E%3Ccircle cx='90' cy='60' r='2.6'/%3E%3Ccircle cx='60' cy='70' r='2.6'/%3E%3Ccircle cx='130' cy='140' r='2.6'/%3E%3Ccircle cx='130' cy='60' r='2.6'/%3E%3Ccircle cx='90' cy='150' r='2.6'/%3E%3C/g%3E%3C/svg%3E"),var(--bg);background-attachment:fixed}
+a{color:var(--cyan)}
+h1,h2,h3,.board-h b,.case h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-stretch:100%;letter-spacing:-.01em}
+.val,.nrbar b,td.num,.tl .d,.nval{font-family:"JetBrains Mono",ui-monospace,monospace;font-stretch:100%}
+.tabs{border-bottom:1px solid var(--rule)}.tabs span.on{box-shadow:inset 0 -3px 0 var(--chip);color:var(--ink);text-shadow:0 0 12px rgba(61,255,142,.45)}
+.disc{border:1px solid var(--rule);border-radius:10px;background:linear-gradient(90deg,rgba(63,215,255,.10),rgba(47,155,255,.03))}
+.band{border-top:1px solid var(--rule);box-shadow:0 -1px 0 rgba(63,215,255,.12)}
+.tocwrap{background:rgba(3,11,23,.92);backdrop-filter:blur(6px)}
+.toc a{border-radius:999px;border-color:var(--hair);color:var(--ink)}.toc a:hover,.toc a:focus-visible{border-color:var(--cyan);box-shadow:0 0 10px rgba(63,215,255,.3)}
+.ctrl{background:linear-gradient(180deg,rgba(11,37,70,.92),rgba(7,26,52,.92));border:1px solid var(--hair);border-radius:12px;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.ready{border-color:var(--rule);border-radius:10px}
+select,button{border:1px solid var(--rule);background:var(--panel);color:var(--ink);border-radius:8px}
+button:hover{background:var(--cyan);color:#021024;border-color:var(--cyan)}
+select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--chip)}
+.tog input,.nrt .mv input{accent-color:var(--chip)}
+.board-h{border-bottom:1px solid var(--rule)}
+.row{border-bottom-color:var(--hair);border-radius:6px}
+.trk{background:#04101f;border:1px solid var(--hair);border-radius:999px;overflow:hidden}.bar{border-radius:999px}
+.t-now{background:linear-gradient(90deg,#ff3d64,#ff5d78);box-shadow:0 0 10px rgba(255,93,120,.5)}.t-plan{background:linear-gradient(90deg,#1f7fe0,#3fd7ff)}.t-watch{background:#3b5675;opacity:1}
+.detail{border:1px solid var(--rule);border-radius:12px;background:rgba(10,33,66,.6)}
+.lt{background:var(--chip);color:#02160b;border-radius:999px;padding:1px 8px}
+.row.first{box-shadow:inset 4px 0 0 var(--chip);background:rgba(61,255,142,.08)}
+tr.lead>td:first-child{box-shadow:inset 4px 0 0 var(--chip)}
+.lensbox{border-left-color:var(--chip);background:rgba(61,255,142,.06);border-radius:0 10px 10px 0}
+.lens button[aria-pressed=true],.cstog button[aria-pressed=true]{background:var(--chip);color:#02160b;border-color:var(--chip);box-shadow:0 0 14px rgba(61,255,142,.4)}
+table.lens-f td.cf,table.lens-m td.cm{background:rgba(61,255,142,.06)}table.lens-f th.cf,table.lens-m th.cm{color:var(--chip)}
+th{color:var(--grey);border-bottom-color:var(--rule);text-transform:uppercase;letter-spacing:.05em;font-size:11px}
+td{border-bottom-color:var(--hair)}
+.case{border-top:1px solid var(--rule)}.case.on{border-top-color:var(--chip)}
+.case .call,.formula{border-left-color:var(--cyan);background:rgba(63,215,255,.07)}
+.expo{border:1px solid rgba(61,255,142,.55);border-radius:12px;background:linear-gradient(180deg,rgba(61,255,142,.07),rgba(61,255,142,.02));box-shadow:0 0 22px rgba(61,255,142,.1)}
+.expo h4{color:var(--chip)}
+.mswhy{border-left-color:var(--blue);background:rgba(47,155,255,.08);border-radius:0 10px 10px 0}
+.el{border-top:1px solid var(--rule)}.xb h3{color:var(--chip)}
+.srcl a{color:var(--cyan);border-color:var(--hair);border-radius:999px}.srcl a:hover{border-color:var(--cyan)}
+.tl{border-top-color:var(--hair)}.tl>div{border-bottom-color:var(--hair)}.tl .today{border-bottom-color:var(--chip)}
+.im.M{background:rgba(63,215,255,.18);color:var(--cyan);border:1px solid rgba(63,215,255,.5)}
+.rd.r{background:var(--green);color:#02160b}
+.nrbar b{color:var(--chip)}
+.nrt tr.grp td{background:rgba(63,215,255,.07);color:var(--cyan);font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.08em;border-bottom:1px solid var(--rule)}
+.nrt td.nval{color:var(--ink);font-size:14px}
+.ev.E{background:var(--green);color:#02160b}.ev.A{border-color:var(--green);color:var(--green)}
+dl.gl dt{color:var(--cyan)}
 </style>
 </head>
 <body>
@@ -241,7 +287,7 @@ tr.flash>td{animation:flash 1.6s ease}
       <div class="srcl"><a href="https://finance.yahoo.com/technology/articles/microsoft-pushes-trump-halt-ban-182245631.html" target="_blank" rel="noopener">Reuters via Yahoo Finance: Microsoft lobbying (Nov 10, 2026)</a><a href="https://azure.microsoft.com/en-us/solutions/government" target="_blank" rel="noopener">Azure for US Government</a></div>
     </article>
     <article class="el xb" id="x-32t"><h3>What is 3.2T? Is the curb about the whole US market?</h3>
-      <p><b>3.2T is a speed class, not a market.</b> It means one optical transceiver module carries 3.2 terabits of data per second. Today's artificial intelligence (AI) fabrics run on 800 gigabit (800G) and 1.6T modules; 3.2T is the next generation, expected to ramp around 2028 to 2029.</p>
+      <p><b>3.2T is a speed class.</b> It means one optical transceiver module carries 3.2 terabits of data per second. Today's artificial intelligence (AI) fabrics run on 800 gigabit (800G) and 1.6T modules; 3.2T is the next generation, expected to ramp around 2028 to 2029.</p>
       <p><b>No, the reported curb would not cover the whole US market.</b> As reported, it would refuse FCC authorization only to <i>new</i> models, made by Chinese companies, at 3.2T and faster. It would leave alone:</p>
       <ul><li>models already authorized, which can keep being sold;</li><li>1.6T, 800G and slower modules;</li><li>non-Chinese makers;</li><li>possibly, Chinese models with 65% or more US-sourced parts value (reported, not confirmed).</li></ul>
       <p>Its reach grows over time, because every new AI fabric moves up to the next speed. Chinese makers supply about two-thirds of transceivers worldwide, so the 3.2T generation is where supply gets tight.</p>
@@ -301,9 +347,9 @@ tr.flash>td{animation:flash 1.6s ease}
 
 <section class="band" id="noregret">
   <h2>No-regret moves: ten steps that pay off whether the curb is adopted, rewritten or shelved</h2>
-  <p class="sub">A move is no-regret when it is cheap, reversible and still useful in every scenario, including the one where nothing new is adopted. The grid shows why: every row has value in every column. Tick moves off as your team completes them. Ticks are kept in this browser only.</p>
+  <p class="sub">Grouped by owner, then sorted by value across the five scenarios (highest first) and cost (lowest first). A move is no-regret when it is cheap, reversible and still useful in every scenario, including the one where nothing new is adopted. The grid shows why: every row has value in every column. Tick moves off as your team completes them. Ticks are kept in this browser only.</p>
   <div class="nrbar"><b id="nrDone">0</b> of <span id="nrTot">10</span> done <button type="button" id="nrReset">Clear ticks</button></div>
-  <div class="scroll"><table class="nrt" id="nrTable"><thead><tr><th>Move</th><th>Owner</th><th>Cost</th><th title="Curb shelved">Curb shelved</th><th title="Curb adopted from 3.2T with 65% exemption">Curb adopted</th><th title="InnoLight / Eoptolink listed by name">Named-producer listing</th><th title="S.5548 language passes, e.g. in an NDAA">S.5548 enacted</th><th title="BIS affiliates rule returns or China minerals suspension lapses">Export-control cliff</th></tr></thead><tbody></tbody></table></div>
+  <div class="scroll"><table class="nrt" id="nrTable"><thead><tr><th>Move</th><th>Owner</th><th>Cost</th><th title="Sum of the five scenario marks">Value</th><th title="Curb shelved">Curb shelved</th><th title="Curb adopted from 3.2T with 65% exemption">Curb adopted</th><th title="InnoLight / Eoptolink listed by name">Named-producer listing</th><th title="S.5548 language passes, e.g. in an NDAA">S.5548 enacted</th><th title="BIS affiliates rule returns or China minerals suspension lapses">Export-control cliff</th></tr></thead><tbody></tbody></table></div>
   <p class="note">● strong value &nbsp; ○ some value. Each move's first step and evidence of completion are listed under it.</p>
 </section>
 
@@ -623,8 +669,13 @@ const NR=[
 ];
 const MK=['—','○','●'];
 let ticks={};try{ticks=JSON.parse(localStorage.getItem('nrTicks')||'{}')}catch(e){ticks={}}
+const COSTR={Low:0,Medium:1,High:2};
+const nrLead=o=>o.split(/ and | \+ /)[0];
+const nrOrder=()=>{const rows=NR.map((r,i)=>({r,i,v:r[5].reduce((a,b)=>a+b,0),c:COSTR[r[2]]??3})).sort((a,b)=>b.v-a.v||a.c-b.c||a.i-b.i);
+  const groups=[];for(const x of rows){const g=nrLead(x.r[1]);let G=groups.find(y=>y.g===g);if(!G){G={g,rows:[]};groups.push(G)}G.rows.push(x)}return groups};
 const drawNR=()=>{
- $('#nrTable tbody').innerHTML=NR.map(([n,o,c,first,done,v],i)=>`<tr class="${ticks[i]?'done':''}"><td data-l="Move"><label class="mv"><input type="checkbox" data-i="${i}" ${ticks[i]?'checked':''}><span><b>${esc(n)}</b><small>First step: ${esc(first)}</small><small>Done when: ${esc(done)}</small></span></label></td><td>${esc(o)}</td><td>${esc(c)}</td>${v.map(x=>`<td class="mk">${MK[x]}</td>`).join('')}</tr>`).join('');
+ const row=({r:[n,o,c,first,done,v],i,v:sum})=>`<tr class="${ticks[i]?'done':''}"><td data-l="Move"><label class="mv"><input type="checkbox" data-i="${i}" ${ticks[i]?'checked':''}><span><b>${esc(n)}</b><small>First step: ${esc(first)}</small><small>Done when: ${esc(done)}</small></span></label></td><td>${esc(o)}</td><td>${esc(c)}</td><td class="mk nval">${sum}/10</td>${v.map(x=>`<td class="mk">${MK[x]}</td>`).join('')}</tr>`;
+ $('#nrTable tbody').innerHTML=nrOrder().map(G=>`<tr class="grp"><td colspan="9">${esc(G.g)} · ${G.rows.length} move${G.rows.length>1?'s':''}</td></tr>`+G.rows.map(row).join('')).join('');
  $('#nrDone').textContent=Object.values(ticks).filter(Boolean).length;$('#nrTot').textContent=NR.length;
 };
 drawNR();
