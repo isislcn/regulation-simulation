@@ -191,15 +191,17 @@ Each canned inject embeds its source list (URLs in §10) and a one-line "what th
 
 ## 5. Illustrative demo BOM and student import
 
-### 5.1 Demo BOM (about 25 lines, labeled ILLUSTRATIVE)
-It must include at least:
-- 800G and 1.6T OSFP modules: InnoLight (CN, plus a TH-produced variant), Eoptolink (CN/TH), Coherent (US), Lumentum (US)
-- **3.2T modules for Phase 2**: one InnoLight variant with a US DSP + US laser at `us_bom_value_pct = 68`, one at 40
-- A white-label leaf switch whose **management SoC** sub-component comes from a Covered List producer, plus one without
-- GPU server with BMC, NICs/DPUs
-- OOB management router (one consumer-grade with a Conditional Approval expiring 2027-10-31, one enterprise)
-- UPS, BESS PCS and inverters (foreign-produced with and without Conditional Approval)
-- LPO and CPO alternatives (used by levers)
+### 5.1 Demo BOM: two Microsoft case studies (file `demo_bom.json`, labeled ILLUSTRATIVE)
+The generic 20 MW hall is replaced by two real Microsoft products, chosen because Microsoft is publicly reported (Reuters, Nov 10, 2026) to be lobbying against the transceiver curb:
+
+| Case | Why chosen | Public facts used | Main exposure |
+|---|---|---|---|
+| **Fairwater (Wisconsin 2, due 2028)**: AI training superfactory | Largest optics consumer. The 2028 build sits inside the reported 3.2T phase-in. | Wisconsin 1 operational Jun 23, 2026. Atlanta live Oct 2025. Second WI site ($4B) due 2028. GB200 NVL72 now, Vera Rubin next. Two-tier Ethernet with 800G GPU-to-GPU on SONiC and commodity switches. AI WAN 120,000+ new fiber miles. | Transceiver curb (High), component rule on white-box switches (Medium), inverters/BESS (Medium) |
+| **Azure Maia 200 racks (US Central, US West 3)**: first-party inference | Microsoft designs the system, so it sits closest to the FCC applicant role. | Announced Jan 2026, 3nm, on-die Ethernet NIC, 2.8 TB/s scale-up, clusters up to 6,144. Iowa live, Arizona next. Rack composition and 2H26–2027 ramp are analyst-reported. | Component rule and HBOM duties become its own filings (Medium). Next-gen optics (Medium). Federal only if extended into Azure Government (not announced). |
+
+`demo_bom.json` has 12 lines (6 per case) with zones and phases per case. Microsoft has not disclosed suppliers, so makers, quantities, costs, dates and US-content shares are invented and must say so in the UI. Maia quantities are per rack.
+
+Students replace these lines with Sayari-researched parts using `bom_template.csv` (one worked example row).
 
 ### 5.2 Import
 - Accept **CSV or JSON** by drag-drop or file picker. Show a column-mapping dialog if headers differ.
@@ -313,7 +315,7 @@ If the Artifact page can use a Claude capability (confirm with `describe_capabil
 | Step | Deliverable | Done when |
 |---|---|---|
 | 1 | Confirm A1–A4 and get the current sim's state model | answers recorded |
-| 2 | Data: `injects.json` (8 canned), `demo_bom.json` (~25 lines), `design.json`, `bom_template.csv` | validates against schema |
+| 2 | Data: `injects.json` (8 canned), `demo_bom.json` (2 Microsoft case studies, done), `design.json`, `bom_template.csv` | validates against schema |
 | 3 | Rule engine + `?test` harness | all tests pass |
 | 4 | UI shell: library, timeline, heatmap, part table, trace | storyline steps 1–5 run |
 | 5 | Levers + metrics + considerations panel | storyline step 6 runs |
@@ -343,6 +345,7 @@ If the Artifact page can use a Claude capability (confirm with `describe_capabil
 Before anyone touches the simulator, answer three questions: *What is law today versus only signaled? Which simulation inputs decide the outcome? Which decisions matter most, and how much?*
 
 ### 13.2 Sections (in order)
+*Added 2026-11-28: **Background** (7 stages, 2018 to now), **Injects and impact** (8 injects × Fairwater / Maia 200 impact ratings with reasons) and **Microsoft case studies** (facts tagged Microsoft-stated or reported, illustrative parts lines, key decision), placed between the weight board and the instruments table.*
 1. **Disclaimer + as-of date** (educational, not legal advice; check the live Covered List).
 2. **Bottom line**: in force = the component rule plus the router and inverter categories. Transceiver curb = reported only. The highest weights fall on decisions that are hard to reverse.
 3. **Decision-weight board (the picture)**: 11 decisions ranked 0–100 with tiers (Decide now ≥60 / Plan 40–59 / Monitor <40) and no-regret tags. Selecting a row shows its drivers, probabilities, impact, lock-in, owner, act-by date and mitigating moves.
@@ -398,3 +401,112 @@ These are teaching defaults, and counsel should replace them with their own valu
 - [ ] Every instrument shows a "does not reach" entry.
 - [ ] Status marks use shape as well as colour (solid / boxed / dashed / dotted).
 - [ ] Works at 400px with no horizontal scroll. Tables collapse to labelled rows.
+
+---
+
+## 14. Additions of 2026-11-29
+
+### 14.1 No-regret moves (Overview tab section `#noregret`)
+A move counts as no-regret when it is cheap, reversible, and adds value in every one of five scenarios: curb shelved · curb adopted (3.2T, 65%) · named-producer listing · S.5548 enacted · export-control cliff (BIS Affiliates Rule returns or China's minerals pause lapses). Each row has: owner, cost, first step, "done when", and a ●/○ value mark per scenario. The checkboxes keep per-viewer progress in localStorage, wrapped in try/catch.
+
+1. Parts provenance register (producer, parent, site, FCC ID/date, test-lab location, US-content %)
+2. Supply-chain clauses in every new agreement
+3. Quarterly ownership screen in Sayari (1260H, Entity List + 50% affiliates, Covered List affiliates)
+4. FCC authorization and test-lab map per SKU (Dec 1, 2028 reciprocal-lab cutoff)
+5. Second non-Chinese source qualified for each high-volume optic (qualification only)
+6. Optics-agnostic next fabric (pluggable / LPO / copper; no single-vendor CPO lock-in yet)
+7. Federal-capable zones tagged, each with a vetted baseline parts list
+8. One calendar for Conditional Approvals, suspension cliffs and NDAA milestones
+9. Tenant screening for D:5 remote access. This is already required where the BIS Data Center Rule thresholds are met.
+10. Evidence filed in the FNPRM record (HBOM scope, US-content measurement)
+
+In the engine, each completed move should act as a lever (§6). For example, a completed register sets `evidence_pack=true`, and qualified second sources cut the lead-time penalty.
+
+### 14.2 Candidate injects (Overview tab section `#candidates`)
+| ID | Instrument | Evidence | Trigger / date | Readiness |
+|---|---|---|---|---|
+| INJ-BADLABS | FCC "Bad Labs" Third R&O (Oct 29, 2026): only US or reciprocal-economy labs for applications from Dec 1, 2028 | ADOPTED | Dec 1, 2028 | Ready |
+| INJ-BIS-AFFILIATES | BIS 50% Affiliates Rule, suspended through Jan 10, 2027 | ADOPTED (suspended) | Jan 10, 2027 | Watch |
+| INJ-CN-MINERALS | China: indium licensing (since Feb 2025). Ga/Ge/Sb US-ban pause to Jan 27, 2027. Rare-earth pause to Jan 10, 2027. | ENACTED + cliffs | Jan 10 / Jan 27, 2027 | Watch |
+| INJ-BIS-DATACENTER | BIS Data Center Rule IFR (Nov 16, 2026): remote access by D:5 companies to sites >12M TPP | ENACTED (IFR) | In force | Ready |
+| INJ-ICTS-DC | Commerce ICTS rule on datacenter networking/services (previewed Sep 2025). Can reach the installed base (precedent: RETN removal by Jan 1, 2027). | ANALYST | NPRM | Watch |
+| INJ-NDAA27 | FY2027 NDAA as a vehicle for S.5548 language (H.R. 8800 / S. 4784 in conference) | PROPOSED | Conference text | Watch |
+| INJ-COVERED-PRODUCER | InnoLight / Eoptolink added to the Covered List by name, which cascades through FCC 26-50 to host devices | ANALYST (scenario) | n/a | Ready |
+| INJ-232-PH2 | Section 232 semiconductor tariffs, Phase 2 (cost inject; data-center exemption today) | REPORTED | Proclamation | Watch |
+
+The engine needs three new fields: `test_lab_country`, `customer_d5_exposure` (site level) and `installer_vendor` (for ICTS).
+
+### 14.3 Ready injects as switches on the weight board
+The "How a curb would be written" selector has been replaced by a **Ready injects** group of three switches. Each one adds drivers to existing decisions.
+
+| Switch | Default | p when on | Drivers added (relevance) |
+|---|---|---|---|
+| FCC test-lab rule (Dec 1, 2028) | On (adopted) | 0.90 | Optics generation 0.4 · Supplier mix 0.4 · Last-time buy 0.4 · Inside-the-box audit 0.3 · HBOM program 0.5 |
+| BIS Data Center Rule (D:5 remote access) | On (in force) | 1.00 | **New decision: Tenant screening for D:5 remote access** (Compliance + Sales, I 4, L 2) 1.0 · Contract terms 0.3 |
+| Named-producer listing of InnoLight/Eoptolink | Off (analyst scenario) | max(curb p, 0.2) | CPO-host cascade 1.0 (replaces the old selector) · Supplier mix 0.5 · Inside-the-box audit 0.6 |
+
+The board now ranks 12 decisions. A line above the board lists which Ready injects are on.
+
+**Regression values** (curb Reported 0.4, S.5548 Introduced, FNPRM Proposed, federal on). `scripts/check-overview.mjs` asserts these:
+
+| Setting | Ranking |
+|---|---|
+| Today (labs + DCR on) | fed 82 · gen 73 · sup 66 · kyc 64 · pow 54 · ltb 50 · arch 48 · k 47 · aud 44 · hb 41 · mg 23 · eng 19 |
+| Ready injects off | fed 82 · gen 58 · sup 56 · pow 54 · arch 48 · k 43 · aud 41 · hb 38 · ltb 37 · mg 23 · eng 19 · kyc 0 |
+| + named listing | fed 82 · gen 73 · sup 70 · kyc 64 · arch 63 · … |
+| + named listing and curb adopted | gen 100 · arch 88 · sup 84 · fed 82 · ltb 72 · … |
+
+These replace the "Weight today" column in §13.3.
+
+### 14.4 Case-study lens (weight board)
+
+A three-button group above the board: **All decisions · Fairwater · Maia 200**. Each case-study card also has an "Apply … lens to the board" button that switches the lens and scrolls back to the board.
+
+**Relevance.** Each case gives every decision a relevance from 0 to 1:
+
+| Decision | Fairwater | Maia 200 |
+|---|---|---|
+| Optics generation (`gen`) | 1 | .6 |
+| Supplier mix (`sup`) | 1 | .5 |
+| Tenant screening (`kyc`) | .9 | .6 |
+| Architecture (`arch`) | .8 | .4 |
+| Last-time buy (`ltb`) | .7 | 1 |
+| HBOM/SBOM program (`hb`) | .5 | 1 |
+| Inside-the-box audit (`aud`) | .6 | .8 |
+| Contract terms (`k`) | .5 | .6 |
+| Power chain (`pow`) | .6 | .5 |
+| Federal segregation (`fed`) | .1 | .3 |
+| Engagement (`eng`) / Management plane (`mg`) | .3 / .2 | .3 / .3 |
+
+**First decision** = the decision with the highest board weight × relevance at the current evidence. The board keeps its weight order, but the first decision gets a red edge and a "First for …" tag and opens in the detail panel. Rows with relevance below .5 are faded. The detail panel shows the selected decision's relevance and its rank for the case.
+
+**Most relevant impact** = among the injects and candidate injects that move the first decision, the one with the highest rating for the case. On a tie, the main injects table comes before the candidates. If no inject moves the first decision, the highest-rated inject overall is used. The lens box shows the first decision (weight, tier, act-by date, first move) and the impact (rating and reason), with links to the table row (which flashes) and to the case study. In both impact tables, the case's column is highlighted, the other case's column is faded, Low-rated rows are faded and the lead row is tagged.
+
+**Expected results:**
+
+| Evidence | Fairwater first → impact | Maia 200 first → impact |
+|---|---|---|
+| Today | Optics generation (73) → INJ-OPTICS-3_2T, High | Last-time buy (50) → INJ-OPTICS-3_2T, Medium |
+| Curb shelved | Tenant screening (64) → BIS Data Center Rule, High | HBOM/SBOM program (39) → INJ-FNPRM-FW, Medium |
+
+The lens never changes the board weights, so the §14.3 regression values still hold.
+
+### 14.5 User-added injects and case studies (index.html, Tutorial tab)
+
+**Inject JSON.**
+- Required fields: `id`, `title`, `evidence` (ENACTED / ADOPTED / PROPOSED / REPORTED / ANALYST), `effective` (YYYY-MM-DD), `purpose`, `scope`, `consequence` (BLOCKED / WATCH / DOC), and `sources` (at least one `{label, url}`).
+- Optional fields: `short`, `effective_note`, `issuer`, `how`, `reaches`, `not_reached`, `applies_to` (`new_authorizations_only` by default, or `all`), `federal_only`, `exemptions` (`[{label, when}]`), `impact` (case ID → H/M/L), `decisions` (decision IDs).
+- `scope` and `when` are nested `all` / `any` / `not` groups of `{field, op, value}`.
+- Operators: `in`, `not_in`, `==`, `!=`, `>=`, `<=`, `>`, `<`, `exists`, `intersects`, `contains`.
+- Fields: any parts-list column, plus `sub_component_producers` and `sub_component_status`.
+- The evidence cap (§3) applies.
+- Loaded injects do not feed the decision weights.
+
+**Case study JSON.**
+- Required fields: `id`, `name`, `full`, `why`, `facts` (`[fact, source tag]` pairs), `phases` (`{id, name, order, deploy}`), and `parts` (validated like an import).
+- Optional fields: `kind`, `key_question`, `federal_note`, `site_note`, `notes`, `relevance` (decision ID → 0–1, default 0.6), `impact` (inject ID → H/M/L, default M).
+
+**Persistence.**
+- Loaded items are saved in localStorage under `regsim.custom.v1`.
+- Permanent additions go in `BUILT_IN_EXTRAS` in index.html.
+- IDs may not reuse a built-in ID.
