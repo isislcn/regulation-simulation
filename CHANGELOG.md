@@ -1,5 +1,12 @@
 # Changelog: Proposed Regulation Simulation
 
+## 2026-11-29 (layout): Case Study tab, full source list
+
+### Main page (`index.html`)
+- New **Case Study** tab, right after Overview. It holds the case card (facts, why it matters to Microsoft, exposure, parts list) and the no-regret moves. The Overview links to it.
+- **Methodology and limitations** gains section 9, **Sources**: all 42 sources in five groups (primary legal texts, reporting on the curb, legal analysis, export controls and trade, Microsoft case studies).
+- Circuit-board redesign on both pages. No-regret moves are grouped by owner and sorted by value, then cost. Two explanatory sentences removed.
+
 ## 2026-11-29 (revision): Key questions, Microsoft exposure, inline sources, case toggle on the briefing
 
 ### Both pages
